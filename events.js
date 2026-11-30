@@ -1,14 +1,5 @@
 window.OLG_EVENTS = [
   {
-    "id": "thanksgiving-mass",
-    "title": "Bilingual Thanksgiving Day Mass",
-    "date": "Thursday, November 26, 2026",
-    "time": "10 a.m.",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Come give thanks together at Mass in English and Spanish. Bring the bread and wine you’ll serve at Thanksgiving for a blessing during Mass.",
-    "image": "event-20261122-thanksgiving-mass.webp"
-  },
-  {
     "id": "christmas-gift-card-drive",
     "title": "St. Vincent de Paul Christmas Gift Card Drive",
     "date": "November 28–29, December 5–6 and December 13, 2026",
