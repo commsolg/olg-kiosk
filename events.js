@@ -183,6 +183,8 @@ window.OLG_EVENTS = [
     "id": "womens-acts-retreat",
     "title": "OLG Women’s ACTS Retreat",
     "date": "January 28–31, 2027",
+    "time": "",
+    "location": "Cordi Marian, 11624 Culebra Road, #501, San Antonio, TX 78253",
     "description": "Join the OLG Women’s English ACTS Retreat. The theme is FREED, inspired by 2 Corinthians 3:17.",
     "flyerQr": {
       "url": "https://www.canvaqr.com/RGY5gO0LhI",
@@ -369,6 +371,8 @@ window.OLG_EVENT_ES = {
   "womens-acts-retreat": {
     "title": "Retiro ACTS para mujeres de OLG",
     "date": "Del 28 al 31 de enero de 2027",
+    "time": "",
+    "location": "Cordi Marian, 11624 Culebra Road, #501, San Antonio, TX 78253",
     "description": "Participe en el retiro ACTS para mujeres de OLG, que se ofrece en inglés. El tema FREED se inspira en 2 Corintios 3:17."
   },
   "life-teen-retreat": {
