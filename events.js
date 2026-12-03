@@ -3,10 +3,17 @@ window.OLG_EVENTS = [
     "id": "guadalupe-novena",
     "title": "Novena to Our Lady of Guadalupe",
     "date": "December 3–11, 2026",
-    "time": "Regular prayer times are 9:15 a.m. (bilingual) and 7:30 p.m. (Spanish). December 11 Living Rosary at 6 p.m.",
+    "time": "9:15 a.m. bilingual (8:30 a.m. on Sunday, December 6). 7:30 p.m. in Spanish.",
     "location": "OLG Chapel, 13715 Riggs Road, Helotes",
-    "description": "Pray the novena in the chapel. On December 11, join the Living Rosary at 6 p.m. in the main church. The Feast Day program also lists an 8:30 a.m. novena on December 6.",
-    "image": "event-20261206-guadalupe-novena.webp"
+    "description": "Pray the novena in the OLG Helotes chapel. On December 11, join the Living Rosary in the main church at 6 p.m.",
+    "image": "event-20261206-guadalupe-novena-revised-en.webp",
+    "gallery": [
+      {
+        "image": "event-20261206-guadalupe-novena-revised-es.webp",
+        "caption": "Flyer in Spanish",
+        "captionEs": "Volante en español"
+      }
+    ]
   },
   {
     "id": "night-of-worship",
@@ -18,15 +25,6 @@ window.OLG_EVENTS = [
     "image": "event-20261129-night-of-worship.webp"
   },
   {
-    "id": "mrs-claus-shoppe",
-    "title": "Mrs. Claus’ Shoppe and Bakery",
-    "date": "December 5–6, 2026",
-    "time": "Saturday 8 a.m.–noon. Sunday 9 a.m.–1 p.m.",
-    "location": "OLG Parish Hall, Helotes",
-    "description": "Visit Mrs. Claus’ Shoppe and Bakery at the Parish Hall. Sponsored by the Catholic Daughters of the Divine Mercy #2814.",
-    "image": "event-20261206-mrs-claus-shoppe.webp"
-  },
-  {
     "id": "breakfast-with-santa",
     "title": "Breakfast with Santa at OLG",
     "date": "Saturday, December 5, 2026",
@@ -36,25 +34,13 @@ window.OLG_EVENTS = [
     "image": "event-20261122-breakfast-with-santa.webp"
   },
   {
-    "id": "breakfast-with-santa-womans-club",
-    "flyerQr": {
-      "url": "https://events.ticketleap.com/tickets/wcosa/breakfast-with-santa-246514088/",
-      "label": "Get Woman’s Club breakfast tickets",
-      "labelEs": "Consiga boletos para el desayuno del Woman’s Club"
-    },
-    "title": "Breakfast with Santa at the Woman’s Club",
-    "date": "Saturday, December 5, 2026",
-    "time": "9–11 a.m.",
-    "location": "Woman’s Club of San Antonio, 1717 San Pedro Ave., San Antonio",
-    "description": "Enjoy a full breakfast, photos with Santa, face painting, crafts and treat bags. Call 210-732-4811 to reserve seats for 9, 9:30 or 10 a.m. Ages 0–2 are free, ages 3–12 are $10, and ages 13 and older are $20.",
-    "image": "event-20261122-breakfast-with-santa-womans-club.webp",
-    "links": [
-      {
-        "label": "Woman’s Club event information",
-        "labelEs": "Información del evento del Woman’s Club",
-        "url": "https://events.ticketleap.com/tickets/wcosa/breakfast-with-santa-246514088/"
-      }
-    ]
+    "id": "mrs-claus-shoppe",
+    "title": "Mrs. Claus’ Shoppe and Bakery",
+    "date": "December 5–6, 2026",
+    "time": "Saturday 8 a.m.–noon. Sunday 9 a.m.–1 p.m.",
+    "location": "OLG Parish Hall, Helotes",
+    "description": "Visit Mrs. Claus’ Shoppe and Bakery at the Parish Hall. Sponsored by the Catholic Daughters of the Divine Mercy #2814.",
+    "image": "event-20261206-mrs-claus-shoppe.webp"
   },
   {
     "id": "first-saturday-rosary",
@@ -93,6 +79,15 @@ window.OLG_EVENTS = [
     "image": "event-20261206-immaculate-conception.webp"
   },
   {
+    "id": "guadalupe-religious-items-sale",
+    "title": "Guadalupe Religious Items Sale",
+    "date": "December 11–12, 2026",
+    "time": "Friday 5:30–10 p.m. Saturday 6:30–9:30 a.m. and 5:30–9:30 p.m.",
+    "location": "Outside the church at OLG Helotes",
+    "description": "Shop for rosaries, shawls and other religious items during the Guadalupe celebrations. Purchases support OLG pilgrims traveling to Seoul for World Youth Day 2027.",
+    "image": "event-20261206-guadalupe-religious-items-sale.webp"
+  },
+  {
     "id": "guadalupe-pilgrimage",
     "flyerQr": {
       "url": "https://www.canvaqr.com/RGY5zrsTkr",
@@ -105,15 +100,6 @@ window.OLG_EVENTS = [
     "location": "Our Lady of Guadalupe, 13715 Riggs Road, Helotes",
     "description": "December 11 at 6 p.m. in the church: rosary, Matlachines, serenade and reenactment of the apparitions.\n\nDecember 12: Mañanitas with mariachi at 6 a.m. and bilingual Mass at 7 a.m. The flyer lists the pilgrimage blessing and send-off at 8 a.m. The online program says the pilgrimage leaves after the 7 a.m. Mass. At 5 p.m., Mass with Archbishop Gustavo at the Our Lady of Guadalupe Shrine in San Antonio. At 7 p.m., Mass with Bishop Gary Janak at OLG Helotes. See the Feast Day program for the route and updates.",
     "image": "event-20261206-guadalupe-pilgrimage.webp"
-  },
-  {
-    "id": "guadalupe-religious-items-sale",
-    "title": "Guadalupe Religious Items Sale",
-    "date": "December 11–12, 2026",
-    "time": "Friday 5:30–10 p.m. Saturday 6:30–9:30 a.m. and 5:30–9:30 p.m.",
-    "location": "Outside the church at OLG Helotes",
-    "description": "Shop for rosaries, shawls and other religious items during the Guadalupe celebrations. Purchases support OLG pilgrims traveling to Seoul for World Youth Day 2027.",
-    "image": "event-20261206-guadalupe-religious-items-sale.webp"
   },
   {
     "id": "christmas-bazaar",
@@ -251,9 +237,17 @@ window.OLG_EVENT_ES = {
   "guadalupe-novena": {
     "title": "Novenario a Nuestra Señora de Guadalupe",
     "date": "Del 3 al 11 de diciembre de 2026",
-    "time": "Horarios habituales a las 9:15 a. m. (bilingüe) y 7:30 p. m. (español). Rosario Viviente el 11 de diciembre a las 6 p. m.",
+    "time": "9:15 a. m. bilingüe (8:30 a. m. el domingo 6 de diciembre). 7:30 p. m. en español.",
     "location": "Capilla de OLG, 13715 Riggs Road, Helotes",
-    "description": "Rece el novenario en la capilla. El 11 de diciembre, acompáñenos al Rosario Viviente a las 6 p. m. en la iglesia principal. El programa de la fiesta también indica una novena a las 8:30 a. m. el 6 de diciembre."
+    "description": "Rece el novenario en la capilla de OLG Helotes. El 11 de diciembre, acompáñenos al Rosario Viviente en la iglesia principal a las 6 p. m.",
+    "image": "event-20261206-guadalupe-novena-revised-es.webp",
+    "gallery": [
+      {
+        "image": "event-20261206-guadalupe-novena-revised-en.webp",
+        "caption": "Flyer in English",
+        "captionEs": "Volante en inglés"
+      }
+    ]
   },
   "night-of-worship": {
     "title": "Noche de adoración",
@@ -262,13 +256,6 @@ window.OLG_EVENT_ES = {
     "location": "Nuestra Señora de Guadalupe, Helotes",
     "description": "Haga una pausa en este Adviento para orar con nuestra comunidad parroquial en la Noche de Adoración."
   },
-  "mrs-claus-shoppe": {
-    "title": "Tienda y panadería de la Sra. Claus",
-    "date": "5 y 6 de diciembre de 2026",
-    "time": "Sábado de 8 a. m. a mediodía. Domingo de 9 a. m. a 1 p. m.",
-    "location": "Salón parroquial de OLG, Helotes",
-    "description": "Visite la tienda y panadería de la Sra. Claus en el salón parroquial. Patrocinan las Hijas Católicas de la Divina Misericordia #2814."
-  },
   "breakfast-with-santa": {
     "title": "Desayuno con Santa en OLG",
     "date": "Sábado 5 de diciembre de 2026",
@@ -276,12 +263,12 @@ window.OLG_EVENT_ES = {
     "location": "Salón parroquial de OLG, Helotes",
     "description": "Traiga a su familia a desayunar y disfrutar de manualidades, pintura de caras y fotos con Santa. El Consejo 8306 de los Caballeros de Colón venderá boletos después de Misa el 21, 22, 28 y 29 de noviembre. Cuestan $5 por niño y $7 por adulto."
   },
-  "breakfast-with-santa-womans-club": {
-    "title": "Desayuno con Santa en el Woman’s Club",
-    "date": "Sábado 5 de diciembre de 2026",
-    "time": "9–11 a. m.",
-    "location": "Woman’s Club de San Antonio, 1717 San Pedro Ave., San Antonio",
-    "description": "Disfrute de un desayuno completo, fotos con Santa, pintura de caras, manualidades y bolsitas de dulces. Llame al 210-732-4811 para reservar a las 9, 9:30 o 10 a. m. De 0 a 2 años, gratis. De 3 a 12 años, $10. A partir de los 13 años, $20."
+  "mrs-claus-shoppe": {
+    "title": "Tienda y panadería de la Sra. Claus",
+    "date": "5 y 6 de diciembre de 2026",
+    "time": "Sábado de 8 a. m. a mediodía. Domingo de 9 a. m. a 1 p. m.",
+    "location": "Salón parroquial de OLG, Helotes",
+    "description": "Visite la tienda y panadería de la Sra. Claus en el salón parroquial. Patrocinan las Hijas Católicas de la Divina Misericordia #2814."
   },
   "first-saturday-rosary": {
     "title": "Rosario del primer sábado",
@@ -311,13 +298,6 @@ window.OLG_EVENT_ES = {
     "location": "Nuestra Señora de Guadalupe, Helotes",
     "description": "Celebre con nuestra comunidad parroquial la Misa de la Inmaculada Concepción de la Santísima Virgen María."
   },
-  "guadalupe-pilgrimage": {
-    "title": "Fiesta de Nuestra Señora de Guadalupe y peregrinación",
-    "date": "11 y 12 de diciembre de 2026",
-    "time": "Vigilia el viernes a las 6 p. m. Mañanitas el sábado a las 6 a. m. y Misa bilingüe a las 7 a. m.",
-    "location": "Nuestra Señora de Guadalupe, 13715 Riggs Road, Helotes",
-    "description": "11 de diciembre a las 6 p. m. en la iglesia: rosario, Matlachines, serenata y representación de las apariciones.\n\n12 de diciembre: Mañanitas con mariachi a las 6 a. m. y Misa bilingüe a las 7 a. m. El volante indica la bendición y salida de la peregrinación a las 8 a. m. El programa en línea indica que la peregrinación sale después de la Misa de las 7 a. m. A las 5 p. m., Misa con el arzobispo Gustavo en el Santuario de Nuestra Señora de Guadalupe en San Antonio. A las 7 p. m., Misa con el obispo Gary Janak en OLG Helotes. Consulte el programa de la fiesta para ver la ruta y las novedades."
-  },
   "guadalupe-religious-items-sale": {
     "title": "Venta de artículos religiosos de la Virgen de Guadalupe",
     "date": "11 y 12 de diciembre de 2026",
@@ -325,6 +305,13 @@ window.OLG_EVENT_ES = {
     "location": "Afuera de la iglesia de OLG en Helotes",
     "description": "Compre rosarios, rebozos y otros artículos religiosos durante las celebraciones guadalupanas. Su compra apoya a los peregrinos de OLG que viajarán a Seúl para la Jornada Mundial de la Juventud 2027.",
     "image": "event-20261206-guadalupe-religious-items-sale-es.webp"
+  },
+  "guadalupe-pilgrimage": {
+    "title": "Fiesta de Nuestra Señora de Guadalupe y peregrinación",
+    "date": "11 y 12 de diciembre de 2026",
+    "time": "Vigilia el viernes a las 6 p. m. Mañanitas el sábado a las 6 a. m. y Misa bilingüe a las 7 a. m.",
+    "location": "Nuestra Señora de Guadalupe, 13715 Riggs Road, Helotes",
+    "description": "11 de diciembre a las 6 p. m. en la iglesia: rosario, Matlachines, serenata y representación de las apariciones.\n\n12 de diciembre: Mañanitas con mariachi a las 6 a. m. y Misa bilingüe a las 7 a. m. El volante indica la bendición y salida de la peregrinación a las 8 a. m. El programa en línea indica que la peregrinación sale después de la Misa de las 7 a. m. A las 5 p. m., Misa con el arzobispo Gustavo en el Santuario de Nuestra Señora de Guadalupe en San Antonio. A las 7 p. m., Misa con el obispo Gary Janak en OLG Helotes. Consulte el programa de la fiesta para ver la ruta y las novedades."
   },
   "christmas-bazaar": {
     "title": "Bazar navideño de Stitching 4 Outreach",
