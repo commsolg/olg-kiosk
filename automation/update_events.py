@@ -337,6 +337,9 @@ WHAT TO INCLUDE
 - Ongoing devotions or ministries (e.g. Thursday Adoration) only when this bulletin promotes them with a flyer or an announcement box.
 - Leave out: the regular weekend/daily Mass and confession schedule, the pastor's letter, readings, prayer and sick lists, offertory or financial reports, staff and office information, and sponsor advertisements (usually on the last pages). Leave out anything that has already ended as of today's date.
 
+NEW EVENTS
+- Go through every page. Include EVERY upcoming event or notice the bulletin announces that is not already on the kiosk (for example Christmas and New Year's Masses, concerts, collections, sign-ups, classes, socials). Missing a new event is worse than including a borderline one.
+
 EXISTING EVENTS
 - You are given the events already on the kiosk. When the bulletin mentions one of them, return it with the same id and existing=true, with the details updated from the bulletin.
 - Do not return existing events the bulletin does not mention; they stay on the kiosk automatically until they end.
@@ -360,7 +363,8 @@ IMAGES
 
 LINKS
 - qr.url must be copied exactly from a decoded QR code (Q#) or a link listed for the page, or from the existing event. Never type, guess or shorten a URL. If a flyer's QR code was not decoded, use qr=null.
-- qr.label: a short action such as "Register for the Women’s ACTS Retreat"; qr.label_es in Spanish."""
+- qr.label: a short action such as "Register for the Women’s ACTS Retreat"; qr.label_es: the same in Spanish (never leave it empty).
+- Fill in every Spanish field (title_es, date_es, time_es, location_es, description_es); never leave one empty."""
 
 
 REVIEW_TOOL = {
@@ -396,7 +400,7 @@ def call_ai(content, tool, max_tokens=16000):
 
 def call_claude(content, tool, max_tokens):
     import anthropic
-    client = anthropic.Anthropic(max_retries=4, timeout=900)
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip(), max_retries=4, timeout=900)
     resp = client.messages.create(
         model=AI_MODEL or "claude-sonnet-5-5", max_tokens=max_tokens, system=SYSTEM, tools=[tool],
         tool_choice={"type": "tool", "name": tool["name"]},
@@ -437,7 +441,7 @@ def call_openrouter(content, tool, max_tokens):
                                           + json.dumps(tool["input_schema"])})
     body = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 16000),
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": parts}]}
-    headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "Content-Type": "application/json",
+    headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY'].strip()}", "Content-Type": "application/json",
                "HTTP-Referer": "https://commsolg.github.io/olg-kiosk/", "X-Title": "OLG Kiosk Bulletin Bot"}
     last = ""
     for attempt in range(5):
@@ -483,7 +487,7 @@ def call_gemini(content, tool, max_tokens):
                              "maxOutputTokens": max(max_tokens * 2, 32768)},
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"}
+    headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip(), "Content-Type": "application/json"}
     resp = None
     for attempt in range(6):
         resp = requests.post(url, headers=headers, json=body, timeout=900)
@@ -650,13 +654,17 @@ def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
                 changes["warnings"].append(f"{e['title']}: the flyer's QR code opens a Google Form's edit page, "
                                            "which the public cannot use. Add the public form link by hand.")
             elif url in known_urls:
-                e["flyerQr"] = {"url": url, "label": qr.get("label", ""), "labelEs": qr.get("label_es", "")}
+                same = old_qr.get("url") == url
+                label = (qr.get("label") or "").strip() or (old_qr.get("label") if same else "") or "Open the flyer link"
+                label_es = ((qr.get("label_es") or "").strip() or (old_qr.get("labelEs") if same else "")
+                            or "Abra el enlace del volante")
+                e["flyerQr"] = {"url": url, "label": label, "labelEs": label_es}
             else:
                 changes["warnings"].append(f"{e['title']}: ignored a link that was not printed in the bulletin ({url}).")
 
         s = dict(es.get(eid, {}))
         for k in ("title", "date", "time", "location", "description"):
-            s[k] = (ev.get(k + "_es") or "").strip()
+            s[k] = (ev.get(k + "_es") or "").strip() or s.get(k, "")
 
         for which in ("flyer", "flyer_es"):
             found = flyer_box(ev.get(which), pages)
@@ -717,6 +725,8 @@ def validate(en, es):
             problems.append(f"{name}: picture file {e['image']} is missing")
         if e.get("endsAt") and not parse_when(e["endsAt"]):
             problems.append(f"{name}: endsAt '{e['endsAt']}' is not a valid time")
+        if e.get("flyerQr") and e["flyerQr"].get("url") and not e["flyerQr"].get("labelEs"):
+            e["flyerQr"]["labelEs"] = "Abra el enlace del volante"
         s = es.get(e.get("id"), {})
         if not s.get("title"):
             problems.append(f"{name}: missing Spanish version")
@@ -728,6 +738,9 @@ def validate(en, es):
 
 # ------------------------------------------------------------------- main
 
+REPORT_FILE = ROOT / "automation" / "last-run.md"
+
+
 def summary(lines):
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     text = "\n".join(lines) + "\n"
@@ -735,6 +748,8 @@ def summary(lines):
     if path:
         with open(path, "a", encoding="utf-8") as fh:
             fh.write(text)
+    stamp = dt.datetime.now(TZ).strftime("%A, %B %-d, %Y at %-I:%M %p")
+    REPORT_FILE.write_text(f"# Last bot run: {stamp} (Central)\n\n{text}", encoding="utf-8")
 
 
 def main():
@@ -750,7 +765,7 @@ def main():
     en, es = read_events()
     en, es, expired = prune(en, es, now)
     state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
-    commit_msg = "Remove past events"
+    commit_msg = "Remove past events" if expired else "Daily bulletin check: nothing new"
     report = []
     if expired:
         report.append("**Removed (already over):** " + ", ".join(expired))
@@ -811,5 +826,11 @@ if __name__ == "__main__":
         main()
     except BotError as exc:
         summary(["### ❌ The kiosk was not updated", str(exc),
+                 "The kiosk keeps showing the current events, and past events still disappear on their own."])
+        sys.exit(1)
+    except Exception as exc:  # unexpected problem: record it so a helper can see it without the GitHub log
+        import traceback
+        summary(["### ❌ The kiosk was not updated (unexpected error)", f"{type(exc).__name__}: {exc}",
+                 "```", "".join(traceback.format_exc()[-3000:]), "```",
                  "The kiosk keeps showing the current events, and past events still disappear on their own."])
         sys.exit(1)

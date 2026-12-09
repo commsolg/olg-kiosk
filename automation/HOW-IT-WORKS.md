@@ -13,7 +13,7 @@ This guide is for parish staff. No programming is needed.
 
 ## Where to look
 
-- **See what the bot did:** on GitHub, open the repository → **Actions** tab → **Bulletin bot** → click a run. The summary lists events added, updated and removed.
+- **See what the bot did:** open `automation/last-run.md` in the repository. The bot rewrites it after every run with the events it added, updated and removed, or the problem it hit. (The same summary is on the Actions tab → **Bulletin bot** → a run.)
 - **If something goes wrong**, GitHub emails the account that owns the repository (comms@olghelotes.org). Nothing on the kiosk breaks: it keeps showing the current events.
 
 ## Common tasks
@@ -51,7 +51,7 @@ Actions tab → **Bulletin bot** → "…" menu → **Disable workflow**. Then u
 
 ## For a technical helper
 
-- Bot: `automation/update_events.py` (Python). Workflow: `.github/workflows/bulletin-bot.yml`.
+- Bot: `automation/update_events.py` (Python). Workflow: `.github/workflows/bulletin-bot.yml`. Run report: `automation/last-run.md`.
 - Past-event hiding and kiosk refresh: `automation/events_runtime.js`, which the bot copies to the end of `events.js`.
 - Last bulletin read: `automation/state.json`. Delete its contents (leave `{}`) to make the bot read the current bulletin again.
 - Test without the AI or the internet:
