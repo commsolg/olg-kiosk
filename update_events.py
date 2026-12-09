@@ -1,0 +1,836 @@
+#!/usr/bin/env python3
+"""
+OLG Kiosk bulletin bot.
+
+Runs every morning on GitHub (see .github/workflows/bulletin-bot.yml):
+  1. Removes events from events.js that have already ended.
+  2. Checks DiscoverMass for a new bulletin. If there is none, it stops here.
+  3. Reads the new bulletin with AI, crops the flyers, and adds or updates events.
+
+AI service, whichever secret is set: OPENROUTER_API_KEY (free models, sign in with
+GitHub, no phone or card), GEMINI_API_KEY (Google's free tier), or ANTHROPIC_API_KEY (paid Claude).
+
+Plain-English instructions for people: automation/HOW-IT-WORKS.md
+"""
+import argparse
+import base64
+import datetime as dt
+import hashlib
+import html
+import io
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent
+EVENTS_JS = ROOT / "events.js"
+STATE_FILE = ROOT / "automation" / "state.json"
+RUNTIME_JS = ROOT / "automation" / "events_runtime.js"
+
+TZ = ZoneInfo("America/Chicago")
+PARISH_PAGE = os.environ.get("BULLETIN_PAGE") or "https://discovermass.com/church/our-lady-of-guadalupe-helotes-tx/"
+AI_MODEL = (os.environ.get("AI_MODEL") or "").strip()  # optional override, e.g. "gemini-flash-latest"
+# A weekly item like "Thursday Adoration" is dropped if no bulletin has mentioned it for this many days.
+RECURRING_STALE_DAYS = int(os.environ.get("RECURRING_STALE_DAYS") or 35)
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/124.0 Safari/537.36 OLG-Kiosk-Bot (comms@olghelotes.org)",
+}
+RENDER_DPI = 220
+MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], start=1)}
+
+FILE_HEADER = """/*
+ * Parish events for the kiosk homepage and the Events page.
+ * Updated automatically by the bulletin bot every morning (see automation/HOW-IT-WORKS.md).
+ * You can also edit this file by hand on GitHub. Each event needs an "endsAt" time,
+ * for example "2026-12-20T22:00:00-06:00"; it disappears from the screens after that time.
+ */
+"""
+
+
+class BotError(Exception):
+    """A problem a person should read about. The message is shown in the GitHub email."""
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+# ---------------------------------------------------------------- events.js
+
+def read_events():
+    text = EVENTS_JS.read_text(encoding="utf-8")
+    en = re.search(r"window\.OLG_EVENTS\s*=\s*(\[.*?\n\]);", text, re.S)
+    es = re.search(r"window\.OLG_EVENT_ES\s*=\s*(\{.*?\n\});", text, re.S)
+    if not en:
+        raise BotError("events.js could not be read: the list of events (window.OLG_EVENTS) was not found.")
+    try:
+        return json.loads(en.group(1)), (json.loads(es.group(1)) if es else {})
+    except json.JSONDecodeError as exc:
+        raise BotError(f"events.js has a typing mistake near line {exc.lineno}: {exc.msg}. "
+                       "Fix it on GitHub (a missing comma or quote is the usual cause).") from exc
+
+
+def write_events(en, es):
+    runtime = RUNTIME_JS.read_text(encoding="utf-8")
+    body = (FILE_HEADER
+            + "window.OLG_EVENTS = " + json.dumps(en, indent=2, ensure_ascii=False) + ";\n\n"
+            + "window.OLG_EVENT_ES = " + json.dumps(es, indent=2, ensure_ascii=False) + ";\n\n"
+            + runtime)
+    EVENTS_JS.write_text(body, encoding="utf-8")
+
+
+def parse_when(value):
+    if not value:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=TZ)
+
+
+def iso_local(value):
+    """'2026-12-12T21:30' (Central) -> '2026-12-12T21:30:00-06:00'."""
+    t = parse_when(value)
+    return t.astimezone(TZ).isoformat(timespec="seconds") if t else None
+
+
+def prune(en, es, now):
+    kept, removed = [], []
+    for e in en:
+        ends = parse_when(e.get("endsAt"))
+        stale = False
+        if e.get("recurring") and not ends and e.get("lastSeen"):
+            try:
+                stale = (now.date() - dt.date.fromisoformat(e["lastSeen"])).days > RECURRING_STALE_DAYS
+            except ValueError:
+                pass
+        if (ends and ends <= now) or stale:
+            removed.append(e.get("title", e.get("id")))
+        else:
+            kept.append(e)
+    ids = {e["id"] for e in kept}
+    return kept, {k: v for k, v in es.items() if k in ids}, removed
+
+
+def sort_events(en):
+    def key(e):
+        start = parse_when(e.get("startsAt"))
+        return (1 if e.get("recurring") else 0,
+                start or dt.datetime.max.replace(tzinfo=TZ),
+                e.get("title", ""))
+    return sorted(en, key=key)
+
+
+# ------------------------------------------------------------- the bulletin
+
+def _date_near(text, pos):
+    best = None
+    pattern = r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(20\d\d)\b"
+    for m in re.finditer(pattern, text, re.I):
+        try:
+            d = dt.date(int(m.group(3)), MONTHS[m.group(1)[:3].lower()], int(m.group(2)))
+        except ValueError:
+            continue
+        dist = abs(m.start() - pos)
+        if dist < 2500 and (best is None or dist < best[0]):
+            best = (dist, d)
+    return best[1] if best else None
+
+
+def find_bulletin(today):
+    r = requests.get(PARISH_PAGE, headers=HEADERS, timeout=60)
+    r.raise_for_status()
+    page = html.unescape(r.text)
+    found = {}
+    for m in re.finditer(r"(?:https?:)?//bulletins\.discovermass\.com/download\.php\?bulletin=[^\"'\s<>]+", page):
+        url = m.group(0)
+        url = "https:" + url if url.startswith("//") else url
+        found.setdefault(url, _date_near(page, m.start()))
+    if not found:
+        raise BotError(f"No bulletin download link was found on {PARISH_PAGE}. "
+                       "DiscoverMass may have changed their page.")
+    dated = [(d, u) for u, d in found.items() if d]
+    if dated:
+        date, url = max(dated)
+    else:  # no dates on the page: the first link is the current bulletin, dated the coming Sunday
+        url = next(iter(found))
+        date = today + dt.timedelta(days=(6 - today.weekday()) % 7)
+    return url, date
+
+
+def download_pdf(url):
+    r = requests.get(url, headers=HEADERS, timeout=180)
+    r.raise_for_status()
+    if r.content[:5] == b"%PDF-":
+        return r.content
+    m = re.search(r"""(?:href|src)=["']([^"']+?\.pdf[^"']*)["']""", r.text, re.I)
+    if m:
+        r2 = requests.get(requests.compat.urljoin(r.url, html.unescape(m.group(1))), headers=HEADERS, timeout=180)
+        if r2.content[:5] == b"%PDF-":
+            return r2.content
+    raise BotError(f"The bulletin link did not give a PDF file: {url}")
+
+
+# --------------------------------------------------------- reading the PDF
+
+def decode_qr(img):
+    """Return [(text, (x0, y0, x1, y1) in image pixels)] for QR codes in a PIL image."""
+    import cv2
+    import numpy as np
+    arr = cv2.cvtColor(np.array(img.convert("RGB")), cv2.COLOR_RGB2GRAY)
+    det = cv2.QRCodeDetector()
+    out = []
+    try:
+        ok, texts, points, _ = det.detectAndDecodeMulti(arr)
+    except cv2.error:
+        ok, texts, points = False, [], None
+    if ok and points is not None:
+        for text, pts in zip(texts, points):
+            if text:
+                xs, ys = pts[:, 0], pts[:, 1]
+                out.append((text.strip(), (float(xs.min()), float(ys.min()), float(xs.max()), float(ys.max()))))
+    return out
+
+
+def analyze_pdf(pdf_bytes):
+    import pdfplumber
+    import pypdfium2 as pdfium
+
+    doc = pdfium.PdfDocument(pdf_bytes)
+    scale = RENDER_DPI / 72
+    pages = []
+    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pl:
+        for i, p in enumerate(pl.pages):
+            W, H = float(p.width), float(p.height)
+            render = doc[i].render(scale=scale).to_pil().convert("RGB")
+            sx, sy = render.width / W, render.height / H
+
+            cands = []
+            for im in p.images:
+                x0, y0 = max(0.0, float(im["x0"])), max(0.0, float(im["top"]))
+                x1, y1 = min(W, float(im["x1"])), min(H, float(im["bottom"]))
+                if (x1 - x0) * (y1 - y0) < 0.03 * W * H:
+                    continue
+                if any(abs(a - x0) + abs(b - y0) + abs(c - x1) + abs(d - y1) < 12 for a, b, c, d in cands):
+                    continue
+                cands.append((x0, y0, x1, y1))
+            cands = sorted(cands, key=lambda b: (round(b[1] / 40), b[0]))[:16]
+
+            links = sorted({h["uri"].strip() for h in (p.hyperlinks or []) if h.get("uri")})
+
+            qrs = {}
+            for text, (a, b, c, d) in decode_qr(render):
+                qrs.setdefault(text, (a / sx, b / sy, c / sx, d / sy))
+            for (x0, y0, x1, y1) in cands:  # small QR codes read better when enlarged
+                crop = render.crop((int(x0 * sx), int(y0 * sy), int(x1 * sx), int(y1 * sy)))
+                crop = crop.resize((crop.width * 2, crop.height * 2))
+                for text, (a, b, c, d) in decode_qr(crop):
+                    qrs.setdefault(text, (x0 + a / 2 / sx, y0 + b / 2 / sy, x0 + c / 2 / sx, y0 + d / 2 / sy))
+
+            pages.append({"n": i + 1, "w": W, "h": H, "render": render,
+                          "cands": cands, "links": links,
+                          "qrs": [{"url": u, "box": b} for u, b in qrs.items()]})
+    return pages
+
+
+def norm(box, page):
+    x0, y0, x1, y1 = box
+    return [round(x0 / page["w"] * 1000), round(y0 / page["h"] * 1000),
+            round(x1 / page["w"] * 1000), round(y1 / page["h"] * 1000)]
+
+
+def page_picture(page, max_side=1568):
+    img = page["render"].copy()
+    draw = ImageDraw.Draw(img)
+    sx, sy = img.width / page["w"], img.height / page["h"]
+    width = max(3, img.width // 400)
+    for k, (x0, y0, x1, y1) in enumerate(page["cands"], start=1):
+        draw.rectangle((x0 * sx, y0 * sy, x1 * sx, y1 * sy), outline=(220, 0, 0), width=width)
+        draw.rectangle((x0 * sx, y0 * sy, x0 * sx + 70, y0 * sy + 34), fill=(220, 0, 0))
+        draw.text((x0 * sx + 8, y0 * sy + 6), f"C{k}", fill=(255, 255, 255), font_size=24)
+    for k, q in enumerate(page["qrs"], start=1):
+        x0, y0, x1, y1 = q["box"]
+        draw.rectangle((x0 * sx, y0 * sy, x1 * sx, y1 * sy), outline=(0, 90, 220), width=width)
+        draw.text((x0 * sx, max(0, y0 * sy - 28)), f"Q{k}", fill=(0, 90, 220), font_size=24)
+    img.thumbnail((max_side, max_side))
+    return jpeg_b64(img)
+
+
+def jpeg_b64(img, quality=80):
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, "JPEG", quality=quality)
+    return base64.standard_b64encode(buf.getvalue()).decode()
+
+
+def image_block(b64):
+    return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}}
+
+
+# ------------------------------------------------------------ asking the AI
+
+FLYER_SCHEMA = {
+    "type": ["object", "null"],
+    "description": "Where the flyer or announcement is. null = keep the event's current image.",
+    "properties": {
+        "page": {"type": "integer"},
+        "candidate": {"type": ["string", "null"], "description": "A red box label like 'C2' if it is exactly this flyer."},
+        "box": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4,
+                "description": "[x0, y0, x1, y1] on a 0-1000 scale of the page, if no red box fits."},
+    },
+    "required": ["page"],
+}
+
+EVENTS_TOOL = {
+    "name": "submit_events",
+    "description": "Submit the events found in this bulletin.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "events": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {"type": "string", "description": "Existing id if this is an existing event, else a new short slug like 'christmas-posada'."},
+                        "existing": {"type": "boolean"},
+                        "title": {"type": "string"}, "date": {"type": "string"}, "time": {"type": "string"},
+                        "location": {"type": "string"}, "description": {"type": "string"},
+                        "title_es": {"type": "string"}, "date_es": {"type": "string"}, "time_es": {"type": "string"},
+                        "location_es": {"type": "string"}, "description_es": {"type": "string"},
+                        "startsAt": {"type": "string", "description": "YYYY-MM-DDTHH:MM, Central time"},
+                        "endsAt": {"type": ["string", "null"], "description": "YYYY-MM-DDTHH:MM, Central time. null only for recurring events with no end."},
+                        "recurring": {"type": "boolean"},
+                        "flyer": FLYER_SCHEMA,
+                        "flyer_es": FLYER_SCHEMA,
+                        "qr": {
+                            "type": ["object", "null"],
+                            "properties": {"url": {"type": "string"}, "label": {"type": "string"}, "label_es": {"type": "string"}},
+                            "required": ["url", "label", "label_es"],
+                        },
+                    },
+                    "required": ["id", "existing", "title", "date", "time", "location", "description",
+                                 "title_es", "date_es", "time_es", "location_es", "description_es",
+                                 "startsAt", "endsAt", "recurring", "flyer", "flyer_es", "qr"],
+                },
+            },
+            "cancelled_ids": {"type": "array", "items": {"type": "string"}},
+            "notes": {"type": "string", "description": "One or two sentences for the parish staff about anything unclear."},
+        },
+        "required": ["events", "cancelled_ids", "notes"],
+    },
+}
+
+SYSTEM = """You keep the events list current for the Our Lady of Guadalupe Catholic Church (Helotes, Texas) touch-screen kiosk and events website. Each week you read the new parish bulletin and submit the events in it.
+
+WHAT TO INCLUDE
+- Upcoming parish events and time-limited notices people can attend, join, sign up for or give to: special Masses and holy days, reconciliation services, novenas, retreats, socials, sales, drives and collections, registrations, information meetings, youth and family events.
+- Ongoing devotions or ministries (e.g. Thursday Adoration) only when this bulletin promotes them with a flyer or an announcement box.
+- Leave out: the regular weekend/daily Mass and confession schedule, the pastor's letter, readings, prayer and sick lists, offertory or financial reports, staff and office information, and sponsor advertisements (usually on the last pages). Leave out anything that has already ended as of today's date.
+
+NEW EVENTS
+- Go through every page. Include EVERY upcoming event or notice the bulletin announces that is not already on the kiosk (for example Christmas and New Year's Masses, concerts, collections, sign-ups, classes, socials). Missing a new event is worse than including a borderline one.
+
+EXISTING EVENTS
+- You are given the events already on the kiosk. When the bulletin mentions one of them, return it with the same id and existing=true, with the details updated from the bulletin.
+- Do not return existing events the bulletin does not mention; they stay on the kiosk automatically until they end.
+- Put an id in cancelled_ids only when the bulletin says the event is cancelled.
+
+STYLE (match the existing entries)
+- English title in title case, no ALL CAPS. Dates like "Saturday, December 5, 2026", "December 5–6, 2026", "By December 15, 2026", "Thursdays". Times like "6 p.m.", "8–10 a.m.", "9:30 a.m.–noon"; "" if no time. Use an en dash (–) for ranges and curly apostrophes (’).
+- Description: 1–3 warm, plain sentences inviting the reader, with the practical details (cost, who is invited, how to sign up). No emojis. Use "\\n\\n" between paragraphs if a schedule really needs it.
+- Location: the specific room or building if given, otherwise "Our Lady of Guadalupe, Helotes".
+- Spanish: natural parish Spanish using "usted". Dates like "Sábado 5 de diciembre de 2026", "Del 3 al 11 de diciembre de 2026", "5 y 6 de diciembre de 2026", "Jueves". Times like "6 p. m.", "8–10 a. m.", "mediodía". If the bulletin prints the event in Spanish, use its wording.
+
+TIMING
+- startsAt: when it begins, Central time, "YYYY-MM-DDTHH:MM" (use T00:00 if there is no time).
+- endsAt: the moment it should disappear from the kiosk. Use the end time of the last session. If only a start time is given, add the usual length (Mass 1 hour, most events 2 hours). If only a date, use 23:59 that day. A deadline ("by December 15") ends at 23:59 that day. A registration for a later event ends when that event ends.
+- Recurring with no end date ("Thursdays", "First Saturday of each month"): recurring=true, endsAt=null. Otherwise recurring=false.
+
+IMAGES
+- Every new event needs a picture: give flyer.page and either a red box label (candidate, e.g. "C2") if that box is exactly this flyer, or a box [x0, y0, x1, y1] on a 0–1000 scale of the page. The box must contain the whole flyer or announcement (from its heading through any QR code) and nothing from neighboring items.
+- If there are separate English and Spanish flyers, put the Spanish one in flyer_es; otherwise flyer_es=null.
+- For an existing event, give a flyer only if this bulletin has a flyer or announcement box for it; otherwise flyer=null to keep the current picture.
+
+LINKS
+- qr.url must be copied exactly from a decoded QR code (Q#) or a link listed for the page, or from the existing event. Never type, guess or shorten a URL. If a flyer's QR code was not decoded, use qr=null.
+- qr.label: a short action such as "Register for the Women’s ACTS Retreat"; qr.label_es: the same in Spanish (never leave it empty).
+- Fill in every Spanish field (title_es, date_es, time_es, location_es, description_es); never leave one empty."""
+
+
+REVIEW_TOOL = {
+    "name": "review_crops",
+    "description": "Report whether each crop is correct.",
+    "input_schema": {
+        "type": "object",
+        "properties": {"crops": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "key": {"type": "string"},
+                "ok": {"type": "boolean"},
+                "box": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4,
+                        "description": "Corrected [x0, y0, x1, y1] on a 0-1000 scale of the page, when ok is false."},
+            },
+            "required": ["key", "ok"]}}},
+        "required": ["crops"],
+    },
+}
+
+
+def call_ai(content, tool, max_tokens=16000):
+    """Send text and pictures to the AI and get back JSON shaped like tool["input_schema"]."""
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return call_openrouter(content, tool, max_tokens)
+    if os.environ.get("GEMINI_API_KEY"):
+        return call_gemini(content, tool, max_tokens)
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return call_claude(content, tool, max_tokens)
+    raise BotError("No AI key is set up. Create a free key at https://openrouter.ai/settings/keys "
+                   "and save it on GitHub under Settings → Secrets and variables → Actions as OPENROUTER_API_KEY.")
+
+
+def call_claude(content, tool, max_tokens):
+    import anthropic
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip(), max_retries=4, timeout=900)
+    resp = client.messages.create(
+        model=AI_MODEL or "claude-sonnet-5-5", max_tokens=max_tokens, system=SYSTEM, tools=[tool],
+        tool_choice={"type": "tool", "name": tool["name"]},
+        messages=[{"role": "user", "content": content}],
+    )
+    if resp.stop_reason == "max_tokens":
+        raise BotError("The AI's answer was cut off (too long). Re-run the workflow.")
+    for block in resp.content:
+        if block.type == "tool_use":
+            return block.input
+    raise BotError("The AI did not return any events.")
+
+
+def parse_json_reply(text, tool):
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", (text or "").strip())
+    start = min([i for i in (text.find("{"), text.find("[")) if i >= 0], default=-1)
+    if start > 0:
+        text = text[start:]
+    result = json.loads(text)
+    if isinstance(result, list) and tool["name"] == "submit_events":
+        result = {"events": result, "cancelled_ids": [], "notes": ""}
+    if not isinstance(result, dict):
+        raise json.JSONDecodeError("not an object", text, 0)
+    return result
+
+
+def call_openrouter(content, tool, max_tokens):
+    import time
+    model = AI_MODEL or "openrouter/free"
+    parts = []
+    for block in content:
+        if block["type"] == "text":
+            parts.append({"type": "text", "text": block["text"]})
+        else:
+            src = block["source"]
+            parts.append({"type": "image_url", "image_url": {"url": f"data:{src['media_type']};base64,{src['data']}"}})
+    parts.append({"type": "text", "text": "Reply with only a JSON object (no other text) that follows this JSON schema:\n"
+                                          + json.dumps(tool["input_schema"])})
+    body = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 16000),
+            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": parts}]}
+    headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY'].strip()}", "Content-Type": "application/json",
+               "HTTP-Referer": "https://commsolg.github.io/olg-kiosk/", "X-Title": "OLG Kiosk Bulletin Bot"}
+    last = ""
+    for attempt in range(5):
+        resp = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers, json=body, timeout=900)
+        if resp.status_code == 401:
+            raise BotError("OpenRouter refused the API key. Create a new one at https://openrouter.ai/settings/keys "
+                           "and replace the OPENROUTER_API_KEY secret on GitHub.")
+        if resp.status_code in (429, 500, 502, 503, 504):
+            last = f"OpenRouter was busy ({resp.status_code}): {resp.text[:300]}"
+            time.sleep(min(30 * (attempt + 1), 120))
+            continue
+        if resp.status_code != 200:
+            raise BotError(f"OpenRouter returned an error ({resp.status_code}): {resp.text[:500]}")
+        data = resp.json()
+        if data.get("error"):
+            last = f"OpenRouter error: {str(data['error'])[:300]}"
+            time.sleep(20)
+            continue
+        choice = (data.get("choices") or [{}])[0]
+        try:
+            return parse_json_reply((choice.get("message") or {}).get("content"), tool)
+        except json.JSONDecodeError:
+            last = f"The AI's answer was not readable (model {data.get('model', model)})."
+            log(f"  {last} Trying again…")
+    raise BotError(last + " Nothing was changed; the bot will try again tomorrow.")
+
+
+def call_gemini(content, tool, max_tokens):
+    import time
+    model = AI_MODEL or "gemini-flash-latest"
+    parts = []
+    for block in content:
+        if block["type"] == "text":
+            parts.append({"text": block["text"]})
+        else:
+            parts.append({"inline_data": {"mime_type": block["source"]["media_type"], "data": block["source"]["data"]}})
+    parts.append({"text": "Reply with only a JSON object (no other text) that follows this JSON schema:\n"
+                          + json.dumps(tool["input_schema"])})
+    body = {
+        "systemInstruction": {"parts": [{"text": SYSTEM}]},
+        "contents": [{"role": "user", "parts": parts}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2,
+                             "maxOutputTokens": max(max_tokens * 2, 32768)},
+    }
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip(), "Content-Type": "application/json"}
+    resp = None
+    for attempt in range(6):
+        resp = requests.post(url, headers=headers, json=body, timeout=900)
+        if resp.status_code in (429, 500, 503, 504):  # busy or free-tier limit: wait and try again
+            time.sleep(min(30 * (attempt + 1), 120))
+            continue
+        break
+    if resp.status_code == 404:
+        raise BotError(f"Gemini does not offer the model '{model}' any more. On GitHub, go to Settings → Secrets and "
+                       "variables → Actions → Variables and set AI_MODEL to a current Flash model name "
+                       "(see https://ai.google.dev/gemini-api/docs/models).")
+    if resp.status_code in (400, 401, 403) and "API key" in resp.text:
+        raise BotError("Gemini refused the API key. Create a new one at https://aistudio.google.com/apikey "
+                       "and replace the GEMINI_API_KEY secret on GitHub.")
+    if resp.status_code != 200:
+        raise BotError(f"Gemini returned an error ({resp.status_code}): {resp.text[:500]}")
+    data = resp.json()
+    cand = (data.get("candidates") or [{}])[0]
+    if cand.get("finishReason") == "MAX_TOKENS":
+        raise BotError("The AI's answer was cut off (too long). Re-run the workflow.")
+    text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought"))
+    try:
+        return parse_json_reply(text, tool)
+    except json.JSONDecodeError:
+        raise BotError(f"The AI's answer was not readable. It began: {text[:300]!r}")
+
+
+def page_header(page):
+    lines = [f"PAGE {page['n']}"]
+    if page["cands"]:
+        lines.append("Red boxes: " + "; ".join(f"C{k} {norm(b, page)}" for k, b in enumerate(page["cands"], 1)))
+    if page["qrs"]:
+        lines.append("Decoded QR codes (blue): " + "; ".join(
+            f"Q{k} {norm(q['box'], page)} -> {q['url']}" for k, q in enumerate(page["qrs"], 1)))
+    if page["links"]:
+        lines.append("Links in the PDF: " + "; ".join(page["links"]))
+    return "\n".join(lines)
+
+
+def read_bulletin(pages, en, es, bulletin_date, today):
+    existing = [dict(e, es=es.get(e["id"], {})) for e in en]
+    content = [{"type": "text", "text":
+                f"Today is {today:%A, %B %-d, %Y}. This is the bulletin for {bulletin_date:%A, %B %-d, %Y}.\n\n"
+                "Events already on the kiosk:\n" + json.dumps(existing, ensure_ascii=False, indent=1)}]
+    for page in pages:
+        content.append({"type": "text", "text": page_header(page)})
+        content.append(image_block(page_picture(page)))
+    content.append({"type": "text", "text": "Submit this bulletin's events."})
+    return call_ai(content, EVENTS_TOOL)
+
+
+# ---------------------------------------------------------------- flyers
+
+def flyer_box(flyer, pages):
+    """Return (page, box in PDF points) or None."""
+    if not flyer or not flyer.get("page"):
+        return None
+    n = int(flyer["page"])
+    if not 1 <= n <= len(pages):
+        return None
+    page = pages[n - 1]
+    cand = (flyer.get("candidate") or "").strip().upper()
+    if cand.startswith("C") and cand[1:].isdigit() and 1 <= int(cand[1:]) <= len(page["cands"]):
+        return page, page["cands"][int(cand[1:]) - 1]
+    box = flyer.get("box")
+    if box and len(box) == 4:
+        return page, from_norm(box, page)
+    return None
+
+
+def from_norm(box, page, pad=0.012):
+    x0, y0, x1, y1 = [max(0.0, min(1000.0, float(v))) / 1000 for v in box]
+    x0, x1 = sorted((x0, x1))
+    y0, y1 = sorted((y0, y1))
+    x0, y0, x1, y1 = max(0, x0 - pad), max(0, y0 - pad), min(1, x1 + pad), min(1, y1 + pad)
+    return x0 * page["w"], y0 * page["h"], x1 * page["w"], y1 * page["h"]
+
+
+def crop(page, box):
+    img = page["render"]
+    sx, sy = img.width / page["w"], img.height / page["h"]
+    x0, y0, x1, y1 = box
+    return img.crop((int(x0 * sx), int(y0 * sy), int(x1 * sx), int(y1 * sy)))
+
+
+def review_crops(jobs, pages):
+    """Ask the AI to check each crop once and fix boxes that cut off or include too much."""
+    if not jobs:
+        return
+    content = [{"type": "text", "text":
+                "Check each cropped flyer. A crop is ok when it shows the whole flyer or announcement for the "
+                "named event (heading through any QR code) and nothing important from neighboring items. If not, "
+                "give a corrected box on the 0–1000 scale of its page."}]
+    used = sorted({j["page"]["n"] for j in jobs})
+    for n in used:
+        content.append({"type": "text", "text": page_header(pages[n - 1])})
+        content.append(image_block(page_picture(pages[n - 1])))
+    for j in jobs:
+        content.append({"type": "text", "text":
+                        f"Crop {j['key']}: '{j['title']}' from page {j['page']['n']}, box {norm(j['box'], j['page'])}"})
+        img = crop(j["page"], j["box"])
+        img.thumbnail((1000, 1000))
+        content.append(image_block(jpeg_b64(img)))
+    try:
+        result = call_ai(content, REVIEW_TOOL, max_tokens=4000)
+    except Exception as exc:  # the first pass already worked; keep its crops
+        log(f"Crop review skipped: {exc}")
+        return
+    by_key = {j["key"]: j for j in jobs}
+    for item in result.get("crops", []):
+        j = by_key.get(item.get("key"))
+        if j and not item.get("ok") and item.get("box") and len(item["box"]) == 4:
+            j["box"] = from_norm(item["box"], j["page"])
+            log(f"  Adjusted crop for {j['title']}")
+
+
+def save_webp(img, name):
+    img = img.convert("RGB")
+    img.thumbnail((1600, 1600))
+    img.save(ROOT / name, "WEBP", quality=82, method=6)
+    return name
+
+
+# ---------------------------------------------------------------- merging
+
+def slug(text):
+    s = re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
+    return s[:60] or "event"
+
+
+def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
+    by_id = {e["id"]: e for e in en}
+    stamp = f"{bulletin_date:%Y%m%d}"
+    changes = {"added": [], "updated": [], "cancelled": [], "warnings": []}
+
+    for cid in result.get("cancelled_ids", []):
+        if cid in by_id:
+            changes["cancelled"].append(by_id.pop(cid)["title"])
+            es.pop(cid, None)
+
+    jobs, staged = [], []
+    for ev in result.get("events", []):
+        eid = slug(ev.get("id") or ev.get("title"))
+        old = by_id.get(eid)
+        e = dict(old) if old else {"id": eid}
+        for k in ("title", "date", "time", "location", "description"):
+            e[k] = (ev.get(k) or "").strip()
+        e["startsAt"] = iso_local(ev.get("startsAt"))
+        e["endsAt"] = iso_local(ev.get("endsAt"))
+        e["recurring"] = bool(ev.get("recurring"))
+        e["lastSeen"] = bulletin_date.isoformat()
+        if not e["endsAt"] and not e["recurring"]:
+            changes["warnings"].append(f"{e['title']}: no end time was given, so it was skipped.")
+            continue
+        ends = parse_when(e["endsAt"])
+        if ends and ends <= now:
+            continue
+
+        qr = ev.get("qr")
+        old_qr = (old or {}).get("flyerQr") or {}
+        if qr and qr.get("url") and not old_qr.get("responderLink"):  # a hand-picked public signup link wins
+            url = qr["url"].strip()
+            if re.search(r"docs\.google\.com/forms/.*/edit", url):
+                changes["warnings"].append(f"{e['title']}: the flyer's QR code opens a Google Form's edit page, "
+                                           "which the public cannot use. Add the public form link by hand.")
+            elif url in known_urls:
+                same = old_qr.get("url") == url
+                label = (qr.get("label") or "").strip() or (old_qr.get("label") if same else "") or "Open the flyer link"
+                label_es = ((qr.get("label_es") or "").strip() or (old_qr.get("labelEs") if same else "")
+                            or "Abra el enlace del volante")
+                e["flyerQr"] = {"url": url, "label": label, "labelEs": label_es}
+            else:
+                changes["warnings"].append(f"{e['title']}: ignored a link that was not printed in the bulletin ({url}).")
+
+        s = dict(es.get(eid, {}))
+        for k in ("title", "date", "time", "location", "description"):
+            s[k] = (ev.get(k + "_es") or "").strip() or s.get(k, "")
+
+        for which in ("flyer", "flyer_es"):
+            found = flyer_box(ev.get(which), pages)
+            if found:
+                page, box = found
+                key = f"{eid}{'-es' if which == 'flyer_es' else ''}"
+                jobs.append({"key": key, "title": e["title"], "page": page, "box": box, "which": which})
+        staged.append((e, s, old))
+        by_id[eid] = e
+        es[eid] = s
+
+    if review:
+        review_crops(jobs, pages)
+    job_by_key = {j["key"]: j for j in jobs}
+    for e, s, old in staged:
+        eid = e["id"]
+        en_job, es_job = job_by_key.get(eid), job_by_key.get(eid + "-es")
+        if en_job:
+            e["image"] = save_webp(crop(en_job["page"], en_job["box"]), f"event-{stamp}-{eid}.webp")
+        if es_job:
+            es_name = save_webp(crop(es_job["page"], es_job["box"]), f"event-{stamp}-{eid}-es.webp")
+            if not e.get("image"):
+                e["image"] = es_name
+            else:
+                s["image"] = es_name
+                e["gallery"] = [{"image": es_name, "caption": "Flyer in Spanish", "captionEs": "Volante en español"}]
+                s["gallery"] = [{"image": e["image"], "caption": "Flyer in English", "captionEs": "Volante en inglés"}]
+        if not e.get("image"):
+            changes["warnings"].append(f"{e['title']}: no flyer picture could be found, so it was skipped.")
+            by_id.pop(eid, None)
+            es.pop(eid, None)
+            continue
+        changes["updated" if old else "added"].append(e["title"])
+
+    return list(by_id.values()), es, changes
+
+
+def collect_urls(obj, out):
+    if isinstance(obj, dict):
+        for v in obj.values():
+            collect_urls(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            collect_urls(v, out)
+    elif isinstance(obj, str) and obj.startswith("http"):
+        out.add(obj.strip())
+    return out
+
+
+def validate(en, es):
+    problems = []
+    for e in en:
+        name = e.get("title") or e.get("id")
+        for k in ("id", "title", "date", "location", "description", "image"):
+            if not e.get(k):
+                problems.append(f"{name}: missing {k}")
+        if e.get("image") and not (ROOT / e["image"]).exists():
+            problems.append(f"{name}: picture file {e['image']} is missing")
+        if e.get("endsAt") and not parse_when(e["endsAt"]):
+            problems.append(f"{name}: endsAt '{e['endsAt']}' is not a valid time")
+        if e.get("flyerQr") and e["flyerQr"].get("url") and not e["flyerQr"].get("labelEs"):
+            e["flyerQr"]["labelEs"] = "Abra el enlace del volante"
+        s = es.get(e.get("id"), {})
+        if not s.get("title"):
+            problems.append(f"{name}: missing Spanish version")
+    if len({e.get('id') for e in en}) != len(en):
+        problems.append("two events share the same id")
+    if problems:
+        raise BotError("The update was not published because of these problems:\n- " + "\n- ".join(problems))
+
+
+# ------------------------------------------------------------------- main
+
+REPORT_FILE = ROOT / "automation" / "last-run.md"
+
+
+def summary(lines):
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    text = "\n".join(lines) + "\n"
+    log(text)
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(text)
+    stamp = dt.datetime.now(TZ).strftime("%A, %B %-d, %Y at %-I:%M %p")
+    REPORT_FILE.write_text(f"# Last bot run: {stamp} (Central)\n\n{text}", encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--force", action="store_true", help="read the current bulletin even if it was already done")
+    ap.add_argument("--pdf", help="use this PDF file instead of downloading (testing)")
+    ap.add_argument("--bulletin-date", help="YYYY-MM-DD, with --pdf")
+    ap.add_argument("--fake-response", help="JSON file to use instead of asking the AI (testing)")
+    ap.add_argument("--now", help="pretend it is this time, YYYY-MM-DDTHH:MM (testing)")
+    args = ap.parse_args()
+
+    now = parse_when(args.now) if args.now else dt.datetime.now(TZ)
+    en, es = read_events()
+    en, es, expired = prune(en, es, now)
+    state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
+    commit_msg = "Remove past events" if expired else "Daily bulletin check: nothing new"
+    report = []
+    if expired:
+        report.append("**Removed (already over):** " + ", ".join(expired))
+
+    if args.pdf:
+        pdf = Path(args.pdf).read_bytes()
+        url = "local file"
+        bdate = dt.date.fromisoformat(args.bulletin_date) if args.bulletin_date else now.date()
+    else:
+        url, bdate = find_bulletin(now.date())
+        pdf = download_pdf(url)
+    digest = hashlib.sha256(pdf).hexdigest()
+
+    if digest == state.get("lastBulletin", {}).get("sha256") and not args.force:
+        log(f"The bulletin for {bdate} was already read. Nothing new.")
+    else:
+        log(f"Reading the bulletin for {bdate} ({len(pdf) // 1024} KB)…")
+        pages = analyze_pdf(pdf)
+        log(f"  {len(pages)} pages, {sum(len(p['qrs']) for p in pages)} QR codes found")
+        if args.fake_response:
+            result = json.loads(Path(args.fake_response).read_text())
+        else:
+            result = read_bulletin(pages, en, es, bdate, now)
+        if not result.get("events"):
+            raise BotError(f"No events were found in the bulletin for {bdate}. "
+                           "It may not have downloaded correctly. Nothing was changed.")
+        known = collect_urls(en, set())
+        for p in pages:
+            known.update(q["url"] for q in p["qrs"])
+            known.update(p["links"])
+        en, es, ch = merge(result, pages, en, es, bdate, now, known, review=not args.fake_response)
+        en, es, _ = prune(en, es, now)
+        state["lastBulletin"] = {"date": bdate.isoformat(), "sha256": digest, "url": url,
+                                 "readAt": now.isoformat(timespec="seconds")}
+        commit_msg = f"Update parish events from the {bdate:%B %-d} bulletin"
+        report.insert(0, f"### Bulletin for {bdate:%B %-d, %Y}")
+        for label, key in (("Added", "added"), ("Updated", "updated"), ("Cancelled", "cancelled")):
+            if ch[key]:
+                report.append(f"**{label}:** " + ", ".join(ch[key]))
+        for w in ch["warnings"]:
+            report.append(f"- ⚠️ {w}")
+        if result.get("notes"):
+            report.append(f"_Note from the bot: {result['notes']}_")
+
+    en = sort_events(en)
+    validate(en, es)
+    write_events(en, es)
+    STATE_FILE.write_text(json.dumps(state, indent=2) + "\n")
+    report.append(f"Events now on the kiosk: {len(en)}")
+    summary(report)
+    msg_file = os.environ.get("COMMIT_MSG_FILE")
+    if msg_file:
+        Path(msg_file).write_text(commit_msg + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except BotError as exc:
+        summary(["### ❌ The kiosk was not updated", str(exc),
+                 "The kiosk keeps showing the current events, and past events still disappear on their own."])
+        sys.exit(1)
+    except Exception as exc:  # unexpected problem: record it so a helper can see it without the GitHub log
+        import traceback
+        summary(["### ❌ The kiosk was not updated (unexpected error)", f"{type(exc).__name__}: {exc}",
+                 "```", "".join(traceback.format_exc()[-3000:]), "```",
+                 "The kiosk keeps showing the current events, and past events still disappear on their own."])
+        sys.exit(1)
