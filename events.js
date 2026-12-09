@@ -1,3 +1,9 @@
+/*
+ * Parish events for the kiosk homepage and the Events page.
+ * Updated automatically by the bulletin bot every morning (see automation/HOW-IT-WORKS.md).
+ * You can also edit this file by hand on GitHub. Each event needs an "endsAt" time,
+ * for example "2026-12-20T22:00:00-06:00"; it disappears from the screens after that time.
+ */
 window.OLG_EVENTS = [
   {
     "id": "guadalupe-novena",
@@ -13,70 +19,11 @@ window.OLG_EVENTS = [
         "caption": "Flyer in Spanish",
         "captionEs": "Volante en español"
       }
-    ]
-  },
-  {
-    "id": "night-of-worship",
-    "title": "Night of Worship",
-    "date": "Thursday, December 3, 2026",
-    "time": "7–9 p.m.",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Take time this Advent to pray with our parish family at Night of Worship.",
-    "image": "event-20261129-night-of-worship.webp"
-  },
-  {
-    "id": "breakfast-with-santa",
-    "title": "Breakfast with Santa at OLG",
-    "date": "Saturday, December 5, 2026",
-    "time": "8–10 a.m.",
-    "location": "OLG Parish Hall, Helotes",
-    "description": "Bring the family for breakfast, crafts, face painting and photos with Santa. Knights of Columbus Council 8306 will sell tickets after Mass on November 21–22 and 28–29. Tickets are $5 for children and $7 for adults.",
-    "image": "event-20261122-breakfast-with-santa.webp"
-  },
-  {
-    "id": "mrs-claus-shoppe",
-    "title": "Mrs. Claus’ Shoppe and Bakery",
-    "date": "December 5–6, 2026",
-    "time": "Saturday 8 a.m.–noon. Sunday 9 a.m.–1 p.m.",
-    "location": "OLG Parish Hall, Helotes",
-    "description": "Visit Mrs. Claus’ Shoppe and Bakery at the Parish Hall. Sponsored by the Catholic Daughters of the Divine Mercy #2814.",
-    "image": "event-20261206-mrs-claus-shoppe.webp"
-  },
-  {
-    "id": "first-saturday-rosary",
-    "title": "First Saturday Rosary",
-    "date": "Saturday, December 5, 2026",
-    "time": "9:30 a.m.–noon, after the 8:30 a.m. Mass",
-    "location": "Guadalupe Room",
-    "description": "Grow closer to Christ through prayer with Our Blessed Mother. Everyone is welcome to join this parish devotion on the first Saturday of each month.",
-    "image": "event-20261129-first-saturday-rosary.webp"
-  },
-  {
-    "id": "nocturnal-adoration",
-    "title": "Nocturnal Adoration",
-    "date": "December 5–6, 2026",
-    "time": "Begins at 6:30 p.m. with Mass in Spanish",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Spend an hour or the whole night in prayer before the Blessed Sacrament. The vigil runs from 10 p.m. to 5 a.m., with an English holy hour at 11 p.m. and the rosary at 5 a.m.",
-    "image": "event-20261129-nocturnal-adoration.webp"
-  },
-  {
-    "id": "christmas-gift-card-drive",
-    "title": "St. Vincent de Paul Christmas Gift Card Drive",
-    "date": "December 5–6, 2026",
-    "time": "Before and after all weekend Masses",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Bring a $25 gift card from a local retailer for a neighbor in need. St. Vincent de Paul volunteers will collect cards before and after all weekend Masses.",
-    "image": "event-20261206-christmas-gift-card-drive.webp"
-  },
-  {
-    "id": "immaculate-conception",
-    "title": "Solemnity of the Immaculate Conception",
-    "date": "December 7–8, 2026",
-    "time": "Monday at 6:30 p.m. in English. Tuesday at 8:30 a.m. in Spanish and 6:30 p.m. in English.",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Join our parish family at Mass to celebrate the Immaculate Conception of the Blessed Virgin Mary.",
-    "image": "event-20261206-immaculate-conception.webp"
+    ],
+    "startsAt": "2026-12-03T09:15:00-06:00",
+    "endsAt": "2026-12-11T21:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "guadalupe-religious-items-sale",
@@ -85,7 +32,11 @@ window.OLG_EVENTS = [
     "time": "Friday 5:30–10 p.m. Saturday 6:30–9:30 a.m. and 5:30–9:30 p.m.",
     "location": "Outside the church at OLG Helotes",
     "description": "Shop for rosaries, shawls and other religious items during the Guadalupe celebrations. Purchases support OLG pilgrims traveling to Seoul for World Youth Day 2027.",
-    "image": "event-20261206-guadalupe-religious-items-sale.webp"
+    "image": "event-20261206-guadalupe-religious-items-sale.webp",
+    "startsAt": "2026-12-11T17:30:00-06:00",
+    "endsAt": "2026-12-12T21:30:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "guadalupe-pilgrimage",
@@ -99,7 +50,11 @@ window.OLG_EVENTS = [
     "time": "Friday vigil at 6 p.m. Saturday Mañanitas at 6 a.m. and bilingual Mass at 7 a.m.",
     "location": "Our Lady of Guadalupe, 13715 Riggs Road, Helotes",
     "description": "December 11 at 6 p.m. in the church: rosary, Matlachines, serenade and reenactment of the apparitions.\n\nDecember 12: Mañanitas with mariachi at 6 a.m. and bilingual Mass at 7 a.m. The flyer lists the pilgrimage blessing and send-off at 8 a.m. The online program says the pilgrimage leaves after the 7 a.m. Mass. At 5 p.m., Mass with Archbishop Gustavo at the Our Lady of Guadalupe Shrine in San Antonio. At 7 p.m., Mass with Bishop Gary Janak at OLG Helotes. See the Feast Day program for the route and updates.",
-    "image": "event-20261206-guadalupe-pilgrimage.webp"
+    "image": "event-20261206-guadalupe-pilgrimage.webp",
+    "startsAt": "2026-12-11T18:00:00-06:00",
+    "endsAt": "2026-12-12T21:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "christmas-bazaar",
@@ -108,7 +63,11 @@ window.OLG_EVENTS = [
     "time": "After each Mass",
     "location": "Pavilion next to the church",
     "description": "Stop by after Mass to shop for handmade quilts, stocking stuffers and more, and meet the parish ministry that puts its sewing skills to work for our neighbors.",
-    "image": "event-20261206-christmas-bazaar.webp"
+    "image": "event-20261206-christmas-bazaar.webp",
+    "startsAt": "2026-12-13T08:00:00-06:00",
+    "endsAt": "2026-12-13T19:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "christmas-play",
@@ -117,7 +76,11 @@ window.OLG_EVENTS = [
     "time": "6 p.m.",
     "location": "OLG Main Church, Helotes",
     "description": "Come enjoy a children’s Christmas play presented by Elementary Faith Formation. Stay for refreshments in the Parish Hall afterward. Everyone is welcome. No reservation is needed.",
-    "image": "event-20261206-christmas-play.webp"
+    "image": "event-20261206-christmas-play.webp",
+    "startsAt": "2026-12-13T18:00:00-06:00",
+    "endsAt": "2026-12-13T20:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "seminarians-giving-tree",
@@ -131,7 +94,11 @@ window.OLG_EVENTS = [
     "time": "",
     "location": "Church foyer or parish office",
     "description": "Pick up an envelope from the Giving Tree and give a $25 gift card to support a seminarian. Leave your envelope in the wooden box by the tree or bring it to the parish office by December 15.",
-    "image": "event-20261206-seminarians-giving-tree.webp"
+    "image": "event-20261206-seminarians-giving-tree.webp",
+    "startsAt": "2026-11-22T00:00:00-06:00",
+    "endsAt": "2026-12-15T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "advent-parish-reconciliation",
@@ -140,7 +107,11 @@ window.OLG_EVENTS = [
     "time": "6–9 p.m.",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "Prepare your heart for Christmas through the Sacrament of Reconciliation. Join us for an evening of confession during Advent.",
-    "image": "event-20261206-advent-parish-reconciliation.webp"
+    "image": "event-20261206-advent-parish-reconciliation.webp",
+    "startsAt": "2026-12-16T18:00:00-06:00",
+    "endsAt": "2026-12-16T21:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "christmas-posada",
@@ -149,7 +120,11 @@ window.OLG_EVENTS = [
     "time": "5–10 p.m.",
     "location": "OLG Annex, 11762 FM 1560, Helotes, TX 78023",
     "description": "Bring the whole family to celebrate the birth of Jesus. Share a rosary and posada, a Nativity play, Christmas carols, a children’s piñata, dinner and traditional drinks.",
-    "image": "event-20261206-christmas-posada.webp"
+    "image": "event-20261206-christmas-posada.webp",
+    "startsAt": "2026-12-20T17:00:00-06:00",
+    "endsAt": "2026-12-20T22:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "diaconate-information-meeting",
@@ -163,7 +138,11 @@ window.OLG_EVENTS = [
       "url": "https://form.jotform.com/263344607832055",
       "label": "Open the diaconate information form",
       "labelEs": "Abra el formulario de información sobre el diaconado"
-    }
+    },
+    "startsAt": "2027-01-10T17:00:00-06:00",
+    "endsAt": "2027-01-10T19:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "womens-acts-retreat",
@@ -177,7 +156,11 @@ window.OLG_EVENTS = [
       "label": "Register for the Women’s ACTS Retreat",
       "labelEs": "Inscríbase en el retiro ACTS para mujeres"
     },
-    "image": "event-20261206-womens-acts-retreat.webp"
+    "image": "event-20261206-womens-acts-retreat.webp",
+    "startsAt": "2027-01-28T00:00:00-06:00",
+    "endsAt": "2027-01-31T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "life-teen-retreat",
@@ -191,7 +174,11 @@ window.OLG_EVENTS = [
     "time": "",
     "location": "Deer Creek Camp, Medina, Texas",
     "description": "Guadalupe Youth invites all high school teens to a retreat centered on the Holy Spirit. Use the QR code on the flyer to register.",
-    "image": "event-20261206-life-teen-retreat.webp"
+    "image": "event-20261206-life-teen-retreat.webp",
+    "startsAt": "2027-03-05T00:00:00-06:00",
+    "endsAt": "2027-03-07T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "thursday-adoration",
@@ -206,7 +193,11 @@ window.OLG_EVENTS = [
     "time": "9 a.m.–9 p.m. Ends at 7 p.m. on Night of Worship Thursdays.",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "Spend an hour in prayer before the Blessed Sacrament. Sign up using the sheets in the foyer or the public form below.",
-    "image": "event-20261206-thursday-adoration.webp"
+    "image": "event-20261206-thursday-adoration.webp",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "virgen-peregrina",
@@ -220,7 +211,11 @@ window.OLG_EVENTS = [
       "label": "Sign up to receive the Pilgrim Virgin",
       "labelEs": "Regístrese para recibir a la Virgen Peregrina"
     },
-    "image": "event-20261206-virgen-peregrina.webp"
+    "image": "event-20261206-virgen-peregrina.webp",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-06"
   },
   {
     "id": "sidewalk-rosary-distribution",
@@ -229,7 +224,11 @@ window.OLG_EVENTS = [
     "time": "10 a.m.–noon",
     "location": "In front of San Fernando Cathedral, San Antonio",
     "description": "Join a collaboration between San Fernando Cathedral and OLG Helotes to distribute free rosaries.",
-    "image": "event-20261206-sidewalk-rosary-distribution.webp"
+    "image": "event-20261206-sidewalk-rosary-distribution.webp",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-06"
   }
 ];
 
@@ -248,55 +247,6 @@ window.OLG_EVENT_ES = {
         "captionEs": "Volante en inglés"
       }
     ]
-  },
-  "night-of-worship": {
-    "title": "Noche de adoración",
-    "date": "Jueves 3 de diciembre de 2026",
-    "time": "7–9 p. m.",
-    "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Haga una pausa en este Adviento para orar con nuestra comunidad parroquial en la Noche de Adoración."
-  },
-  "breakfast-with-santa": {
-    "title": "Desayuno con Santa en OLG",
-    "date": "Sábado 5 de diciembre de 2026",
-    "time": "8–10 a. m.",
-    "location": "Salón parroquial de OLG, Helotes",
-    "description": "Traiga a su familia a desayunar y disfrutar de manualidades, pintura de caras y fotos con Santa. El Consejo 8306 de los Caballeros de Colón venderá boletos después de Misa el 21, 22, 28 y 29 de noviembre. Cuestan $5 por niño y $7 por adulto."
-  },
-  "mrs-claus-shoppe": {
-    "title": "Tienda y panadería de la Sra. Claus",
-    "date": "5 y 6 de diciembre de 2026",
-    "time": "Sábado de 8 a. m. a mediodía. Domingo de 9 a. m. a 1 p. m.",
-    "location": "Salón parroquial de OLG, Helotes",
-    "description": "Visite la tienda y panadería de la Sra. Claus en el salón parroquial. Patrocinan las Hijas Católicas de la Divina Misericordia #2814."
-  },
-  "first-saturday-rosary": {
-    "title": "Rosario del primer sábado",
-    "date": "Sábado 5 de diciembre de 2026",
-    "time": "9:30 a. m.–mediodía, después de la Misa de las 8:30 a. m.",
-    "location": "Salón Guadalupe",
-    "description": "Acérquese a Cristo en oración con nuestra Santísima Madre. Todos están invitados a esta devoción parroquial el primer sábado de cada mes."
-  },
-  "nocturnal-adoration": {
-    "title": "Adoración Nocturna",
-    "date": "5 y 6 de diciembre de 2026",
-    "time": "Comienza a las 6:30 p. m. con Misa en español",
-    "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Acompáñenos una hora o toda la noche en oración ante el Santísimo Sacramento. La vigilia es de 10 p. m. a 5 a. m., con una hora de adoración en inglés a las 11 p. m. y el rosario a las 5 a. m."
-  },
-  "christmas-gift-card-drive": {
-    "title": "Colecta navideña de tarjetas de regalo de San Vicente de Paúl",
-    "date": "5 y 6 de diciembre de 2026",
-    "time": "Antes y después de todas las Misas del fin de semana",
-    "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Traiga una tarjeta de regalo de $25 de un comercio local para ayudar a un vecino necesitado. Los voluntarios de San Vicente de Paúl recogerán las tarjetas antes y después de todas las Misas del fin de semana."
-  },
-  "immaculate-conception": {
-    "title": "Solemnidad de la Inmaculada Concepción",
-    "date": "7 y 8 de diciembre de 2026",
-    "time": "Lunes a las 6:30 p. m. en inglés. Martes a las 8:30 a. m. en español y a las 6:30 p. m. en inglés.",
-    "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Celebre con nuestra comunidad parroquial la Misa de la Inmaculada Concepción de la Santísima Virgen María."
   },
   "guadalupe-religious-items-sale": {
     "title": "Venta de artículos religiosos de la Virgen de Guadalupe",
@@ -391,3 +341,52 @@ window.OLG_EVENT_ES = {
     "description": "Participe en la distribución gratuita de rosarios, una colaboración entre la Catedral de San Fernando y OLG Helotes."
   }
 };
+
+/*
+ * Hides events whose "endsAt" time has passed, so past events disappear on their own,
+ * even on days the bulletin bot does not run. On the kiosk screen it also reloads the page
+ * when an event ends and every morning at 7:45 (after the bot runs), but only after
+ * nobody has touched the screen for two minutes and only if the internet is working.
+ */
+(function () {
+  var now = Date.now();
+  var ended = function (e) {
+    var t = e && e.endsAt ? Date.parse(e.endsAt) : NaN;
+    return !isNaN(t) && t <= now;
+  };
+  if (Array.isArray(window.OLG_EVENTS)) {
+    window.OLG_EVENTS = window.OLG_EVENTS.filter(function (e) { return !ended(e); });
+  }
+
+  var self = document.currentScript && document.currentScript.src;
+  if (!self || !document.getElementById('view-detail')) return; // only the kiosk screen reloads itself
+
+  var lastTouch = Date.now();
+  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (type) {
+    window.addEventListener(type, function () { lastTouch = Date.now(); }, { passive: true, capture: true });
+  });
+
+  var nextReload = (function () {
+    var morning = new Date();
+    morning.setHours(7, 45, 0, 0);
+    if (morning.getTime() <= now) morning.setDate(morning.getDate() + 1);
+    var soonest = morning.getTime();
+    (window.OLG_EVENTS || []).forEach(function (e) {
+      var t = e && e.endsAt ? Date.parse(e.endsAt) : NaN;
+      if (!isNaN(t) && t > now && t < soonest) soonest = t;
+    });
+    return soonest + 5000;
+  })();
+
+  function tryReload() {
+    if (Date.now() - lastTouch < 120000) return setTimeout(tryReload, 30000);
+    fetch(self + (self.indexOf('?') < 0 ? '?' : '&') + 'check=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (r.ok) location.reload(); else setTimeout(tryReload, 300000); })
+      .catch(function () { setTimeout(tryReload, 300000); });
+  }
+  (function wait() {
+    var left = nextReload - Date.now();
+    if (left <= 0) return tryReload();
+    setTimeout(wait, Math.min(left, 3600000));
+  })();
+})();
