@@ -39,6 +39,8 @@ jobs:
         run: pip install -r automation/requirements.txt
 
       - name: Read the bulletin and update events
+        id: bot
+        continue-on-error: true
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -47,14 +49,21 @@ jobs:
           COMMIT_MSG_FILE: ${{ runner.temp }}/commit-message.txt
         run: python automation/update_events.py ${{ inputs.force && '--force' || '' }}
 
-      - name: Publish the changes
+      - name: Publish the changes and the run report
         env:
           COMMIT_MSG_FILE: ${{ runner.temp }}/commit-message.txt
+          BOT_OUTCOME: ${{ steps.bot.outcome }}
         run: |
           git config user.name "OLG Kiosk Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.js automation/state.json
-          git add -- 'event-*.webp' 2>/dev/null || true
+          git add automation/last-run.md 2>/dev/null || true
+          if [ "$BOT_OUTCOME" = "success" ]; then
+            git add events.js automation/state.json
+            git add -- 'event-*.webp' 2>/dev/null || true
+          else
+            echo "Bulletin bot: problem report (see automation/last-run.md)" > "$COMMIT_MSG_FILE"
+          fi
+          [ -s "$COMMIT_MSG_FILE" ] || echo "Bulletin bot run report" > "$COMMIT_MSG_FILE"
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
@@ -62,3 +71,9 @@ jobs:
           git commit -F "$COMMIT_MSG_FILE"
           git pull --rebase
           git push
+
+      - name: Mark the run as failed if the bot had a problem
+        if: steps.bot.outcome == 'failure'
+        run: |
+          echo "The bot had a problem. Read automation/last-run.md in the repository."
+          exit 1
