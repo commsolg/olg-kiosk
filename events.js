@@ -6,13 +6,31 @@
  */
 window.OLG_EVENTS = [
   {
+    "id": "seminarians-giving-tree",
+    "flyerQr": {
+      "url": "https://square.link/u/Lk7BGAi6?src=webqr",
+      "label": "Donate to Assumption Seminary Associates",
+      "labelEs": ""
+    },
+    "title": "Seminarians’ Giving Tree",
+    "date": "By December 15, 2026",
+    "time": "",
+    "location": "Church foyer or parish office",
+    "description": "Pick up an envelope from the Giving Tree and give a $25 gift card to support a seminarian. Leave your envelope in the wooden box by the tree or bring it to the parish office by December 15.",
+    "image": "event-20261213-seminarians-giving-tree.webp",
+    "startsAt": "2026-11-22T00:00:00-06:00",
+    "endsAt": "2026-12-15T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  },
+  {
     "id": "guadalupe-novena",
     "title": "Novena to Our Lady of Guadalupe",
     "date": "December 3–11, 2026",
-    "time": "9:15 a.m. bilingual (8:30 a.m. on Sunday, December 6). 7:30 p.m. in Spanish.",
+    "time": "9:15 a.m. bilingual. 7:30 p.m. in Spanish.",
     "location": "OLG Chapel, 13715 Riggs Road, Helotes",
-    "description": "Pray the novena in the OLG Helotes chapel. On December 11, join the Living Rosary in the main church at 6 p.m.",
-    "image": "event-20261206-guadalupe-novena-revised-en.webp",
+    "description": "Pray the novena with the parish in the OLG chapel. On December 11, join the Living Rosary in the main church at 6 p.m.",
+    "image": "event-20261213-guadalupe-novena.webp",
     "gallery": [
       {
         "image": "event-20261206-guadalupe-novena-revised-es.webp",
@@ -23,7 +41,7 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-03T09:15:00-06:00",
     "endsAt": "2026-12-11T21:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "guadalupe-religious-items-sale",
@@ -32,29 +50,36 @@ window.OLG_EVENTS = [
     "time": "Friday 5:30–10 p.m. Saturday 6:30–9:30 a.m. and 5:30–9:30 p.m.",
     "location": "Outside the church at OLG Helotes",
     "description": "Shop for rosaries, shawls and other religious items during the Guadalupe celebrations. Purchases support OLG pilgrims traveling to Seoul for World Youth Day 2027.",
-    "image": "event-20261206-guadalupe-religious-items-sale.webp",
+    "image": "event-20261213-guadalupe-religious-items-sale.webp",
     "startsAt": "2026-12-11T17:30:00-06:00",
     "endsAt": "2026-12-12T21:30:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13",
+    "gallery": [
+      {
+        "image": "event-20261213-guadalupe-religious-items-sale-es.webp",
+        "caption": "Flyer in Spanish",
+        "captionEs": "Volante en español"
+      }
+    ]
   },
   {
     "id": "guadalupe-pilgrimage",
     "flyerQr": {
       "url": "https://www.canvaqr.com/RGY5zrsTkr",
       "label": "See the Feast Day program and pilgrimage route",
-      "labelEs": "Consulte el programa de la fiesta y la ruta de la peregrinación"
+      "labelEs": ""
     },
     "title": "Feast of Our Lady of Guadalupe and Pilgrimage",
     "date": "December 11–12, 2026",
     "time": "Friday vigil at 6 p.m. Saturday Mañanitas at 6 a.m. and bilingual Mass at 7 a.m.",
     "location": "Our Lady of Guadalupe, 13715 Riggs Road, Helotes",
     "description": "December 11 at 6 p.m. in the church: rosary, Matlachines, serenade and reenactment of the apparitions.\n\nDecember 12: Mañanitas with mariachi at 6 a.m. and bilingual Mass at 7 a.m. The flyer lists the pilgrimage blessing and send-off at 8 a.m. The online program says the pilgrimage leaves after the 7 a.m. Mass. At 5 p.m., Mass with Archbishop Gustavo at the Our Lady of Guadalupe Shrine in San Antonio. At 7 p.m., Mass with Bishop Gary Janak at OLG Helotes. See the Feast Day program for the route and updates.",
-    "image": "event-20261206-guadalupe-pilgrimage.webp",
+    "image": "event-20261213-guadalupe-pilgrimage.webp",
     "startsAt": "2026-12-11T18:00:00-06:00",
     "endsAt": "2026-12-12T21:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "christmas-bazaar",
@@ -63,11 +88,11 @@ window.OLG_EVENTS = [
     "time": "After each Mass",
     "location": "Pavilion next to the church",
     "description": "Stop by after Mass to shop for handmade quilts, stocking stuffers and more, and meet the parish ministry that puts its sewing skills to work for our neighbors.",
-    "image": "event-20261206-christmas-bazaar.webp",
+    "image": "event-20261213-christmas-bazaar.webp",
     "startsAt": "2026-12-13T08:00:00-06:00",
     "endsAt": "2026-12-13T19:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "christmas-play",
@@ -76,29 +101,11 @@ window.OLG_EVENTS = [
     "time": "6 p.m.",
     "location": "OLG Main Church, Helotes",
     "description": "Come enjoy a children’s Christmas play presented by Elementary Faith Formation. Stay for refreshments in the Parish Hall afterward. Everyone is welcome. No reservation is needed.",
-    "image": "event-20261206-christmas-play.webp",
+    "image": "event-20261213-christmas-play.webp",
     "startsAt": "2026-12-13T18:00:00-06:00",
     "endsAt": "2026-12-13T20:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
-  },
-  {
-    "id": "seminarians-giving-tree",
-    "flyerQr": {
-      "url": "https://square.link/u/Lk7BGAi6?src=webqr",
-      "label": "Donate to Assumption Seminary Associates",
-      "labelEs": "Done a Assumption Seminary Associates"
-    },
-    "title": "Seminarians’ Giving Tree",
-    "date": "By December 15, 2026",
-    "time": "",
-    "location": "Church foyer or parish office",
-    "description": "Pick up an envelope from the Giving Tree and give a $25 gift card to support a seminarian. Leave your envelope in the wooden box by the tree or bring it to the parish office by December 15.",
-    "image": "event-20261206-seminarians-giving-tree.webp",
-    "startsAt": "2026-11-22T00:00:00-06:00",
-    "endsAt": "2026-12-15T23:59:00-06:00",
-    "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "advent-parish-reconciliation",
@@ -107,11 +114,11 @@ window.OLG_EVENTS = [
     "time": "6–9 p.m.",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "Prepare your heart for Christmas through the Sacrament of Reconciliation. Join us for an evening of confession during Advent.",
-    "image": "event-20261206-advent-parish-reconciliation.webp",
+    "image": "event-20261213-advent-parish-reconciliation.webp",
     "startsAt": "2026-12-16T18:00:00-06:00",
     "endsAt": "2026-12-16T21:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "christmas-posada",
@@ -120,11 +127,11 @@ window.OLG_EVENTS = [
     "time": "5–10 p.m.",
     "location": "OLG Annex, 11762 FM 1560, Helotes, TX 78023",
     "description": "Bring the whole family to celebrate the birth of Jesus. Share a rosary and posada, a Nativity play, Christmas carols, a children’s piñata, dinner and traditional drinks.",
-    "image": "event-20261206-christmas-posada.webp",
+    "image": "event-20261213-christmas-posada.webp",
     "startsAt": "2026-12-20T17:00:00-06:00",
     "endsAt": "2026-12-20T22:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "diaconate-information-meeting",
@@ -133,16 +140,16 @@ window.OLG_EVENTS = [
     "time": "5–7 p.m.",
     "location": "OLG Family Center, rooms 102 and 103",
     "description": "Catholic men ages 35–60 who are discerning a vocation to the diaconate are invited to learn more and ask questions.",
-    "image": "event-20261206-diaconate-information-meeting.webp",
+    "image": "event-20261213-diaconate-information-meeting.webp",
     "flyerQr": {
       "url": "https://form.jotform.com/263344607832055",
       "label": "Open the diaconate information form",
-      "labelEs": "Abra el formulario de información sobre el diaconado"
+      "labelEs": ""
     },
     "startsAt": "2027-01-10T17:00:00-06:00",
     "endsAt": "2027-01-10T19:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "womens-acts-retreat",
@@ -154,31 +161,62 @@ window.OLG_EVENTS = [
     "flyerQr": {
       "url": "https://www.canvaqr.com/RGY5gO0LhI",
       "label": "Register for the Women’s ACTS Retreat",
-      "labelEs": "Inscríbase en el retiro ACTS para mujeres"
+      "labelEs": ""
     },
-    "image": "event-20261206-womens-acts-retreat.webp",
+    "image": "event-20261213-womens-acts-retreat.webp",
     "startsAt": "2027-01-28T00:00:00-06:00",
     "endsAt": "2027-01-31T23:59:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "life-teen-retreat",
     "flyerQr": {
       "url": "https://pci.jotform.com/form/262674034227153",
       "label": "Register for the Life Teen retreat",
-      "labelEs": "Inscríbase en el retiro de Life Teen"
+      "labelEs": ""
     },
     "title": "Fire Within: Life Teen Retreat",
     "date": "March 5–7, 2027",
     "time": "",
     "location": "Deer Creek Camp, Medina, Texas",
     "description": "Guadalupe Youth invites all high school teens to a retreat centered on the Holy Spirit. Use the QR code on the flyer to register.",
-    "image": "event-20261206-life-teen-retreat.webp",
+    "image": "event-20261213-life-teen-retreat.webp",
     "startsAt": "2027-03-05T00:00:00-06:00",
     "endsAt": "2027-03-07T23:59:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "virgen-peregrina",
+    "title": "Pilgrim Virgin: Bring Mary Home",
+    "date": "Saturdays",
+    "time": "After the 6:30 p.m. Mass",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Sign up to receive the Pilgrim Virgin in your home and share a moment of prayer and faith as a family.",
+    "flyerQr": {
+      "url": "https://form.jotform.com/262284040134043",
+      "label": "Sign up to receive the Pilgrim Virgin",
+      "labelEs": ""
+    },
+    "image": "event-20261213-virgen-peregrina.webp",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "sidewalk-rosary-distribution",
+    "title": "Sidewalk Ministry Free Rosary Distribution",
+    "date": "Second Saturday of each month",
+    "time": "10 a.m.–noon",
+    "location": "In front of San Fernando Cathedral, San Antonio",
+    "description": "Join a collaboration between San Fernando Cathedral and OLG Helotes to distribute free rosaries. To join, contact Diana Reyes at 210-557-1581.",
+    "image": "event-20261213-sidewalk-rosary-distribution.webp",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
   },
   {
     "id": "thursday-adoration",
@@ -193,42 +231,11 @@ window.OLG_EVENTS = [
     "time": "9 a.m.–9 p.m. Ends at 7 p.m. on Night of Worship Thursdays.",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "Spend an hour in prayer before the Blessed Sacrament. Sign up using the sheets in the foyer or the public form below.",
-    "image": "event-20261206-thursday-adoration.webp",
+    "image": "event-20261213-thursday-adoration.webp",
     "startsAt": null,
     "endsAt": null,
     "recurring": true,
-    "lastSeen": "2026-12-06"
-  },
-  {
-    "id": "virgen-peregrina",
-    "title": "Pilgrim Virgin: Bring Mary Home",
-    "date": "Saturdays",
-    "time": "After the 6:30 p.m. Mass",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Sign up to receive the Pilgrim Virgin in your home and share a moment of prayer and faith as a family.",
-    "flyerQr": {
-      "url": "https://form.jotform.com/262284040134043",
-      "label": "Sign up to receive the Pilgrim Virgin",
-      "labelEs": "Regístrese para recibir a la Virgen Peregrina"
-    },
-    "image": "event-20261206-virgen-peregrina.webp",
-    "startsAt": null,
-    "endsAt": null,
-    "recurring": true,
-    "lastSeen": "2026-12-06"
-  },
-  {
-    "id": "sidewalk-rosary-distribution",
-    "title": "Sidewalk Ministry Free Rosary Distribution",
-    "date": "Second Saturday of each month",
-    "time": "10 a.m.–noon",
-    "location": "In front of San Fernando Cathedral, San Antonio",
-    "description": "Join a collaboration between San Fernando Cathedral and OLG Helotes to distribute free rosaries.",
-    "image": "event-20261206-sidewalk-rosary-distribution.webp",
-    "startsAt": null,
-    "endsAt": null,
-    "recurring": true,
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-13"
   }
 ];
 
@@ -236,9 +243,9 @@ window.OLG_EVENT_ES = {
   "guadalupe-novena": {
     "title": "Novenario a Nuestra Señora de Guadalupe",
     "date": "Del 3 al 11 de diciembre de 2026",
-    "time": "9:15 a. m. bilingüe (8:30 a. m. el domingo 6 de diciembre). 7:30 p. m. en español.",
+    "time": "9:15 a. m. bilingüe. 7:30 p. m. en español.",
     "location": "Capilla de OLG, 13715 Riggs Road, Helotes",
-    "description": "Rece el novenario en la capilla de OLG Helotes. El 11 de diciembre, acompáñenos al Rosario Viviente en la iglesia principal a las 6 p. m.",
+    "description": "Rece el novenario con la parroquia en la capilla de OLG. El 11 de diciembre, acompáñenos al Rosario Viviente en la iglesia principal a las 6 p. m.",
     "image": "event-20261206-guadalupe-novena-revised-es.webp",
     "gallery": [
       {
@@ -254,7 +261,14 @@ window.OLG_EVENT_ES = {
     "time": "Viernes de 5:30 a 10 p. m. Sábado de 6:30 a 9:30 a. m. y de 5:30 a 9:30 p. m.",
     "location": "Afuera de la iglesia de OLG en Helotes",
     "description": "Compre rosarios, rebozos y otros artículos religiosos durante las celebraciones guadalupanas. Su compra apoya a los peregrinos de OLG que viajarán a Seúl para la Jornada Mundial de la Juventud 2027.",
-    "image": "event-20261206-guadalupe-religious-items-sale-es.webp"
+    "image": "event-20261213-guadalupe-religious-items-sale-es.webp",
+    "gallery": [
+      {
+        "image": "event-20261213-guadalupe-religious-items-sale.webp",
+        "caption": "Flyer in English",
+        "captionEs": "Volante en inglés"
+      }
+    ]
   },
   "guadalupe-pilgrimage": {
     "title": "Fiesta de Nuestra Señora de Guadalupe y peregrinación",
@@ -338,7 +352,7 @@ window.OLG_EVENT_ES = {
     "date": "Segundo sábado de cada mes",
     "time": "De 10 a. m. a mediodía",
     "location": "Frente a la Catedral de San Fernando, San Antonio",
-    "description": "Participe en la distribución gratuita de rosarios, una colaboración entre la Catedral de San Fernando y OLG Helotes."
+    "description": "Participe en la distribución gratuita de rosarios, una colaboración entre la Catedral de San Fernando y OLG Helotes. Para unirse, llame a Diana Reyes al 210-557-1581."
   }
 };
 
