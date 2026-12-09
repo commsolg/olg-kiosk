@@ -427,9 +427,20 @@ def parse_json_reply(text, tool):
     return result
 
 
+# Free OpenRouter models that can read pictures, best first. The bot tries the next one when a model
+# fails, refuses, or gives an unreadable answer. Override with the AI_MODEL variable (comma-separated).
+OPENROUTER_FREE_MODELS = [
+    "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "particle-ai/particle-1:free",
+    "openrouter/free",
+]
+
+
 def call_openrouter(content, tool, max_tokens):
     import time
-    model = AI_MODEL or "openrouter/free"
+    models = [m.strip() for m in AI_MODEL.split(",") if m.strip()] or OPENROUTER_FREE_MODELS
     parts = []
     for block in content:
         if block["type"] == "text":
@@ -439,34 +450,48 @@ def call_openrouter(content, tool, max_tokens):
             parts.append({"type": "image_url", "image_url": {"url": f"data:{src['media_type']};base64,{src['data']}"}})
     parts.append({"type": "text", "text": "Reply with only a JSON object (no other text) that follows this JSON schema:\n"
                                           + json.dumps(tool["input_schema"])})
-    body = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 16000),
-            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": parts}]}
     headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY'].strip()}", "Content-Type": "application/json",
                "HTTP-Referer": "https://commsolg.github.io/olg-kiosk/", "X-Title": "OLG Kiosk Bulletin Bot"}
-    last = ""
-    for attempt in range(5):
-        resp = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers, json=body, timeout=900)
-        if resp.status_code == 401:
-            raise BotError("OpenRouter refused the API key. Create a new one at https://openrouter.ai/settings/keys "
-                           "and replace the OPENROUTER_API_KEY secret on GitHub.")
-        if resp.status_code in (429, 500, 502, 503, 504):
-            last = f"OpenRouter was busy ({resp.status_code}): {resp.text[:300]}"
-            time.sleep(min(30 * (attempt + 1), 120))
-            continue
-        if resp.status_code != 200:
-            raise BotError(f"OpenRouter returned an error ({resp.status_code}): {resp.text[:500]}")
-        data = resp.json()
-        if data.get("error"):
-            last = f"OpenRouter error: {str(data['error'])[:300]}"
-            time.sleep(20)
-            continue
-        choice = (data.get("choices") or [{}])[0]
-        try:
-            return parse_json_reply((choice.get("message") or {}).get("content"), tool)
-        except json.JSONDecodeError:
-            last = f"The AI's answer was not readable (model {data.get('model', model)})."
-            log(f"  {last} Trying again…")
-    raise BotError(last + " Nothing was changed; the bot will try again tomorrow.")
+    problems = []
+    for model in models:
+        body = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 16000),
+                "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": parts}]}
+        for attempt in range(3):
+            try:
+                resp = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers,
+                                     json=body, timeout=600)
+            except requests.RequestException as exc:
+                problem = f"{model}: no answer ({type(exc).__name__})"
+                break
+            if resp.status_code == 401:
+                raise BotError("OpenRouter refused the API key. Create a new one at https://openrouter.ai/settings/keys "
+                               "and replace the OPENROUTER_API_KEY secret on GitHub.")
+            if resp.status_code == 429:  # free-tier limit or busy model: wait, then try again
+                problem = f"{model}: busy or rate-limited"
+                time.sleep(30 * (attempt + 1))
+                continue
+            if resp.status_code != 200:
+                problem = f"{model}: error {resp.status_code} {resp.text[:200]}"
+                break
+            data = resp.json()
+            if data.get("error"):
+                problem = f"{model}: {str(data['error'])[:200]}"
+                break
+            choice = (data.get("choices") or [{}])[0]
+            try:
+                result = parse_json_reply((choice.get("message") or {}).get("content"), tool)
+                log(f"  Answer from {data.get('model', model)}")
+                return result
+            except json.JSONDecodeError:
+                problem = f"{model}: unreadable answer"
+                if attempt == 0:
+                    continue  # one more try with the same model, then move on
+                break
+        problems.append(problem)
+        log(f"  {problem}. Trying the next model…")
+    raise BotError("None of the free AI models could read the bulletin this time:\n- " + "\n- ".join(problems)
+                   + "\nNothing was changed; the bot will try again tomorrow.")
 
 
 def call_gemini(content, tool, max_tokens):

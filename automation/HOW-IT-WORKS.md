@@ -42,7 +42,7 @@ To read the same bulletin again after fixing something, tick "Read the current b
 
 - **Everything is free.** GitHub runs the bot at no cost. The AI uses OpenRouter's free models: no card, no phone. The free limit is 50 AI requests a day, and the bot uses about 2 a week.
 - The key is saved on GitHub under **Settings → Secrets and variables → Actions → `OPENROUTER_API_KEY`**. To replace it: go to openrouter.ai, sign in with GitHub as commsolg, open **Keys**, create a new key, and paste it there.
-- Free models change over time. If the bot's results get worse or it keeps failing, add a variable named `AI_MODEL` (Settings → Secrets and variables → Actions → **Variables** tab) with the name of a free vision model from https://openrouter.ai/models?max_price=0 (it ends in `:free`).
+- Free models come and go. The bot has a list of free picture-reading models and automatically tries the next one if a model fails. If `automation/last-run.md` says none of them worked for several days, a helper can update the list at the top of `call_openrouter` in `automation/update_events.py` with current free vision models from https://openrouter.ai/models?max_price=0, or set the `AI_MODEL` variable (Settings → Secrets and variables → Actions → **Variables**) to a comma-separated list.
 - Other AI services also work: a `GEMINI_API_KEY` secret (free from aistudio.google.com/apikey) or an `ANTHROPIC_API_KEY` secret (paid Claude, usually the best results). Only keep one AI secret at a time.
 
 ## If the bot ever has to be turned off
