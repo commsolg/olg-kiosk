@@ -1,64 +1,64 @@
-name: Update Kiosk Flyers
+name: Bulletin bot (update kiosk events)
 
+# Runs every morning. It removes past events, and when DiscoverMass has a new
+# bulletin it reads it and adds the new events and flyers.
+# To run it right now: Actions tab -> "Bulletin bot" -> "Run workflow".
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "flyers/**"
+  schedule:
+    - cron: "17 12 * * *"   # 6:17 a.m. Central standard time (7:17 a.m. in summer)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Read the current bulletin again, even if it was already read"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-jobs:
-  update-flyer-list:
-    runs-on: ubuntu-latest
+concurrency:
+  group: bulletin-bot
+  cancel-in-progress: false
 
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Get repository
+      - name: Get the website files
         uses: actions/checkout@v4
 
-      - name: Generate flyer list
-        run: |
-          python3 <<'PY'
-          import json
-          from pathlib import Path
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: automation/requirements.txt
 
-          folder = Path("flyers")
+      - name: Install tools
+        run: pip install -r automation/requirements.txt
 
-          allowed = {
-              ".png",
-              ".jpg",
-              ".jpeg",
-              ".webp"
-          }
+      - name: Read the bulletin and update events
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          COMMIT_MSG_FILE: ${{ runner.temp }}/commit-message.txt
+        run: python automation/update_events.py ${{ inputs.force && '--force' || '' }}
 
-          flyers = sorted(
-              [
-                  str(file.as_posix())
-                  for file in folder.iterdir()
-                  if file.is_file()
-                  and file.suffix.lower() in allowed
-              ]
-          )
-
-          with open("flyers.json", "w") as f:
-              json.dump(flyers, f, indent=2)
-
-          print("Flyers:")
-          print(json.dumps(flyers, indent=2))
-          PY
-
-      - name: Save updated flyer list
+      - name: Publish the changes
+        env:
+          COMMIT_MSG_FILE: ${{ runner.temp }}/commit-message.txt
         run: |
           git config user.name "OLG Kiosk Bot"
-          git config user.email "actions@github.com"
-
-          git add flyers.json
-
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events.js automation/state.json
+          git add -- 'event-*.webp' 2>/dev/null || true
           if git diff --cached --quiet; then
-            echo "Flyer list is already up to date."
-          else
-            git commit -m "Automatically update kiosk flyer list"
-            git push
+            echo "Nothing changed."
+            exit 0
           fi
+          git commit -F "$COMMIT_MSG_FILE"
+          git pull --rebase
+          git push
