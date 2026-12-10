@@ -254,7 +254,7 @@ window.OLG_EVENTS = [
     "time": "9 a.m.–9 p.m. Ends at 7 p.m. on Night of Worship Thursdays.",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "Spend an hour in prayer before the Blessed Sacrament. Sign up using the sheets in the foyer or the public form below.",
-    "image": "event-20261213-thursday-adoration.webp",
+    "image": "event-20261213-adoration.webp",
     "startsAt": null,
     "endsAt": null,
     "recurring": true,
@@ -263,6 +263,7 @@ window.OLG_EVENTS = [
 ,
 {
   "id": "book-of-genesis-bible-study",
+    "image": "event-20261213-genesis.webp",
   "title": "The Book of Genesis: In the Beginning",
   "date": "January 20–March 17, 2027",
   "time": "Wednesdays, 9:00 a.m.–12:00 p.m.",
@@ -273,9 +274,301 @@ window.OLG_EVENTS = [
   "recurring": true,
   "lastSeen": "2026-12-13"
 }
+,
+  {
+    "id": "christmas-mass-schedule",
+    "title": "Christmas Mass Schedule",
+    "date": "December 24–25, 2026",
+    "time": "Dec 24: 4:00 p.m. English, 7:00 p.m. English, 10:00 p.m. Spanish. Dec 25: midnight English, 8:00 a.m. English, 10:00 a.m. English, noon Spanish.",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Celebrate the Nativity of the Lord with the parish Christmas Masses. Please note the language and time for each liturgy.",
+    "image": "event-20261213-christmas-mass.webp",
+    "startsAt": "2026-12-24T16:00:00-06:00",
+    "endsAt": "2026-12-25T13:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "solemnity-mary-mass-schedule",
+    "title": "Solemnity of Mary, Mother of God Mass Schedule",
+    "date": "December 31, 2026–January 1, 2027",
+    "time": "Dec 31: 6:00 p.m. English, 8:00 p.m. Spanish. Jan 1: 10:00 a.m. English, noon Spanish.",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Join the parish for the Solemnity of Mary, the Holy Mother of God. Mass times are listed with the language of each liturgy.",
+    "image": "event-20261213-mary-mass.webp",
+    "startsAt": "2026-12-31T18:00:00-06:00",
+    "endsAt": "2027-01-01T13:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "consumed-confirmation-retreat-2027",
+    "title": "Consumed Confirmation Retreat",
+    "date": "February 19–21, 2027",
+    "time": "Weekend retreat",
+    "location": "Deer Creek Camp, Medina, Texas",
+    "description": "A Confirmation Year 2 retreat: A Time to Encounter Christ. Registration information is on the bulletin flyer.",
+    "image": "event-20261213-consumed-retreat.webp",
+    "startsAt": "2027-02-19T00:00:00-06:00",
+    "endsAt": "2027-02-21T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "svdp-christmas-gift-card-drive-2026",
+    "title": "St. Vincent de Paul Christmas Gift Card Drive",
+    "date": "December 13, 2026",
+    "time": "Before and after all Masses",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Donate a $25 gift card from a local retailer to help families in need this Christmas. Learn more at svdpehelotes.org.",
+    "startsAt": "2026-12-13T00:00:00-06:00",
+    "endsAt": "2026-12-13T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "sidewalk-ministry-christmas-lunch-2026",
+    "title": "Sidewalk Ministry Christmas Lunch",
+    "date": "December 18, 2026",
+    "time": "12:00 p.m.",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Join the Sidewalk Ministry for its Christmas lunch. Contact the parish office for details.",
+    "startsAt": "2026-12-18T12:00:00-06:00",
+    "endsAt": "2026-12-18T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  }
+,
+  {
+    "id": "acts-men-spanish-2027",
+    "title": "Men's ACTS Retreat (Spanish)",
+    "date": "March 18–21, 2027",
+    "time": "Weekend retreat",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "A Spanish-language ACTS retreat for men. Contact the parish office for registration details.",
+    "startsAt": "2027-03-18T00:00:00-05:00",
+    "endsAt": "2027-03-21T23:59:00-05:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "acts-women-spanish-2027",
+    "title": "Women's ACTS Retreat (Spanish)",
+    "date": "August 5–8, 2027",
+    "time": "Weekend retreat",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "A Spanish-language ACTS retreat for women. Contact the parish office for registration details.",
+    "startsAt": "2027-08-05T00:00:00-05:00",
+    "endsAt": "2027-08-08T23:59:00-05:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "acts-teen-retreat-2027",
+    "title": "Teen ACTS Retreat",
+    "date": "June 24–27, 2027",
+    "time": "Retreat weekend",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "A retreat for teens. Contact the parish office for registration details.",
+    "startsAt": "2027-06-24T00:00:00-05:00",
+    "endsAt": "2027-06-27T23:59:00-05:00",
+    "recurring": false,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "homebound-ministry-volunteers",
+    "title": "Serve Our Homebound Parishioners",
+    "date": "Ongoing",
+    "time": "Volunteer opportunity",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Help bring Holy Communion and parish connection to homebound members. For information, contact Valerie Thornberry at 210-884-1968 or Corrine Tong at 210-667-3674.",
+    "image": "event-20261213-homebound-service.webp",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "sick-homebound-communion",
+    "title": "Ministry to the Sick and Homebound",
+    "date": "Ongoing",
+    "time": "Contact the parish office",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "If illness or disability prevents you from attending Mass, the parish can arrange to bring you the Eucharist. Call 210-695-8791.",
+    "image": "event-20261213-sick-homebound.webp",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "immaculate-heart-prayer-group",
+    "title": "Ministry of the Immaculate Heart of Mary Prayer Group",
+    "date": "Tuesdays",
+    "time": "7:00 p.m.",
+    "location": "Parishioner's home; contact the organizers",
+    "description": "Join this prayer group for prayer and the Rosary. Contact Sara Peña at 210-393-3491 or Adela Trujillo at 951-316-2785.",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "cenaculos-prayer-group",
+    "title": "Cenáculos de Oración con la Virgen María",
+    "date": "Thursdays except the first Thursday of the month",
+    "time": "7:00 p.m.",
+    "location": "Our Lady of Guadalupe Chapel",
+    "description": "Join the Marian prayer cenacles in the chapel. The group does not meet on the first Thursday of each month.",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "stitching-4-outreach-sewing-ministry",
+    "title": "Stitching 4 Outreach Sewing Ministry",
+    "date": "Thursdays",
+    "time": "10:00 a.m.–noon",
+    "location": "Family Center Rooms 102 and 103",
+    "description": "Sew with Stitching 4 Outreach and support its outreach projects. New volunteers are welcome.",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "parish-giving-envelope-transition",
+    "title": "Parish Giving Envelope Update",
+    "date": "Ongoing",
+    "time": "Giving continues as usual",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "The parish is changing envelope providers. Your regular giving will continue seamlessly during the transition.",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
+  },
+  {
+    "id": "formed-parish-subscription",
+    "title": "Free FORMED Parish Subscription",
+    "date": "Ongoing",
+    "time": "Sign up online",
+    "location": "Online",
+    "description": "Parishioners can access Catholic movies, books, audio, and study resources through the parish FORMED subscription. Visit the parish website for signup steps.",
+    "startsAt": null,
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-13"
+  }
 ];
 
 window.OLG_EVENT_ES = {
+  "christmas-mass-schedule": {
+    "title": "Horario de Misas de Navidad",
+    "date": "24–25 de diciembre de 2026",
+    "time": "24 dic.: 4:00 p. m. inglés, 7:00 p. m. inglés, 10:00 p. m. español. 25 dic.: medianoche inglés, 8:00 a. m. inglés, 10:00 a. m. inglés, mediodía español.",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Celebre la Natividad del Señor con las misas navideñas de la parroquia. Consulte el idioma y la hora de cada liturgia."
+  },
+  "solemnity-mary-mass-schedule": {
+    "title": "Horario de Misas de la Solemnidad de María, Madre de Dios",
+    "date": "31 de diciembre de 2026–1 de enero de 2027",
+    "time": "31 dic.: 6:00 p. m. inglés, 8:00 p. m. español. 1 ene.: 10:00 a. m. inglés, mediodía español.",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Acompáñenos en la solemnidad de María, Santa Madre de Dios. Se indica el idioma y la hora de cada misa."
+  },
+  "consumed-confirmation-retreat-2027": {
+    "title": "Retiro de Confirmación Consumed",
+    "date": "19–21 de febrero de 2027",
+    "time": "Retiro de fin de semana",
+    "location": "Deer Creek Camp, Medina, Texas",
+    "description": "Retiro para Confirmación Año 2: Un tiempo para encontrarse con Cristo. Consulte el volante del boletín para información de inscripción."
+  },
+  "svdp-christmas-gift-card-drive-2026": {
+    "title": "Colecta Navideña de Tarjetas de Regalo de San Vicente de Paúl",
+    "date": "13 de diciembre de 2026",
+    "time": "Antes y después de todas las misas",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Done una tarjeta de regalo de $25 de un comercio local para ayudar a familias necesitadas esta Navidad. Más información en svdpehelotes.org."
+  },
+  "sidewalk-ministry-christmas-lunch-2026": {
+    "title": "Almuerzo Navideño del Ministerio Sidewalk",
+    "date": "18 de diciembre de 2026",
+    "time": "12:00 p. m.",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Acompañe al Ministerio Sidewalk en su almuerzo navideño. Comuníquese con la oficina parroquial para más detalles."
+  },
+  "acts-men-spanish-2027": {
+    "title": "Retiro ACTS para Hombres (en español)",
+    "date": "18–21 de marzo de 2027",
+    "time": "Retiro de fin de semana",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Retiro ACTS en español para hombres. Comuníquese con la oficina parroquial para información de inscripción."
+  },
+  "acts-women-spanish-2027": {
+    "title": "Retiro ACTS para Mujeres (en español)",
+    "date": "5–8 de agosto de 2027",
+    "time": "Retiro de fin de semana",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Retiro ACTS en español para mujeres. Comuníquese con la oficina parroquial para información de inscripción."
+  },
+  "acts-teen-retreat-2027": {
+    "title": "Retiro ACTS para Adolescentes",
+    "date": "24–27 de junio de 2027",
+    "time": "Fin de semana de retiro",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Retiro para adolescentes. Comuníquese con la oficina parroquial para información de inscripción."
+  },
+  "homebound-ministry-volunteers": {
+    "title": "Sirva a Nuestros Feligreses Confinados en Casa",
+    "date": "Continuo",
+    "time": "Oportunidad de voluntariado",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Ayude a llevar la Sagrada Comunión y el acompañamiento parroquial a quienes no pueden salir de casa. Para más información, comuníquese con Valerie Thornberry al 210-884-1968 o Corrine Tong al 210-667-3674."
+  },
+  "sick-homebound-communion": {
+    "title": "Ministerio para Enfermos y Confinados en Casa",
+    "date": "Continuo",
+    "time": "Comuníquese con la oficina parroquial",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Si una enfermedad o discapacidad le impide asistir a misa, la parroquia puede coordinar para llevarle la Eucaristía. Llame al 210-695-8791."
+  },
+  "immaculate-heart-prayer-group": {
+    "title": "Grupo de Oración del Inmaculado Corazón de María",
+    "date": "Martes",
+    "time": "7:00 p. m.",
+    "location": "Casa de un feligrés; comuníquese con las organizadoras",
+    "description": "Acompañe a este grupo de oración y Rosario. Comuníquese con Sara Peña al 210-393-3491 o Adela Trujillo al 951-316-2785."
+  },
+  "cenaculos-prayer-group": {
+    "title": "Cenáculos de Oración con la Virgen María",
+    "date": "Jueves, excepto el primer jueves del mes",
+    "time": "7:00 p. m.",
+    "location": "Capilla de Nuestra Señora de Guadalupe",
+    "description": "Acompañe a los cenáculos de oración mariana en la capilla. No se reúnen el primer jueves de cada mes."
+  },
+  "stitching-4-outreach-sewing-ministry": {
+    "title": "Ministerio de Costura Stitching 4 Outreach",
+    "date": "Jueves",
+    "time": "10:00 a. m.–mediodía",
+    "location": "Centro Familiar, salones 102 y 103",
+    "description": "Participe en la costura y apoye los proyectos de servicio de Stitching 4 Outreach. Se aceptan nuevos voluntarios."
+  },
+  "parish-giving-envelope-transition": {
+    "title": "Actualización sobre los Sobres de Donación Parroquial",
+    "date": "Continuo",
+    "time": "Las donaciones continúan con normalidad",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "La parroquia está cambiando de proveedor de sobres. Sus donaciones regulares continuarán sin interrupción durante la transición."
+  },
+  "formed-parish-subscription": {
+    "title": "Suscripción Parroquial Gratuita a FORMED",
+    "date": "Continuo",
+    "time": "Inscríbase en línea",
+    "location": "En línea",
+    "description": "Los feligreses pueden acceder a películas, libros, audio y recursos de estudio católicos mediante la suscripción parroquial a FORMED. Visite el sitio web parroquial para ver los pasos de inscripción."
+  },
 "book-of-genesis-bible-study": {
   "title": "El Libro del Génesis: En el Principio",
   "date": "Del 20 de enero al 17 de marzo de 2027",
