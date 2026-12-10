@@ -6,7 +6,7 @@ This guide is for parish staff. No programming is needed.
 
 - **Every morning around 6:15 a.m.**, a "bulletin bot" on GitHub checks DiscoverMass for this week's bulletin:
   https://discovermass.com/church/our-lady-of-guadalupe-helotes-tx/
-- **When there is a new bulletin**, the bot reads it with a free AI service (OpenRouter's free models). It adds new events, updates changed ones, writes the Spanish versions, cuts out the flyer pictures, and copies the links from the QR codes.
+- **When there is a new bulletin**, the bot reads it one page at a time with a free AI service (OpenRouter's free models). If some pages can't be read because the free models are busy, it publishes what it found and tries the whole bulletin again the next morning. It adds new events, updates changed ones, writes the Spanish versions, cuts out the flyer pictures, and copies the links from the QR codes.
 - **Past events disappear on their own** at the time they end. This happens in the web page itself, so it keeps working even if the bot stops.
 - The **kiosk screen refreshes itself** when an event ends and every morning at 7:45, after the bot has run. It only does this when nobody has touched the screen for 2 minutes and the internet is working.
 - Both the kiosk homepage and the Events page (https://commsolg.github.io/olg-kiosk/events/) use the same list, `events.js`.

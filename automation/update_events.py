@@ -60,6 +60,14 @@ class BotError(Exception):
     """A problem a person should read about. The message is shown in the GitHub email."""
 
 
+class KeyProblem(BotError):
+    """The AI key is missing or refused: no point trying other pages or models."""
+
+
+AI_REQUESTS = 0
+AI_REQUEST_BUDGET = int(os.environ.get("AI_REQUEST_BUDGET") or 45)  # OpenRouter free tier allows 50 a day
+
+
 def log(msg):
     print(msg, flush=True)
 
@@ -394,7 +402,7 @@ def call_ai(content, tool, max_tokens=16000):
         return call_gemini(content, tool, max_tokens)
     if os.environ.get("ANTHROPIC_API_KEY"):
         return call_claude(content, tool, max_tokens)
-    raise BotError("No AI key is set up. Create a free key at https://openrouter.ai/settings/keys "
+    raise KeyProblem("No AI key is set up. Create a free key at https://openrouter.ai/settings/keys "
                    "and save it on GitHub under Settings → Secrets and variables → Actions as OPENROUTER_API_KEY.")
 
 
@@ -453,11 +461,16 @@ def call_openrouter(content, tool, max_tokens):
     headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY'].strip()}", "Content-Type": "application/json",
                "HTTP-Referer": "https://commsolg.github.io/olg-kiosk/", "X-Title": "OLG Kiosk Bulletin Bot"}
     problems = []
+    global AI_REQUESTS
     for model in models:
         body = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 16000),
                 "response_format": {"type": "json_object"},
                 "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": parts}]}
         for attempt in range(3):
+            if AI_REQUESTS >= AI_REQUEST_BUDGET:
+                raise BotError(f"Stopped after {AI_REQUESTS} AI requests to stay under the free daily limit. "
+                               "The bot will finish tomorrow.")
+            AI_REQUESTS += 1
             try:
                 resp = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers,
                                      json=body, timeout=600)
@@ -465,7 +478,7 @@ def call_openrouter(content, tool, max_tokens):
                 problem = f"{model}: no answer ({type(exc).__name__})"
                 break
             if resp.status_code == 401:
-                raise BotError("OpenRouter refused the API key. Create a new one at https://openrouter.ai/settings/keys "
+                raise KeyProblem("OpenRouter refused the API key. Create a new one at https://openrouter.ai/settings/keys "
                                "and replace the OPENROUTER_API_KEY secret on GitHub.")
             if resp.status_code == 429:  # free-tier limit or busy model: wait, then try again
                 problem = f"{model}: busy or rate-limited"
@@ -552,7 +565,93 @@ def page_header(page):
     return "\n".join(lines)
 
 
+def page_by_page():
+    flag = (os.environ.get("PAGE_BY_PAGE") or "").strip().lower()
+    if flag in ("1", "true", "yes"):
+        return True
+    if flag in ("0", "false", "no"):
+        return False
+    # Free models handle one page at a time far better than a whole bulletin.
+    return bool(os.environ.get("OPENROUTER_API_KEY")) and not os.environ.get("GEMINI_API_KEY")
+
+
+def _words(text):
+    return {w for w in re.findall(r"[a-z0-9]+", (text or "").lower()) if len(w) > 3}
+
+
+def same_event(a, b):
+    if slug(a.get("id") or "") == slug(b.get("id") or ""):
+        return True
+    if (a.get("startsAt") or "")[:10] != (b.get("startsAt") or "")[:10]:
+        return False
+    wa, wb = _words(a.get("title")), _words(b.get("title"))
+    return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= 0.5
+
+
+def combine(results):
+    """Join the answers for single pages into one answer, merging events that appear on several pages."""
+    out = {"events": [], "cancelled_ids": [], "notes": ""}
+    notes = []
+    for r in results:
+        out["cancelled_ids"] += [c for c in r.get("cancelled_ids") or [] if c not in out["cancelled_ids"]]
+        if r.get("notes"):
+            notes.append(r["notes"])
+        for ev in r.get("events") or []:
+            if not isinstance(ev, dict):
+                continue
+            match = next((m for m in out["events"] if same_event(m, ev)), None)
+            if not match:
+                out["events"].append(dict(ev))
+                continue
+            for k, v in ev.items():  # fill in whatever the first page left out
+                if v not in (None, "", [], {}) and match.get(k) in (None, "", [], {}):
+                    match[k] = v
+            if match.get("existing") or ev.get("existing"):
+                match["existing"] = True
+    out["notes"] = " ".join(notes)[:600]
+    return out
+
+
+def read_bulletin_by_page(pages, en, es, bulletin_date, today):
+    import time
+    brief = [{"id": e["id"], "title": e.get("title"), "date": e.get("date")} for e in en]
+    results, failed = [], []
+    for page in pages:
+        content = [
+            {"type": "text", "text":
+             f"Today is {today:%A, %B %-d, %Y}. This is page {page['n']} of {len(pages)} of the bulletin for "
+             f"{bulletin_date:%A, %B %-d, %Y}.\n\nEvents already on the kiosk (id, title, date):\n"
+             + json.dumps(brief, ensure_ascii=False)},
+            {"type": "text", "text": page_header(page)},
+            image_block(page_picture(page)),
+            {"type": "text", "text":
+             f"Submit only the events shown on THIS page (page {page['n']}); use {page['n']} as flyer.page. "
+             "If this page has no events (for example only ads, readings or the Mass schedule), "
+             "submit an empty events list."},
+        ]
+        try:
+            results.append(call_ai(content, EVENTS_TOOL, max_tokens=8000))
+            log(f"  Page {page['n']}: {len(results[-1].get('events') or [])} events")
+        except KeyProblem:
+            raise
+        except BotError as exc:
+            failed.append(page["n"])
+            log(f"  Page {page['n']} could not be read: {str(exc).splitlines()[0]}")
+            if "free daily limit" in str(exc):
+                failed += [p["n"] for p in pages if p["n"] > page["n"]]
+                break
+        time.sleep(4)  # stay well under the free per-minute limit
+    if len(failed) == len(pages):
+        raise BotError("No page of the bulletin could be read. The free AI models may be busy; "
+                       "the bot will try again tomorrow.")
+    result = combine(results)
+    result["failed_pages"] = failed
+    return result
+
+
 def read_bulletin(pages, en, es, bulletin_date, today):
+    if page_by_page():
+        return read_bulletin_by_page(pages, en, es, bulletin_date, today)
     existing = [dict(e, es=es.get(e["id"], {})) for e in en]
     content = [{"type": "text", "text":
                 f"Today is {today:%A, %B %-d, %Y}. This is the bulletin for {bulletin_date:%A, %B %-d, %Y}.\n\n"
@@ -576,10 +675,10 @@ def flyer_box(flyer, pages):
     page = pages[n - 1]
     cand = (flyer.get("candidate") or "").strip().upper()
     if cand.startswith("C") and cand[1:].isdigit() and 1 <= int(cand[1:]) <= len(page["cands"]):
-        return page, page["cands"][int(cand[1:]) - 1]
+        return page, page["cands"][int(cand[1:]) - 1], False
     box = flyer.get("box")
     if box and len(box) == 4:
-        return page, from_norm(box, page)
+        return page, from_norm(box, page), True
     return None
 
 
@@ -694,15 +793,18 @@ def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
         for which in ("flyer", "flyer_es"):
             found = flyer_box(ev.get(which), pages)
             if found:
-                page, box = found
+                page, box, drawn = found
                 key = f"{eid}{'-es' if which == 'flyer_es' else ''}"
-                jobs.append({"key": key, "title": e["title"], "page": page, "box": box, "which": which})
+                jobs.append({"key": key, "title": e["title"], "page": page, "box": box, "which": which,
+                             "drawn": drawn})
         staged.append((e, s, old))
         by_id[eid] = e
         es[eid] = s
 
-    if review:
-        review_crops(jobs, pages)
+    if review:  # red boxes are exact picture edges; only boxes the AI drew need a second look
+        drawn = [j for j in jobs if j["drawn"]]
+        for n in sorted({j["page"]["n"] for j in drawn}):
+            review_crops([j for j in drawn if j["page"]["n"] == n], pages)
     job_by_key = {j["key"]: j for j in jobs}
     for e, s, old in staged:
         eid = e["id"]
@@ -823,8 +925,13 @@ def main():
             known.update(p["links"])
         en, es, ch = merge(result, pages, en, es, bdate, now, known, review=not args.fake_response)
         en, es, _ = prune(en, es, now)
-        state["lastBulletin"] = {"date": bdate.isoformat(), "sha256": digest, "url": url,
-                                 "readAt": now.isoformat(timespec="seconds")}
+        failed = result.get("failed_pages") or []
+        if failed:
+            report.append(f"- ⚠️ Could not read page(s) {', '.join(map(str, failed))} (the free AI models were "
+                          "busy or refused). The bot will read this bulletin again tomorrow to catch anything missed.")
+        else:
+            state["lastBulletin"] = {"date": bdate.isoformat(), "sha256": digest, "url": url,
+                                     "readAt": now.isoformat(timespec="seconds")}
         commit_msg = f"Update parish events from the {bdate:%B %-d} bulletin"
         report.insert(0, f"### Bulletin for {bdate:%B %-d, %Y}")
         for label, key in (("Added", "added"), ("Updated", "updated"), ("Cancelled", "cancelled")):
