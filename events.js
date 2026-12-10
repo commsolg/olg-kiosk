@@ -461,7 +461,7 @@ window.OLG_EVENTS = [
     "recurring": true,
     "lastSeen": "2026-12-13"
   }
-];
+,{  "id": "umbrella-fundraiser",  "title": "Support Vocations with OLG Umbrellas",  "date": "Available now",  "time": "Purchase at the parish office",  "location": "Our Lady of Guadalupe Parish Office",  "description": "Show your support for vocations with an OLG umbrella. Umbrellas are $30 each and are available for purchase at the parish office.",  "image": "event-20261213-umbrella.webp",  "startsAt": "2026-12-13T00:00:00-06:00",  "endsAt": null,  "recurring": true,  "lastSeen": "2026-12-13"}];
 
 window.OLG_EVENT_ES = {
   "christmas-mass-schedule": {
@@ -698,7 +698,7 @@ window.OLG_EVENT_ES = {
     "location": "Nuestra Señora de Guadalupe, Helotes",
     "description": "Apoye a nuestros jóvenes que viajarán a la Jornada Mundial de la Juventud 2027 en Seúl, Corea del Sur. Tome un sobre, done la cantidad indicada y déjelo en la caja de donaciones café, o quédese con una tarjeta de oración y recuerde a un peregrino en sus oraciones. Done en línea con tarjeta usando el código QR."
   }
-};
+,  "umbrella-fundraiser": {    "title": "Apoye las vocaciones con sombrillas de OLG",    "date": "Disponible ahora",    "time": "Adquiérala en la oficina parroquial",    "location": "Oficina parroquial de Nuestra Señora de Guadalupe",    "description": "Apoye las vocaciones con una sombrilla de OLG. Las sombrillas cuestan $30 cada una y están disponibles en la oficina parroquial."  }};
 
 /*
  * Hides events whose "endsAt" time has passed, so past events disappear on their own,
