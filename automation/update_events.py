@@ -66,6 +66,16 @@ class KeyProblem(BotError):
 
 AI_REQUESTS = 0
 AI_REQUEST_BUDGET = int(os.environ.get("AI_REQUEST_BUDGET") or 45)  # OpenRouter free tier allows 50 a day
+# Stop asking the AI after this many minutes so the run always finishes and saves its report
+# (GitHub stops a run at 30 minutes).
+AI_DEADLINE = None
+AI_MINUTES = float(os.environ.get("AI_MINUTES") or 15)
+MODEL_STRIKES = {}  # models that were busy or failed; skipped after two strikes in one run
+
+
+def time_left():
+    import time
+    return AI_DEADLINE is None or time.monotonic() < AI_DEADLINE
 
 
 def log(msg):
@@ -463,46 +473,52 @@ def call_openrouter(content, tool, max_tokens):
     problems = []
     global AI_REQUESTS
     for model in models:
+        if MODEL_STRIKES.get(model, 0) >= 2:
+            continue
+        if not time_left():
+            problems.append("out of time for this run")
+            break
         body = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 16000),
                 "response_format": {"type": "json_object"},
                 "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": parts}]}
-        for attempt in range(3):
+        problem = f"{model}: no answer"
+        for attempt in range(2):
             if AI_REQUESTS >= AI_REQUEST_BUDGET:
                 raise BotError(f"Stopped after {AI_REQUESTS} AI requests to stay under the free daily limit. "
                                "The bot will finish tomorrow.")
             AI_REQUESTS += 1
             try:
                 resp = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers,
-                                     json=body, timeout=600)
+                                     json=body, timeout=150)
             except requests.RequestException as exc:
-                problem = f"{model}: no answer ({type(exc).__name__})"
+                problem = f"{model}: no answer in time ({type(exc).__name__})"
                 break
             if resp.status_code == 401:
                 raise KeyProblem("OpenRouter refused the API key. Create a new one at https://openrouter.ai/settings/keys "
-                               "and replace the OPENROUTER_API_KEY secret on GitHub.")
-            if resp.status_code == 429:  # free-tier limit or busy model: wait, then try again
-                problem = f"{model}: busy or rate-limited"
-                time.sleep(30 * (attempt + 1))
-                continue
+                                 "and replace the OPENROUTER_API_KEY secret on GitHub.")
+            if resp.status_code == 429:  # busy: don't wait around, try the next model
+                problem = f"{model}: busy"
+                break
             if resp.status_code != 200:
-                problem = f"{model}: error {resp.status_code} {resp.text[:200]}"
+                problem = f"{model}: error {resp.status_code} {resp.text[:160]}"
                 break
             data = resp.json()
             if data.get("error"):
-                problem = f"{model}: {str(data['error'])[:200]}"
+                problem = f"{model}: {str(data['error'])[:160]}"
                 break
             choice = (data.get("choices") or [{}])[0]
             try:
                 result = parse_json_reply((choice.get("message") or {}).get("content"), tool)
+                MODEL_STRIKES[model] = 0
                 log(f"  Answer from {data.get('model', model)}")
                 return result
             except json.JSONDecodeError:
                 problem = f"{model}: unreadable answer"
-                if attempt == 0:
-                    continue  # one more try with the same model, then move on
-                break
+        MODEL_STRIKES[model] = MODEL_STRIKES.get(model, 0) + 1
         problems.append(problem)
         log(f"  {problem}. Trying the next model…")
+    if not problems:
+        problems.append("every model was busy or failing earlier in this run")
     raise BotError("None of the free AI models could read the bulletin this time:\n- " + "\n- ".join(problems)
                    + "\nNothing was changed; the bot will try again tomorrow.")
 
@@ -614,9 +630,15 @@ def combine(results):
 
 def read_bulletin_by_page(pages, en, es, bulletin_date, today):
     import time
+    global AI_DEADLINE
+    AI_DEADLINE = time.monotonic() + AI_MINUTES * 60
     brief = [{"id": e["id"], "title": e.get("title"), "date": e.get("date")} for e in en]
     results, failed = [], []
     for page in pages:
+        if not time_left():
+            failed += [p["n"] for p in pages if p["n"] >= page["n"]]
+            log("  Out of time for this run; the rest of the pages will be read tomorrow.")
+            break
         content = [
             {"type": "text", "text":
              f"Today is {today:%A, %B %-d, %Y}. This is page {page['n']} of {len(pages)} of the bulletin for "
@@ -640,7 +662,7 @@ def read_bulletin_by_page(pages, en, es, bulletin_date, today):
             if "free daily limit" in str(exc):
                 failed += [p["n"] for p in pages if p["n"] > page["n"]]
                 break
-        time.sleep(4)  # stay well under the free per-minute limit
+        time.sleep(3)  # stay well under the free per-minute limit
     if len(failed) == len(pages):
         raise BotError("No page of the bulletin could be read. The free AI models may be busy; "
                        "the bot will try again tomorrow.")
@@ -699,7 +721,7 @@ def crop(page, box):
 
 def review_crops(jobs, pages):
     """Ask the AI to check each crop once and fix boxes that cut off or include too much."""
-    if not jobs:
+    if not jobs or not time_left():
         return
     content = [{"type": "text", "text":
                 "Check each cropped flyer. A crop is ok when it shows the whole flyer or announcement for the "
