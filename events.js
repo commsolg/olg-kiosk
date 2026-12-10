@@ -260,9 +260,30 @@ window.OLG_EVENTS = [
     "recurring": true,
     "lastSeen": "2026-12-13"
   }
+,
+{
+  "id": "book-of-genesis-bible-study",
+  "title": "The Book of Genesis: In the Beginning",
+  "date": "January 20–March 17, 2027",
+  "time": "Wednesdays, 9:00 a.m.–12:00 p.m.",
+  "location": "Our Lady of Guadalupe, Helotes",
+  "description": "Join this Bible study on the Book of Genesis, exploring God’s plan, promise, and hope. The series meets weekly from January 20 through March 17, 2027. Registration is $35. For questions, contact Patty Williams at 210-488-7106 or pattywilliams1950@gmail.com. All are welcome!",
+  "startsAt": "2027-01-20T09:00:00-06:00",
+  "endsAt": "2027-03-17T12:00:00-06:00",
+  "recurring": true,
+  "lastSeen": "2026-12-13"
+}
 ];
 
 window.OLG_EVENT_ES = {
+"book-of-genesis-bible-study": {
+  "title": "El Libro del Génesis: En el Principio",
+  "date": "Del 20 de enero al 17 de marzo de 2027",
+  "time": "Miércoles, de 9:00 a. m. a 12:00 p. m.",
+  "location": "Nuestra Señora de Guadalupe, Helotes",
+  "description": "Únase a este estudio bíblico del Libro del Génesis para descubrir el plan, la promesa y la esperanza de Dios. La serie se reúne semanalmente del 20 de enero al 17 de marzo de 2027. La inscripción cuesta $35. Para más información, comuníquese con Patty Williams al 210-488-7106 o escriba a pattywilliams1950@gmail.com. ¡Todos son bienvenidos!"
+},
+
   "guadalupe-novena": {
     "title": "Novena a Nuestra Señora de Guadalupe",
     "date": "Del 3 al 10 de diciembre de 2026",
