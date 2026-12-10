@@ -10,7 +10,7 @@ window.OLG_EVENTS = [
     "flyerQr": {
       "url": "https://square.link/u/Lk7BGAi6?src=webqr",
       "label": "Donate to Assumption Seminary Associates",
-      "labelEs": ""
+      "labelEs": "Abra el enlace del volante"
     },
     "title": "Seminarians’ Giving Tree",
     "date": "By December 15, 2026",
@@ -68,7 +68,7 @@ window.OLG_EVENTS = [
     "flyerQr": {
       "url": "https://www.canvaqr.com/RGY5zrsTkr",
       "label": "See the Feast Day program and pilgrimage route",
-      "labelEs": ""
+      "labelEs": "Abra el enlace del volante"
     },
     "title": "Feast of Our Lady of Guadalupe and Pilgrimage",
     "date": "December 11–12, 2026",
@@ -144,7 +144,7 @@ window.OLG_EVENTS = [
     "flyerQr": {
       "url": "https://form.jotform.com/263344607832055",
       "label": "Open the diaconate information form",
-      "labelEs": ""
+      "labelEs": "Abra el enlace del volante"
     },
     "startsAt": "2027-01-10T17:00:00-06:00",
     "endsAt": "2027-01-10T19:00:00-06:00",
@@ -161,7 +161,7 @@ window.OLG_EVENTS = [
     "flyerQr": {
       "url": "https://www.canvaqr.com/RGY5gO0LhI",
       "label": "Register for the Women’s ACTS Retreat",
-      "labelEs": ""
+      "labelEs": "Abra el enlace del volante"
     },
     "image": "event-20261213-womens-acts-retreat.webp",
     "startsAt": "2027-01-28T00:00:00-06:00",
@@ -174,7 +174,7 @@ window.OLG_EVENTS = [
     "flyerQr": {
       "url": "https://pci.jotform.com/form/262674034227153",
       "label": "Register for the Life Teen retreat",
-      "labelEs": ""
+      "labelEs": "Abra el enlace del volante"
     },
     "title": "Fire Within: Life Teen Retreat",
     "date": "March 5–7, 2027",
@@ -197,7 +197,7 @@ window.OLG_EVENTS = [
     "flyerQr": {
       "url": "https://form.jotform.com/262284040134043",
       "label": "Sign up to receive the Pilgrim Virgin",
-      "labelEs": ""
+      "labelEs": "Abra el enlace del volante"
     },
     "image": "event-20261213-virgen-peregrina.webp",
     "startsAt": null,
