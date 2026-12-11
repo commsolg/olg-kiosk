@@ -10,7 +10,7 @@
  function image(e){const img=el('img');img.src=local(e.image);img.alt=e.title;img.loading='lazy';img.decoding='async';return img;}
  function render(){
   const t=words[lang];document.documentElement.lang=lang;document.querySelector('#language').textContent=lang==='en'?'Español':'English';main.replaceChildren();
-  const all=Array.isArray(window.OLG_EVENTS)?window.OLG_EVENTS:[];
+  const hiddenEventIds=new Set(["sidewalk-ministry-christmas-lunch-2026","homebound-ministry-volunteers","sick-homebound-communion","immaculate-heart-prayer-group","cenaculos-prayer-group","stitching-4-outreach-sewing-ministry","sidewalk-rosary-distribution","parish-giving-envelope-transition","formed-parish-subscription","umbrella-fundraiser","acts-men-spanish-2027","acts-women-spanish-2027","acts-teen-retreat-2027","womens-acts-retreat","wyd-2027-delegation","seminarians-giving-tree"]);const all=(Array.isArray(window.OLG_EVENTS)?window.OLG_EVENTS:[]).filter(e=>!hiddenEventIds.has(e.id)).sort((a,b)=>(a.startsAt||"9999").localeCompare(b.startsAt||"9999"));
   const copy=e=>lang==='es'?{...e,...(window.OLG_EVENT_ES||{})[e.id]}:e;
   if(!all.length){main.append(el('p',lang==='es'?'No se pudieron cargar los eventos. Intente actualizar la página.':'Events could not be loaded. Please refresh the page.'));return;}
   if(id){const raw=all.find(e=>e.id===id);main.append(link('← '+t.back,hub.href+(lang==='es'?'?lang=es':''),'back'));if(!raw){main.append(el('h1',t.missing));return;}
