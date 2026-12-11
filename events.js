@@ -473,7 +473,7 @@ window.OLG_EVENTS = [
   }
 ,{  "id": "umbrella-fundraiser",  "title": "Support Vocations with OLG Umbrellas",  "date": "Available now",  "time": "Purchase at the parish office",  "location": "Our Lady of Guadalupe Parish Office",  "description": "Show your support for vocations with an OLG umbrella. Umbrellas are $30 each and are available for purchase at the parish office.",  "image": "event-20261213-umbrella.webp",  "startsAt": "2026-12-13T00:00:00-06:00",  "endsAt": null,  "recurring": true,  "lastSeen": "2026-12-13"}];
 
-window.OLG_EVENT_ES = {
+const hiddenEventIds = new Set([  "sidewalk-ministry-christmas-lunch-2026",  "homebound-ministry-volunteers",  "sick-homebound-communion",  "immaculate-heart-prayer-group",  "cenaculos-prayer-group",  "stitching-4-outreach-sewing-ministry",  "sidewalk-rosary-distribution",  "parish-giving-envelope-transition",  "formed-parish-subscription",  "umbrella-fundraiser",  "acts-men-spanish-2027",  "acts-women-spanish-2027",  "acts-teen-retreat-2027",  "womens-acts-retreat",  "wyd-2027-delegation",  "seminarians-giving-tree"]);const consumedRetreat = window.OLG_EVENTS.find(event => event.id === "consumed-confirmation-retreat-2027");if (consumedRetreat) {  consumedRetreat.flyerQr = {    "url": "https://pci.jotform.com/form/263205877742161",    "label": "Register for the Consumed Confirmation Retreat",    "labelEs": "Regístrese para el Retiro de Confirmación Consumed"  };}window.OLG_EVENTS = window.OLG_EVENTS  .filter(event => !hiddenEventIds.has(event.id))  .sort((a, b) => (a.startsAt || "9999").localeCompare(b.startsAt || "9999"));window.OLG_EVENT_ES = {
   "christmas-mass-schedule": {
     "title": "Horario de Misas de Navidad",
     "date": "24–25 de diciembre de 2026",
