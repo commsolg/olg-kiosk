@@ -316,6 +316,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "svdp-christmas-gift-card-drive-2026",
+    "image": "event-20261213-svdp-christmas-gift-card-drive-2026.webp",
     "title": "St. Vincent de Paul Christmas Gift Card Drive",
     "date": "December 13, 2026",
     "time": "Before and after all Masses",
@@ -328,6 +329,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "sidewalk-ministry-christmas-lunch-2026",
+    "image": "event-20261213-sidewalk-ministry-christmas-lunch-2026.webp",
     "title": "Sidewalk Ministry Christmas Lunch",
     "date": "December 18, 2026",
     "time": "12:00 p.m.",
@@ -341,6 +343,7 @@ window.OLG_EVENTS = [
 ,
   {
     "id": "acts-men-spanish-2027",
+    "image": "event-20261213-acts-men-spanish-2027.webp",
     "title": "Men's ACTS Retreat (Spanish)",
     "date": "March 18–21, 2027",
     "time": "Weekend retreat",
@@ -353,6 +356,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "acts-women-spanish-2027",
+    "image": "event-20261213-acts-women-spanish-2027.webp",
     "title": "Women's ACTS Retreat (Spanish)",
     "date": "August 5–8, 2027",
     "time": "Weekend retreat",
@@ -365,6 +369,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "acts-teen-retreat-2027",
+    "image": "event-20261213-acts-teen-retreat-2027.webp",
     "title": "Teen ACTS Retreat",
     "date": "June 24–27, 2027",
     "time": "Retreat weekend",
@@ -403,6 +408,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "immaculate-heart-prayer-group",
+    "image": "event-20261213-immaculate-heart-prayer-group.webp",
     "title": "Ministry of the Immaculate Heart of Mary Prayer Group",
     "date": "Tuesdays",
     "time": "7:00 p.m.",
@@ -415,6 +421,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "cenaculos-prayer-group",
+    "image": "event-20261213-cenaculos-prayer-group.webp",
     "title": "Cenáculos de Oración con la Virgen María",
     "date": "Thursdays except the first Thursday of the month",
     "time": "7:00 p.m.",
@@ -427,6 +434,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "stitching-4-outreach-sewing-ministry",
+    "image": "event-20261213-stitching-4-outreach-sewing-ministry.webp",
     "title": "Stitching 4 Outreach Sewing Ministry",
     "date": "Thursdays",
     "time": "10:00 a.m.–noon",
@@ -439,6 +447,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "parish-giving-envelope-transition",
+    "image": "event-20261213-parish-giving-envelope-transition.webp",
     "title": "Parish Giving Envelope Update",
     "date": "Ongoing",
     "time": "Giving continues as usual",
@@ -451,6 +460,7 @@ window.OLG_EVENTS = [
   },
   {
     "id": "formed-parish-subscription",
+    "image": "event-20261213-formed-parish-subscription.webp",
     "title": "Free FORMED Parish Subscription",
     "date": "Ongoing",
     "time": "Sign up online",
@@ -535,6 +545,7 @@ window.OLG_EVENT_ES = {
     "description": "Si una enfermedad o discapacidad le impide asistir a misa, la parroquia puede coordinar para llevarle la Eucaristía. Llame al 210-695-8791."
   },
   "immaculate-heart-prayer-group": {
+    "image": "event-20261213-immaculate-heart-prayer-group.webp",
     "title": "Grupo de Oración del Inmaculado Corazón de María",
     "date": "Martes",
     "time": "7:00 p. m.",
@@ -542,6 +553,7 @@ window.OLG_EVENT_ES = {
     "description": "Acompañe a este grupo de oración y Rosario. Comuníquese con Sara Peña al 210-393-3491 o Adela Trujillo al 951-316-2785."
   },
   "cenaculos-prayer-group": {
+    "image": "event-20261213-cenaculos-prayer-group.webp",
     "title": "Cenáculos de Oración con la Virgen María",
     "date": "Jueves, excepto el primer jueves del mes",
     "time": "7:00 p. m.",
