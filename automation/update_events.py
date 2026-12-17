@@ -71,6 +71,7 @@ AI_REQUEST_BUDGET = int(os.environ.get("AI_REQUEST_BUDGET") or 45)  # OpenRouter
 AI_DEADLINE = None
 AI_MINUTES = float(os.environ.get("AI_MINUTES") or 15)
 MODEL_STRIKES = {}  # models that were busy or failed; skipped after two strikes in one run
+NO_JSON_MODE = set()  # models that refuse the strict-JSON setting
 
 
 def time_left():
@@ -84,17 +85,88 @@ def log(msg):
 
 # ---------------------------------------------------------------- events.js
 
+HIDDEN_FILE = ROOT / "automation" / "hidden-events.json"
+HIDDEN = []  # events the staff removed on purpose: [{"id": ..., "title": ...}]
+
+NODE_READER = r"""
+const fs = require('fs');
+const src = fs.readFileSync(process.argv[1], 'utf8');
+const window = {};
+const document = { getElementById: () => null, currentScript: null };
+new Function('window', 'document', src)(window, document);
+const m = src.match(/hiddenEventIds\s*=\s*new Set\(\s*(\[[\s\S]*?\])\s*\)/);
+process.stdout.write(JSON.stringify({en: window.OLG_EVENTS || [], es: window.OLG_EVENT_ES || {},
+                                     hidden: m ? JSON.parse(m[1]) : []}));
+"""
+
+
+def _literal(text, name):
+    """The JSON value written right after `window.NAME =`, however it is laid out."""
+    m = re.search(r"window\.%s\s*=\s*" % name, text)
+    if not m:
+        return None
+    return json.JSONDecoder().raw_decode(text, m.end())[0]
+
+
 def read_events():
+    """Read events.js the way a browser would, so edits made by hand or by ChatGPT (extra code,
+    a list of hidden events, small patches) are kept when the bot rewrites the file."""
+    import subprocess
     text = EVENTS_JS.read_text(encoding="utf-8")
-    en = re.search(r"window\.OLG_EVENTS\s*=\s*(\[.*?\n\]);", text, re.S)
-    es = re.search(r"window\.OLG_EVENT_ES\s*=\s*(\{.*?\n\});", text, re.S)
-    if not en:
-        raise BotError("events.js could not be read: the list of events (window.OLG_EVENTS) was not found.")
     try:
-        return json.loads(en.group(1)), (json.loads(es.group(1)) if es else {})
-    except json.JSONDecodeError as exc:
-        raise BotError(f"events.js has a typing mistake near line {exc.lineno}: {exc.msg}. "
-                       "Fix it on GitHub (a missing comma or quote is the usual cause).") from exc
+        literal_en = _literal(text, "OLG_EVENTS") or []
+    except json.JSONDecodeError:
+        literal_en = []
+    data = None
+    try:
+        out = subprocess.run(["node", "-e", NODE_READER, str(EVENTS_JS)], capture_output=True,
+                             text=True, timeout=60)
+        if out.returncode == 0:
+            data = json.loads(out.stdout)
+        else:
+            log("  Node could not run events.js: " + out.stderr.strip()[-300:])
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+        log(f"  Node not available ({exc}); reading events.js as plain data")
+    if data is None:
+        try:
+            data = {"en": literal_en, "es": _literal(text, "OLG_EVENT_ES") or {}, "hidden": []}
+        except json.JSONDecodeError as exc:
+            raise BotError(f"events.js has a typing mistake near line {exc.lineno}: {exc.msg}. "
+                           "Fix it on GitHub (a missing comma or quote is the usual cause).") from exc
+    if not isinstance(data.get("en"), list):
+        raise BotError("events.js could not be read: the list of events (window.OLG_EVENTS) was not found.")
+    # Remember events the staff hid, so the bot never brings them back.
+    saved = json.loads(HIDDEN_FILE.read_text()) if HIDDEN_FILE.exists() else []
+    known = {h["id"] for h in saved}
+    titles = {e.get("id"): e.get("title", "") for e in literal_en if isinstance(e, dict)}
+    for hid in data.get("hidden") or []:
+        if hid not in known:
+            saved.append({"id": hid, "title": titles.get(hid, "")})
+            known.add(hid)
+    HIDDEN[:] = saved
+    if saved:
+        HIDDEN_FILE.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    en = [e for e in data["en"] if isinstance(e, dict) and e.get("id") not in known]
+    return en, data.get("es") or {}
+
+
+def is_hidden(ev):
+    if slug(ev.get("id") or "") in {h["id"] for h in HIDDEN}:
+        return True
+    words = _words(ev.get("title"))
+    for h in HIDDEN:
+        hw = _words(h.get("title"))
+        if words and hw and len(words & hw) / len(words | hw) >= 0.6:
+            return True
+    return False
+
+
+def hidden_note():
+    names = [h["title"] or h["id"] for h in HIDDEN]
+    if not names:
+        return ""
+    return ("\n\nThe parish staff removed these from the kiosk on purpose. Never include them, "
+            "or the same event under another name: " + "; ".join(names))
 
 
 def write_events(en, es):
@@ -404,16 +476,38 @@ REVIEW_TOOL = {
 }
 
 
-def call_ai(content, tool, max_tokens=16000):
-    """Send text and pictures to the AI and get back JSON shaped like tool["input_schema"]."""
-    if os.environ.get("OPENROUTER_API_KEY"):
-        return call_openrouter(content, tool, max_tokens)
+def ai_providers():
+    found = []
+    if os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
+        found.append(("Cloudflare", call_cloudflare))
     if os.environ.get("GEMINI_API_KEY"):
-        return call_gemini(content, tool, max_tokens)
+        found.append(("Gemini", call_gemini))
+    if os.environ.get("OPENROUTER_API_KEY"):
+        found.append(("OpenRouter", call_openrouter))
     if os.environ.get("ANTHROPIC_API_KEY"):
-        return call_claude(content, tool, max_tokens)
-    raise KeyProblem("No AI key is set up. Create a free key at https://openrouter.ai/settings/keys "
-                   "and save it on GitHub under Settings → Secrets and variables → Actions as OPENROUTER_API_KEY.")
+        found.append(("Claude", call_claude))
+    return found
+
+
+def call_ai(content, tool, max_tokens=16000):
+    """Send text and pictures to the AI and get back JSON shaped like tool["input_schema"].
+    Tries each AI service that has a key, in order, until one answers."""
+    providers = ai_providers()
+    if not providers:
+        raise KeyProblem("No AI key is set up. See automation/HOW-IT-WORKS.md (Accounts and costs).")
+    problems = []
+    for name, call in providers:
+        try:
+            return call(content, tool, max_tokens)
+        except KeyProblem as exc:
+            problems.append(f"{name}: {exc}")
+            if len(providers) == 1:
+                raise
+        except BotError as exc:
+            problems.append(f"{name}: {exc}")
+            if "free daily limit" in str(exc) and len(providers) == 1:
+                raise
+    raise BotError("No AI service could read this:\n- " + "\n- ".join(p.splitlines()[0] for p in problems))
 
 
 def call_claude(content, tool, max_tokens):
@@ -456,9 +550,39 @@ OPENROUTER_FREE_MODELS = [
 ]
 
 
+# Cloudflare Workers AI models that can read pictures. The free plan gives 10,000 "neurons" a day;
+# one bulletin read page by page uses roughly 3,000-5,000.
+CLOUDFLARE_MODELS = [
+    "@cf/meta/llama-4-scout-17b-16e-instruct",
+]
+
+
+def call_cloudflare(content, tool, max_tokens):
+    account = os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
+    return call_openai_style(
+        content, tool, min(max_tokens, 8000),
+        url=f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions",
+        headers={"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN'].strip()}",
+                 "Content-Type": "application/json"},
+        models=[m.strip() for m in (os.environ.get("CLOUDFLARE_MODEL") or "").split(",") if m.strip()]
+        or CLOUDFLARE_MODELS,
+        service="Cloudflare", key_help="Create a new Workers AI API token in the Cloudflare dashboard "
+        "(AI → Workers AI → Use REST API) and replace the CLOUDFLARE_API_TOKEN secret on GitHub.")
+
+
 def call_openrouter(content, tool, max_tokens):
-    import time
-    models = [m.strip() for m in AI_MODEL.split(",") if m.strip()] or OPENROUTER_FREE_MODELS
+    return call_openai_style(
+        content, tool, max(max_tokens, 16000),
+        url="https://openrouter.ai/api/v1/chat/completions",
+        headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY'].strip()}",
+                 "Content-Type": "application/json",
+                 "HTTP-Referer": "https://commsolg.github.io/olg-kiosk/", "X-Title": "OLG Kiosk Bulletin Bot"},
+        models=[m.strip() for m in AI_MODEL.split(",") if m.strip()] or OPENROUTER_FREE_MODELS,
+        service="OpenRouter", key_help="Create a new one at https://openrouter.ai/settings/keys and replace "
+        "the OPENROUTER_API_KEY secret on GitHub.")
+
+
+def call_openai_style(content, tool, max_tokens, url, headers, models, service, key_help):
     parts = []
     for block in content:
         if block["type"] == "text":
@@ -468,8 +592,6 @@ def call_openrouter(content, tool, max_tokens):
             parts.append({"type": "image_url", "image_url": {"url": f"data:{src['media_type']};base64,{src['data']}"}})
     parts.append({"type": "text", "text": "Reply with only a JSON object (no other text) that follows this JSON schema:\n"
                                           + json.dumps(tool["input_schema"])})
-    headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY'].strip()}", "Content-Type": "application/json",
-               "HTTP-Referer": "https://commsolg.github.io/olg-kiosk/", "X-Title": "OLG Kiosk Bulletin Bot"}
     problems = []
     global AI_REQUESTS
     for model in models:
@@ -478,24 +600,28 @@ def call_openrouter(content, tool, max_tokens):
         if not time_left():
             problems.append("out of time for this run")
             break
-        body = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 16000),
+        body = {"model": model, "temperature": 0.2, "max_tokens": max_tokens,
                 "response_format": {"type": "json_object"},
                 "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": parts}]}
+        if model in NO_JSON_MODE:
+            body.pop("response_format")
         problem = f"{model}: no answer"
-        for attempt in range(2):
-            if AI_REQUESTS >= AI_REQUEST_BUDGET:
+        for attempt in range(3):
+            if service == "OpenRouter" and AI_REQUESTS >= AI_REQUEST_BUDGET:
                 raise BotError(f"Stopped after {AI_REQUESTS} AI requests to stay under the free daily limit. "
                                "The bot will finish tomorrow.")
             AI_REQUESTS += 1
             try:
-                resp = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers,
-                                     json=body, timeout=150)
+                resp = requests.post(url, headers=headers, json=body, timeout=150)
             except requests.RequestException as exc:
                 problem = f"{model}: no answer in time ({type(exc).__name__})"
                 break
-            if resp.status_code == 401:
-                raise KeyProblem("OpenRouter refused the API key. Create a new one at https://openrouter.ai/settings/keys "
-                                 "and replace the OPENROUTER_API_KEY secret on GitHub.")
+            if resp.status_code in (401, 403):
+                raise KeyProblem(f"{service} refused the key. {key_help}")
+            if resp.status_code == 400 and "response_format" in body:  # some models refuse JSON mode
+                body.pop("response_format")
+                NO_JSON_MODE.add(model)
+                continue
             if resp.status_code == 429:  # busy: don't wait around, try the next model
                 problem = f"{model}: busy"
                 break
@@ -519,13 +645,32 @@ def call_openrouter(content, tool, max_tokens):
         log(f"  {problem}. Trying the next model…")
     if not problems:
         problems.append("every model was busy or failing earlier in this run")
-    raise BotError("None of the free AI models could read the bulletin this time:\n- " + "\n- ".join(problems)
+    raise BotError(f"None of the {service} models could read the bulletin this time:\n- " + "\n- ".join(problems)
                    + "\nNothing was changed; the bot will try again tomorrow.")
 
 
+GEMINI_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
+GEMINI_LAST_CALL = [0.0]
+
+
 def call_gemini(content, tool, max_tokens):
+    models = [m.strip() for m in AI_MODEL.split(",") if m.strip() and m.strip().startswith("gemini")] or GEMINI_MODELS
+    problem = None
+    for model in models:
+        try:
+            return _call_gemini_model(model, content, tool, max_tokens)
+        except BotError as exc:
+            problem = exc
+            if "does not offer the model" not in str(exc):
+                raise
+    raise problem
+
+
+def _call_gemini_model(model, content, tool, max_tokens):
     import time
-    model = AI_MODEL or "gemini-flash-latest"
+    wait = 13 - (time.monotonic() - GEMINI_LAST_CALL[0])  # free tier: about 5 requests a minute
+    if wait > 0:
+        time.sleep(wait)
     parts = []
     for block in content:
         if block["type"] == "text":
@@ -544,7 +689,8 @@ def call_gemini(content, tool, max_tokens):
     headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip(), "Content-Type": "application/json"}
     resp = None
     for attempt in range(6):
-        resp = requests.post(url, headers=headers, json=body, timeout=900)
+        GEMINI_LAST_CALL[0] = time.monotonic()
+        resp = requests.post(url, headers=headers, json=body, timeout=600)
         if resp.status_code in (429, 500, 503, 504):  # busy or free-tier limit: wait and try again
             time.sleep(min(30 * (attempt + 1), 120))
             continue
@@ -554,7 +700,7 @@ def call_gemini(content, tool, max_tokens):
                        "variables → Actions → Variables and set AI_MODEL to a current Flash model name "
                        "(see https://ai.google.dev/gemini-api/docs/models).")
     if resp.status_code in (400, 401, 403) and "API key" in resp.text:
-        raise BotError("Gemini refused the API key. Create a new one at https://aistudio.google.com/apikey "
+        raise KeyProblem("Gemini refused the API key. Create a new one at https://aistudio.google.com/apikey "
                        "and replace the GEMINI_API_KEY secret on GitHub.")
     if resp.status_code != 200:
         raise BotError(f"Gemini returned an error ({resp.status_code}): {resp.text[:500]}")
@@ -588,7 +734,8 @@ def page_by_page():
     if flag in ("0", "false", "no"):
         return False
     # Free models handle one page at a time far better than a whole bulletin.
-    return bool(os.environ.get("OPENROUTER_API_KEY")) and not os.environ.get("GEMINI_API_KEY")
+    first = (ai_providers() or [("", None)])[0][0]
+    return first in ("Cloudflare", "OpenRouter")
 
 
 def _words(text):
@@ -643,7 +790,7 @@ def read_bulletin_by_page(pages, en, es, bulletin_date, today):
             {"type": "text", "text":
              f"Today is {today:%A, %B %-d, %Y}. This is page {page['n']} of {len(pages)} of the bulletin for "
              f"{bulletin_date:%A, %B %-d, %Y}.\n\nEvents already on the kiosk (id, title, date):\n"
-             + json.dumps(brief, ensure_ascii=False)},
+             + json.dumps(brief, ensure_ascii=False) + hidden_note()},
             {"type": "text", "text": page_header(page)},
             image_block(page_picture(page)),
             {"type": "text", "text":
@@ -677,7 +824,8 @@ def read_bulletin(pages, en, es, bulletin_date, today):
     existing = [dict(e, es=es.get(e["id"], {})) for e in en]
     content = [{"type": "text", "text":
                 f"Today is {today:%A, %B %-d, %Y}. This is the bulletin for {bulletin_date:%A, %B %-d, %Y}.\n\n"
-                "Events already on the kiosk:\n" + json.dumps(existing, ensure_ascii=False, indent=1)}]
+                "Events already on the kiosk:\n" + json.dumps(existing, ensure_ascii=False, indent=1)
+                + hidden_note()}]
     for page in pages:
         content.append({"type": "text", "text": page_header(page)})
         content.append(image_block(page_picture(page)))
@@ -776,6 +924,8 @@ def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
 
     jobs, staged = [], []
     for ev in result.get("events", []):
+        if is_hidden(ev):
+            continue
         eid = slug(ev.get("id") or ev.get("title"))
         old = by_id.get(eid)
         e = dict(old) if old else {"id": eid}
@@ -863,10 +1013,16 @@ def collect_urls(obj, out):
     return out
 
 
+FALLBACK_IMAGE = "events/olg-masthead.png"
+
+
 def validate(en, es):
     problems = []
     for e in en:
         name = e.get("title") or e.get("id")
+        if not e.get("image") or not (ROOT / e["image"]).exists():
+            log(f"  {name}: no picture, using the parish masthead")
+            e["image"] = FALLBACK_IMAGE
         for k in ("id", "title", "date", "location", "description", "image"):
             if not e.get(k):
                 problems.append(f"{name}: missing {k}")
