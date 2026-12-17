@@ -31,6 +31,10 @@ To read the same bulletin again after fixing something, tick "Read the current b
 
 **Add an event by hand:** copy an existing event in both lists, change the text, and upload its flyer picture to the repository (Add file → Upload files). Put the picture's file name in `"image"`. Set `"endsAt"` to when it should disappear, for example `"2026-12-20T22:00:00-06:00"` (use `-06:00` from November to March and `-05:00` from March to November). For a weekly event with no end, use `"endsAt": null` and `"recurring": true`.
 
+**Use your own photo for an event:** upload a JPG, PNG or WEBP to the `photos` folder, named with a word or two from the event's title (for example `posada.jpg` for "Christmas Posada"). The bot uses it on the kiosk and Events page from its next run. Delete the photo to go back to the bulletin picture.
+
+**Pictures the bot makes:** if the bulletin has a flyer or a photo for an event, the bot uses that. If an event is only text, it makes a simple green parish title card with the event's name and date, in English and Spanish.
+
 **Hide an event for good:** add it to `automation/hidden-events.json` (its id and title, like the entries already there) and remove it from `events.js`. The bot will never add it back, even if the bulletin keeps mentioning it. Hide lists that ChatGPT writes into `events.js` are copied into that file automatically.
 
 **The bot reads the next bulletin over your changes.** If the bulletin still describes the event, the bot will update it again from the bulletin. Weekly events (like Thursday Adoration) are removed if no bulletin has mentioned them for 5 weeks.

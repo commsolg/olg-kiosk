@@ -212,12 +212,41 @@ def prune(en, es, now):
     return kept, {k: v for k, v in es.items() if k in ids}, removed
 
 
+MONTH_NAMES = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july",
+                                          "august", "september", "october", "november", "december"], start=1)}
+
+
+def _first_date(text, default_year):
+    """The first date written in a card's date line, e.g. 'By Tuesday, December 22, 2026' -> Dec 22."""
+    m = re.search(r"(january|february|march|april|may|june|july|august|september|october|november|december)"
+                  r"\s+(\d{1,2})(?:\s*[–-]\s*\d{1,2})?(?:,?\s+(20\d\d))?", text, re.I)
+    if not m:
+        return None
+    try:
+        return dt.date(int(m.group(3) or default_year), MONTH_NAMES[m.group(1).lower()], int(m.group(2)))
+    except ValueError:
+        return None
+
+
 def sort_events(en):
+    """Order for the screens: dated events by date (deadlines by their deadline), weekly items last.
+    Also writes "sortAt", which the Events page uses for its order."""
+    for e in en:
+        if e.get("recurring") and not e.get("endsAt"):
+            e["sortAt"] = None
+            continue
+        start = parse_when(e.get("startsAt")) or parse_when(e.get("endsAt"))
+        shown = _first_date(e.get("date") or "", (start or dt.datetime.now(TZ)).year)
+        if shown and start and shown != start.date():
+            # sort by the date printed on the card ("By Tuesday, December 22" -> Dec 22)
+            when = dt.datetime.combine(shown, dt.time(0, 0), tzinfo=TZ)
+        else:
+            when = start
+        e["sortAt"] = when.isoformat(timespec="seconds") if when else None
+
     def key(e):
-        start = parse_when(e.get("startsAt"))
-        return (1 if e.get("recurring") else 0,
-                start or dt.datetime.max.replace(tzinfo=TZ),
-                e.get("title", ""))
+        when = parse_when(e.get("sortAt"))
+        return (1 if when is None else 0, when or dt.datetime.max.replace(tzinfo=TZ), e.get("title", ""))
     return sorted(en, key=key)
 
 
@@ -402,6 +431,7 @@ EVENTS_TOOL = {
                         "recurring": {"type": "boolean"},
                         "flyer": FLYER_SCHEMA,
                         "flyer_es": FLYER_SCHEMA,
+                        "text_only": {"type": "boolean", "description": "true if the event has no flyer and no photo of its own"},
                         "qr": {
                             "type": ["object", "null"],
                             "properties": {"url": {"type": "string"}, "label": {"type": "string"}, "label_es": {"type": "string"}},
@@ -447,7 +477,9 @@ TIMING
 - Recurring with no end date ("Thursdays", "First Saturday of each month"): recurring=true, endsAt=null. Otherwise recurring=false.
 
 IMAGES
-- Every new event needs a picture: give flyer.page and either a red box label (candidate, e.g. "C2") if that box is exactly this flyer, or a box [x0, y0, x1, y1] on a 0–1000 scale of the page. The box must contain the whole flyer or announcement (from its heading through any QR code) and nothing from neighboring items.
+- If the event has a flyer, give flyer.page and either a red box label (candidate, e.g. "C2") if that box is exactly this flyer, or a box [x0, y0, x1, y1] on a 0–1000 scale of the page. The box must contain the whole flyer (from its heading through any QR code) and nothing from neighboring items.
+- If there is no flyer but the bulletin shows a photo that belongs to this event (a picture next to or inside its text box), give that photo instead, usually a red box. Use only photos that clearly go with this event, not general parish photos or ads.
+- If the event is only text (no flyer and no photo of its own), set flyer=null and text_only=true. The bot will make a simple title card instead of cropping the text.
 - If there are separate English and Spanish flyers, put the Spanish one in flyer_es; otherwise flyer_es=null.
 - For an existing event, give a flyer only if this bulletin has a flyer or announcement box for it; otherwise flyer=null to keep the current picture.
 
@@ -945,6 +977,106 @@ def review_crops(jobs, pages):
             log(f"  Adjusted crop for {j['title']}")
 
 
+CARD_FONTS = [ROOT / "events" / "texgyretermes-regular.otf",
+              Path("/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyretermes-regular.otf"),
+              Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf")]
+
+
+def _card_font(size):
+    from PIL import ImageFont
+    for f in CARD_FONTS:
+        if f.exists():
+            return ImageFont.truetype(str(f), size)
+    return ImageFont.load_default(size)
+
+
+def _wrap(draw, text, font, width):
+    lines, line = [], ""
+    for word in text.split():
+        test = (line + " " + word).strip()
+        if draw.textlength(test, font=font) <= width or not line:
+            line = test
+        else:
+            lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
+    return lines
+
+
+def title_card(title, date, time_text, name, spanish=False):
+    """A simple parish-branded picture for events that have only text in the bulletin."""
+    W, H, pad = 1200, 900, 90
+    green, gold, cream = (35, 74, 59), (201, 164, 92), (240, 235, 222)
+    img = Image.new("RGB", (W, H), green)
+    d = ImageDraw.Draw(img)
+    d.rectangle((28, 28, W - 29, H - 29), outline=gold, width=3)
+    head = "NUESTRA SEÑORA DE GUADALUPE · HELOTES" if spanish else "OUR LADY OF GUADALUPE · HELOTES"
+    hf = _card_font(30)
+    d.text(((W - d.textlength(head, font=hf)) / 2, 92), head, font=hf, fill=gold)
+    size = 96
+    while True:  # largest title size that fits in four lines
+        tf = _card_font(size)
+        lines = _wrap(d, title, tf, W - 2 * pad)
+        if len(lines) <= 4 or size <= 48:
+            break
+        size -= 6
+    lines = lines[:4]
+    lh = int(size * 1.15)
+    sub = [t for t in (date, time_text) if t]
+    sf = _card_font(44)
+    block = len(lines) * lh + 60 + len(sub) * 58
+    y = max(170, (H - block) / 2 + 30)
+    for line in lines:
+        d.text(((W - d.textlength(line, font=tf)) / 2, y), line, font=tf, fill="white")
+        y += lh
+    y += int(size * 0.35) + 10
+    d.line(((W / 2 - 70, y), (W / 2 + 70, y)), fill=gold, width=3)
+    y += 38
+    for t in sub:
+        t = t if len(t) <= 60 else t[:57].rstrip() + "…"
+        d.text(((W - d.textlength(t, font=sf)) / 2, y), t, font=sf, fill=cream)
+        y += 58
+    return save_webp(img, name)
+
+
+PHOTO_DIR = ROOT / "photos"
+PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp"}
+
+
+def _photo_for(e):
+    """A photo the staff uploaded to the photos folder whose file name matches this event."""
+    if not PHOTO_DIR.is_dir():
+        return None
+    title = _words(e.get("title")) | _words(e.get("id", "").replace("-", " "))
+    best = None
+    for f in sorted(PHOTO_DIR.iterdir()):
+        if f.suffix.lower() not in PHOTO_TYPES:
+            continue
+        stem = f.stem.lower()
+        if slug(stem) == e.get("id"):
+            return f
+        words = {w for w in re.findall(r"[a-z0-9]+", stem) if len(w) > 2}
+        if words and words <= title and (best is None or len(words) > best[0]):
+            best = (len(words), f)
+    return best[1] if best else None
+
+
+def apply_staff_photos(en, report):
+    for e in en:
+        f = _photo_for(e)
+        if not f:
+            continue
+        name = f"photo-{slug(f.stem)}.webp"
+        target = ROOT / name
+        if not target.exists() or target.stat().st_mtime < f.stat().st_mtime:
+            with Image.open(f) as im:
+                save_webp(im, name)
+        if e.get("image") != name:
+            e["image"] = name
+            report.append(f"- 📷 Using your photo {f.name} for {e.get('title')}")
+
+
 def save_webp(img, name):
     img = img.convert("RGB")
     img.thumbnail((1600, 1600))
@@ -970,6 +1102,7 @@ def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
             es.pop(cid, None)
 
     jobs, staged = [], []
+    staged_text_only = {}
     for ev in result.get("events", []):
         if is_hidden(ev):
             continue
@@ -1017,6 +1150,7 @@ def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
                 jobs.append({"key": key, "title": e["title"], "page": page, "box": box, "which": which,
                              "drawn": drawn})
         staged.append((e, s, old))
+        staged_text_only[eid] = bool(ev.get("text_only")) and not ev.get("flyer") and not ev.get("flyer_es")
         by_id[eid] = e
         es[eid] = s
 
@@ -1038,11 +1172,13 @@ def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
                 s["image"] = es_name
                 e["gallery"] = [{"image": es_name, "caption": "Flyer in Spanish", "captionEs": "Volante en español"}]
                 s["gallery"] = [{"image": e["image"], "caption": "Flyer in English", "captionEs": "Volante en inglés"}]
-        if not e.get("image"):
-            changes["warnings"].append(f"{e['title']}: no flyer picture could be found, so it was skipped.")
-            by_id.pop(eid, None)
-            es.pop(eid, None)
-            continue
+        if not en_job and not es_job and (staged_text_only.get(eid) or not e.get("image")):
+            e["image"] = title_card(e["title"], e.get("date"), e.get("time"), f"event-{stamp}-{eid}.webp")
+            if s.get("title"):
+                s["image"] = title_card(s["title"], s.get("date"), s.get("time"),
+                                        f"event-{stamp}-{eid}-es.webp", spanish=True)
+            e.pop("gallery", None)
+            s.pop("gallery", None)
         changes["updated" if old else "added"].append(e["title"])
 
     return list(by_id.values()), es, changes
@@ -1167,6 +1303,7 @@ def main():
         if result.get("notes"):
             report.append(f"_Note from the bot: {result['notes']}_")
 
+    apply_staff_photos(en, report)
     en = sort_events(en)
     validate(en, es)
     write_events(en, es)
