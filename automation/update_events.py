@@ -146,7 +146,7 @@ def read_events():
     HIDDEN[:] = saved
     if saved:
         HIDDEN_FILE.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    en = [e for e in data["en"] if isinstance(e, dict) and e.get("id") not in known]
+    en = [e for e in data["en"] if isinstance(e, dict) and not is_hidden(e)]
     return en, data.get("es") or {}
 
 
@@ -232,11 +232,11 @@ def sort_events(en):
     """Order for the screens: dated events by date (deadlines by their deadline), weekly items last.
     Also writes "sortAt", which the Events page uses for its order."""
     for e in en:
-        if e.get("recurring") and not e.get("endsAt"):
-            e["sortAt"] = None
-            continue
         start = parse_when(e.get("startsAt")) or parse_when(e.get("endsAt"))
         shown = _first_date(e.get("date") or "", (start or dt.datetime.now(TZ)).year)
+        if (e.get("recurring") and not e.get("endsAt")) or not shown:
+            e["sortAt"] = None  # no date on the card (weekly or ongoing): list at the end
+            continue
         if shown and start and shown != start.date():
             # sort by the date printed on the card ("By Tuesday, December 22" -> Dec 22)
             when = dt.datetime.combine(shown, dt.time(0, 0), tzinfo=TZ)
@@ -1044,29 +1044,40 @@ PHOTO_DIR = ROOT / "photos"
 PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp"}
 
 
-def _photo_for(e):
-    """A photo the staff uploaded to the photos folder whose file name matches this event."""
-    if not PHOTO_DIR.is_dir():
-        return None
-    title = _words(e.get("title")) | _words(e.get("id", "").replace("-", " "))
-    best = None
-    for f in sorted(PHOTO_DIR.iterdir()):
-        if f.suffix.lower() not in PHOTO_TYPES:
-            continue
-        stem = f.stem.lower()
-        if slug(stem) == e.get("id"):
-            return f
-        words = {w for w in re.findall(r"[a-z0-9]+", stem) if len(w) > 2}
-        if words and words <= title and (best is None or len(words) > best[0]):
-            best = (len(words), f)
-    return best[1] if best else None
+def _squash(text):
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def _photo_score(stem, e):
+    """How much of the photo's file name is made of words from the event's title or id (0 to 1)."""
+    name = _squash(stem)
+    if not name:
+        return 0
+    if name == _squash(e.get("id")):
+        return 1
+    words = {w for w in re.findall(r"[a-z0-9]+", f"{e.get('title', '')} {e.get('id', '')}".lower()) if len(w) >= 4}
+    covered = sum(len(w) for w in words if w in name)
+    return min(1, covered / len(name))
 
 
 def apply_staff_photos(en, report):
+    if not PHOTO_DIR.is_dir():
+        return
+    photos = [f for f in sorted(PHOTO_DIR.iterdir()) if f.suffix.lower() in PHOTO_TYPES]
+    chosen = {}  # event id -> (score, photo); each photo goes to the event it fits best
+    for f in photos:
+        scored = sorted(((_photo_score(f.stem, e), e["id"]) for e in en), reverse=True)
+        if scored and scored[0][0] >= 0.5:
+            score, eid = scored[0]
+            if eid not in chosen or score > chosen[eid][0]:
+                chosen[eid] = (score, f)
+        else:
+            report.append(f"- 📷 Photo {f.name} doesn't match any event on the kiosk right now. "
+                          "Rename it with words from the event's title, or it will be used once that event appears.")
     for e in en:
-        f = _photo_for(e)
-        if not f:
+        if e["id"] not in chosen:
             continue
+        f = chosen[e["id"]][1]
         name = f"photo-{slug(f.stem)}.webp"
         target = ROOT / name
         if not target.exists() or target.stat().st_mtime < f.stat().st_mtime:
