@@ -6,17 +6,51 @@
  */
 window.OLG_EVENTS = [
   {
-    "id": "toyota-tacoma-silent-auction",
-    "title": "2026 Toyota Tacoma SR5 Silent Auction",
-    "date": "By Tuesday, December 22, 2026",
-    "time": "Bids due by 4:00 p.m.",
-    "location": "Church Foyer",
-    "description": "Bid on a new 2026 Toyota Tacoma SR5 (Double Cab, 5-ft. bed) to help reduce the parish Family Center debt. Pick up a bid form near the wooden box in the church foyer, place your sealed bid (starting at $38,000) in an envelope marked BID, and submit it by 4:00 p.m. on Tuesday, December 22. The winner will be announced after the 4:00 p.m. Christmas Eve Mass.",
-    "startsAt": "2026-12-20T00:00:00-06:00",
-    "endsAt": "2026-12-24T18:00:00-06:00",
+    "id": "homebound-ministry-volunteers",
+    "title": "A Call to Serve: Ministry to the Homebound",
+    "date": "Ongoing",
+    "time": "",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Ministers are needed to visit homebound parishioners and bring them Holy Communion. If you feel called to share your time and faith in this special ministry, contact Valerie Thornberry at 210-884-1968 or Corrine Tong at 210-667-3674.",
+    "startsAt": "2026-12-17T00:00:00-06:00",
+    "endsAt": "2027-01-31T23:59:00-06:00",
     "recurring": false,
     "lastSeen": "2026-12-20",
-    "image": "event-20261220-toyota-tacoma-silent-auction.webp"
+    "image": "event-20261220-homebound-ministry-volunteers.webp",
+    "sortAt": "2026-12-17T00:00:00-06:00"
+  },
+  {
+    "id": "building-faith-together",
+    "title": "Building Faith Together",
+    "date": "Ongoing",
+    "time": "",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Help reduce our parish Family Center debt and support the future of children’s faith formation by contributing to Building Faith Together. Scan the QR code to make your donation online.",
+    "startsAt": "2026-12-17T00:00:00-06:00",
+    "endsAt": "2027-01-31T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-20",
+    "flyerQr": {
+      "url": "https://form.jotform.com/262317183190050",
+      "label": "Donate to Building Faith Together",
+      "labelEs": "Done a Construyendo la Fe Juntos"
+    },
+    "image": "event-20261220-building-faith-together.webp",
+    "sortAt": "2026-12-17T00:00:00-06:00"
+  },
+  {
+    "id": "vocations-umbrella-sale",
+    "title": "Custom OLG Umbrella Fundraiser",
+    "date": "Ongoing",
+    "time": "",
+    "location": "Parish Office",
+    "description": "Support parish vocations by purchasing a custom Our Lady of Guadalupe umbrella for only $30. Scan the QR code to purchase online, then pick up your umbrella in the front office.",
+    "startsAt": "2026-12-17T00:00:00-06:00",
+    "endsAt": "2027-01-31T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-20",
+    "image": "event-20261220-vocations-umbrella-sale.webp",
+    "sortAt": "2026-12-17T00:00:00-06:00"
   },
   {
     "id": "christmas-posada",
@@ -29,7 +63,22 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-20T17:00:00-06:00",
     "endsAt": "2026-12-20T22:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20"
+    "lastSeen": "2026-12-20",
+    "sortAt": "2026-12-20T17:00:00-06:00"
+  },
+  {
+    "id": "toyota-tacoma-silent-auction",
+    "title": "2026 Toyota Tacoma SR5 Silent Auction",
+    "date": "By Tuesday, December 22, 2026",
+    "time": "Bids due by 4:00 p.m.",
+    "location": "Church Foyer",
+    "description": "Bid on a new 2026 Toyota Tacoma SR5 (Double Cab, 5-ft. bed) to help reduce the parish Family Center debt. Pick up a bid form near the wooden box in the church foyer, place your sealed bid (starting at $38,000) in an envelope marked BID, and submit it by 4:00 p.m. on Tuesday, December 22. The winner will be announced after the 4:00 p.m. Christmas Eve Mass.",
+    "startsAt": "2026-12-20T00:00:00-06:00",
+    "endsAt": "2026-12-24T18:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-20",
+    "image": "event-20261220-toyota-tacoma-silent-auction.webp",
+    "sortAt": "2026-12-22T00:00:00-06:00"
   },
   {
     "id": "christmas-mass-schedule",
@@ -42,7 +91,8 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-24T16:00:00-06:00",
     "endsAt": "2026-12-25T13:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20"
+    "lastSeen": "2026-12-20",
+    "sortAt": "2026-12-24T16:00:00-06:00"
   },
   {
     "id": "assumption-seminary-collection",
@@ -55,7 +105,8 @@ window.OLG_EVENTS = [
     "endsAt": "2026-12-25T13:00:00-06:00",
     "recurring": false,
     "lastSeen": "2026-12-20",
-    "image": "event-20261220-assumption-seminary-collection.webp"
+    "image": "event-20261220-assumption-seminary-collection.webp",
+    "sortAt": "2026-12-24T16:00:00-06:00"
   },
   {
     "id": "solemnity-mary-mass-schedule",
@@ -68,7 +119,8 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-31T18:00:00-06:00",
     "endsAt": "2027-01-01T13:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20"
+    "lastSeen": "2026-12-20",
+    "sortAt": "2026-12-31T18:00:00-06:00"
   },
   {
     "id": "diaconate-information-meeting",
@@ -76,30 +128,51 @@ window.OLG_EVENTS = [
     "date": "Sunday, January 10, 2027",
     "time": "5:00–7:00 p.m.",
     "location": "Family Center Building, Rooms 102 & 103",
-    "description": "Wondering if God is calling you to serve as a deacon? Men ages 35–60 are invited to an informational meeting to discern the diaconate and learn how deacons serve the parish. Join us Sunday, January 10, 2027, from 5:00–7:00 p.m. in the Family Center Building, Rooms 102 & 103. Scan the QR code or email olgdeacons@olgacts.org for details.",
+    "description": "Wondering if God is calling you to serve as a deacon? Men ages 35–60 are invited to an informational meeting to discern the diaconate and learn how deacons serve the parish. Scan the QR code or email olgdeacons@olgaecons.org for details.",
     "image": "event-20261220-diaconate-information-meeting.webp",
     "flyerQr": {
       "url": "https://form.jotform.com/263344607832055",
       "label": "Register for the Diaconate Information Meeting",
-      "labelEs": "Regístrese para la Reunión Informativa del Diaconado"
+      "labelEs": "Regístrese para la reunión informativa del diaconado"
     },
     "startsAt": "2027-01-10T17:00:00-06:00",
     "endsAt": "2027-01-10T19:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20"
+    "lastSeen": "2026-12-20",
+    "sortAt": "2027-01-10T17:00:00-06:00"
   },
   {
     "id": "book-of-genesis-bible-study",
     "image": "event-20261220-book-of-genesis-bible-study.webp",
     "title": "The Book of Genesis: In the Beginning",
     "date": "January 20–March 17, 2027",
-    "time": "Wednesdays, 9:00 a.m.–12:00 p.m.",
+    "time": "Wednesdays, 9:00 a.m.–noon",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "Join this Bible study on the Book of Genesis, exploring God’s plan, promise, and hope. The series meets weekly from January 20 through March 17, 2027. Registration is $35. For questions, contact Patty Williams at 210-488-7106 or pattywilliams1950@gmail.com. All are welcome!",
     "startsAt": "2027-01-20T09:00:00-06:00",
     "endsAt": "2027-03-17T13:00:00-05:00",
     "recurring": false,
-    "lastSeen": "2026-12-20"
+    "lastSeen": "2026-12-20",
+    "sortAt": "2027-01-20T09:00:00-06:00"
+  },
+  {
+    "id": "womens-acts-retreat-2027",
+    "title": "Women’s ACTS Retreat",
+    "date": "January 28–31, 2027",
+    "time": "Weekend retreat",
+    "location": "Cordi-Marian Retreat Center",
+    "description": "Set your spirit free and encounter Christ at the parish Women’s ACTS Retreat, themed “Freed” (2 Cor. 3:17). The retreat takes place January 28–31, 2027, at Cordi-Marian. Scan the QR code to register.",
+    "startsAt": "2027-01-28T17:30:00-06:00",
+    "endsAt": "2027-01-31T13:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-20",
+    "flyerQr": {
+      "url": "https://www.canvaqr.com/RGY5gO0LhI",
+      "label": "Register for the Women’s ACTS Retreat",
+      "labelEs": "Inscríbase para el Retiro de ACTS para Mujeres"
+    },
+    "image": "event-20261220-womens-acts-retreat-2027.webp",
+    "sortAt": "2027-01-28T17:30:00-06:00"
   },
   {
     "id": "lovestrong-valentine-dinner",
@@ -112,7 +185,8 @@ window.OLG_EVENTS = [
     "endsAt": "2027-02-12T22:00:00-06:00",
     "recurring": false,
     "lastSeen": "2026-12-20",
-    "image": "event-20261220-lovestrong-valentine-dinner.webp"
+    "image": "event-20261220-lovestrong-valentine-dinner.webp",
+    "sortAt": "2027-02-12T18:00:00-06:00"
   },
   {
     "id": "consumed-confirmation-retreat-2027",
@@ -130,7 +204,8 @@ window.OLG_EVENTS = [
       "url": "https://pci.jotform.com/form/263205877742161",
       "label": "Register for the Consumed Confirmation Retreat",
       "labelEs": "Regístrese para el Retiro de Confirmación Consumed"
-    }
+    },
+    "sortAt": "2027-02-19T00:00:00-06:00"
   },
   {
     "id": "life-teen-retreat",
@@ -148,7 +223,55 @@ window.OLG_EVENTS = [
     "startsAt": "2027-03-05T00:00:00-06:00",
     "endsAt": "2027-03-07T23:59:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20"
+    "lastSeen": "2026-12-20",
+    "sortAt": "2027-03-05T00:00:00-06:00"
+  },
+  {
+    "id": "cenaculos-de-oracion",
+    "title": "Cenacles of Prayer with the Virgin Mary",
+    "date": "Thursdays",
+    "time": "7:00 p.m.",
+    "location": "Chapel, Our Lady of Guadalupe, Helotes",
+    "description": "Come pray the Holy Rosary in reparation to the Sacred Hearts of Jesus and Mary every Thursday at 7:00 p.m. in the chapel (except the first Thursday of the month). All are invited to unite in prayer for our families and our faith.",
+    "startsAt": "2026-12-17T19:00:00-06:00",
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-20",
+    "image": "event-20261220-cenaculos-de-oracion.webp",
+    "sortAt": null
+  },
+  {
+    "id": "inmaculado-corazon-de-maria",
+    "title": "Immaculate Heart of Mary Home Visits",
+    "date": "Tuesdays",
+    "time": "7:00 p.m.",
+    "location": "Parishioner Homes",
+    "description": "Invite the image of the Immaculate Heart of Mary into your home to bless your family and pray the Holy Rosary together. The ministry meets every Tuesday at 7:00 p.m. to accompany the image. For more details or to schedule a visit, contact Sara Peña at 210-393-3491 or Adela Trujillo at 951-316-2785.",
+    "startsAt": "2026-12-22T19:00:00-06:00",
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-20",
+    "image": "event-20261220-inmaculado-corazon-de-maria.webp",
+    "sortAt": null
+  },
+  {
+    "id": "virgen-peregrina",
+    "title": "Pilgrim Virgin: Bring Mary Home",
+    "date": "Saturdays",
+    "time": "After the 6:30 p.m. Mass",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Sign up to receive the Pilgrim Virgin in your home and share a moment of prayer and faith as a family.",
+    "flyerQr": {
+      "url": "https://form.jotform.com/262284040134043",
+      "label": "Sign up to receive the Pilgrim Virgin",
+      "labelEs": "Regístrese para recibir a la Virgen Peregrina"
+    },
+    "image": "event-20261220-virgen-peregrina.webp",
+    "startsAt": "2026-12-19T19:30:00-06:00",
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-20",
+    "sortAt": null
   },
   {
     "id": "thursday-adoration",
@@ -167,25 +290,8 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-17T09:00:00-06:00",
     "endsAt": null,
     "recurring": true,
-    "lastSeen": "2026-12-20"
-  },
-  {
-    "id": "virgen-peregrina",
-    "title": "Pilgrim Virgin: Bring Mary Home",
-    "date": "Saturdays",
-    "time": "After the 6:30 p.m. Mass",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Sign up to receive the Pilgrim Virgin in your home and share a moment of prayer and faith as a family.",
-    "flyerQr": {
-      "url": "https://form.jotform.com/262284040134043",
-      "label": "Sign up to receive the Pilgrim Virgin",
-      "labelEs": "Regístrese para recibir a la Virgen Peregrina"
-    },
-    "image": "event-20261220-virgen-peregrina.webp",
-    "startsAt": "2026-12-19T19:30:00-06:00",
-    "endsAt": null,
-    "recurring": true,
-    "lastSeen": "2026-12-20"
+    "lastSeen": "2026-12-20",
+    "sortAt": null
   }
 ];
 
@@ -214,9 +320,9 @@ window.OLG_EVENT_ES = {
   "book-of-genesis-bible-study": {
     "title": "El Libro del Génesis: En el Principio",
     "date": "Del 20 de enero al 17 de marzo de 2027",
-    "time": "Miércoles, de 9:00 a. m. a 12:00 p. m.",
+    "time": "Miércoles, 9:00 a. m.–mediodía",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Únase a este estudio bíblico del Libro del Génesis para descubrir el plan, la promesa y la esperanza de Dios. La serie se reúne semanalmente del 20 de enero al 17 de marzo de 2027. La inscripción cuesta $35. Para más información, comuníquese con Patty Williams al 210-488-7106 o escriba a pattywilliams1950@gmail.com. ¡Todos son bienvenidos!"
+    "description": "Únase a este estudio bíblico del Libro del Génesis para descubrir el plan, la promesa y la esperanza de Dios. La serie se reúne semanalmente del 20 de enero al 17 de marzo de 2027. La inscripción cuesta $35. Para más información, comuníquese con Patty Williams al 210-488-7106 o pattywilliams1950@gmail.com. ¡Todos son bienvenidos!"
   },
   "christmas-posada": {
     "title": "Posada Navideña",
@@ -230,14 +336,14 @@ window.OLG_EVENT_ES = {
     "date": "Domingo 10 de enero de 2027",
     "time": "5:00–7:00 p. m.",
     "location": "Centro Familiar, Salones 102 y 103",
-    "description": "¿Está usted preguntándose si Dios lo llama a servir como diácono? Hombres de entre 35 y 60 años están invitados a una reunión informativa para discernir el diaconado y aprender cómo sirven los diáconos a la parroquia. Únase el domingo 10 de enero de 2027, de 5:00 a 7:00 p. m., en el Centro Familiar, salones 102 y 103. Escanee el código QR o escriba a olgdeacons@olgacts.org para más detalles."
+    "description": "¿Está preguntándose si Dios lo llama a servir como diácono? Hombres de 35 a 60 años están invitados a una reunión informativa para discernir el diaconado. Escanee el código QR o escriba a olgdeacons@olgaecons.org para más información."
   },
   "life-teen-retreat": {
     "title": "Retiro de Life Teen: Fuego Interior",
     "date": "Del 5 al 7 de marzo de 2027",
     "time": "Retiro de fin de semana",
     "location": "Campamento Deer Creek, Medina, TX",
-    "description": "Todos los jóvenes de secundaria están invitados al Retiro de Life Teen 'Fuego Interior', del 5 al 7 de marzo de 2027, en el Campamento Deer Creek de Medina, TX. Está abierto a todos los jóvenes de secundaria. Regístrese ahora usando el código QR."
+    "description": "Todos los jóvenes de secundaria están invitados al Retiro de Life Teen 'Fuego Interior', del 5 al 7 de marzo de 2027, en el Campamento Deer Creek de Medina, TX. Abierto a todos los jóvenes de secundaria. Regístrese ahora usando el código QR."
   },
   "thursday-adoration": {
     "title": "Adoración Eucarística de los Jueves",
@@ -273,6 +379,48 @@ window.OLG_EVENT_ES = {
     "time": "Por la noche",
     "location": "Salón de Banquetes en el Anexo",
     "description": "Parejas casadas, reserven la fecha para una noche de cena y baile organizada por LoveStrong el viernes 12 de febrero de 2027 en el Salón de Banquetes del Anexo. Más información disponible en enero."
+  },
+  "womens-acts-retreat-2027": {
+    "title": "Retiro de ACTS para Mujeres",
+    "date": "Del 28 al 31 de enero de 2027",
+    "time": "Retiro de fin de semana",
+    "location": "Centro de Retiros Cordi-Marian",
+    "description": "Renueve su espíritu y encuéntrese con Cristo en el Retiro de ACTS para Mujeres de la parroquia, bajo el lema «Freed» (2 Cor 3, 17). El retiro se llevará a cabo del 28 al 31 de enero de 2027 en Cordi-Marian. Escanee el código QR para inscribirse."
+  },
+  "building-faith-together": {
+    "title": "Construyendo la Fe Juntos",
+    "date": "Continuo",
+    "time": "",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Ayude a reducir la deuda del Centro Familiar y apoye el futuro de la formación en la fe de los niños donando a Construyendo la Fe Juntos. Escanee el código QR para realizar su donación en línea."
+  },
+  "vocations-umbrella-sale": {
+    "title": "Venta de Paraguas OLG para las Vocaciones",
+    "date": "Continuo",
+    "time": "",
+    "location": "Oficina parroquial",
+    "description": "Apoye a las vocaciones parroquiales adquiriendo un paraguas personalizado de Nuestra Señora de Guadalupe por solo $30. Compre en línea escaneando el código QR y recoja su paraguas en la oficina parroquial."
+  },
+  "inmaculado-corazon-de-maria": {
+    "title": "Ministerio del Inmaculado Corazón de María",
+    "date": "Martes",
+    "time": "7:00 p. m.",
+    "location": "Hogares de feligreses",
+    "description": "Reciba la imagen del Inmaculado Corazón de María en su hogar para bendecir a su familia y rezar el Santo Rosario. El ministerio se reúne los martes a las 7:00 p. m. para llevar la imagen. Para más información o para programar una visita, comuníquese con Sara Peña al 210-393-3491 o Adela Trujillo al 951-316-2785."
+  },
+  "cenaculos-de-oracion": {
+    "title": "Cenáculos de Oración con la Virgen María",
+    "date": "Jueves",
+    "time": "7:00 p. m.",
+    "location": "Capilla, Nuestra Señora de Guadalupe, Helotes",
+    "description": "Acompáñenos a rezar el Santo Rosario en reparación a los Sagrados Corazones de Jesús y María todos los jueves a las 7:00 p. m. en la capilla (excepto el primer jueves del mes). Todos están invitados a unirse en oración por nuestras familias."
+  },
+  "homebound-ministry-volunteers": {
+    "title": "Llamado a Servir: Ministerio a los Confinados en Casa",
+    "date": "Continuo",
+    "time": "",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Se necesitan ministros dispuestos a compartir su tiempo y fe visitando a feligreses confinados en casa y llevándoles la Sagrada Comunión. Si siente el llamado a este ministerio, comuníquese con Valerie Thornberry al 210-884-1968 o Corrine Tong al 210-667-3674."
   }
 };
 
