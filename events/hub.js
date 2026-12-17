@@ -8,9 +8,11 @@
  const local=(p)=>new URL(p,root).href;
  const eventUrl=(e)=>{const u=new URL(hub);u.searchParams.set('event',e.id);if(lang==='es')u.searchParams.set('lang','es');return u.href;};
  function image(e){const img=el('img');img.src=local(e.image);img.alt=e.title;img.loading='lazy';img.decoding='async';return img;}
+ // Order: dated events by date (deadlines by their deadline, from "sortAt"), weekly events last.
+ const sortKey=e=>e.recurring&&!e.endsAt?'9999':(e.sortAt||e.startsAt||e.endsAt||'9998');
  function render(){
   const t=words[lang];document.documentElement.lang=lang;document.querySelector('#language').textContent=lang==='en'?'Español':'English';main.replaceChildren();
-  const hiddenEventIds=new Set(["sidewalk-ministry-christmas-lunch-2026","homebound-ministry-volunteers","sick-homebound-communion","immaculate-heart-prayer-group","cenaculos-prayer-group","stitching-4-outreach-sewing-ministry","sidewalk-rosary-distribution","parish-giving-envelope-transition","formed-parish-subscription","umbrella-fundraiser","acts-men-spanish-2027","acts-women-spanish-2027","acts-teen-retreat-2027","womens-acts-retreat","wyd-2027-delegation","seminarians-giving-tree"]);const all=(Array.isArray(window.OLG_EVENTS)?window.OLG_EVENTS:[]).filter(e=>!hiddenEventIds.has(e.id)).sort((a,b)=>(a.startsAt||"9999").localeCompare(b.startsAt||"9999"));
+  const hiddenEventIds=new Set(["sidewalk-ministry-christmas-lunch-2026","homebound-ministry-volunteers","sick-homebound-communion","immaculate-heart-prayer-group","cenaculos-prayer-group","stitching-4-outreach-sewing-ministry","sidewalk-rosary-distribution","parish-giving-envelope-transition","formed-parish-subscription","umbrella-fundraiser","acts-men-spanish-2027","acts-women-spanish-2027","acts-teen-retreat-2027","womens-acts-retreat","wyd-2027-delegation","seminarians-giving-tree"]);const all=(Array.isArray(window.OLG_EVENTS)?window.OLG_EVENTS:[]).filter(e=>!hiddenEventIds.has(e.id)).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
   const copy=e=>lang==='es'?{...e,...(window.OLG_EVENT_ES||{})[e.id]}:e;
   if(!all.length){main.append(el('p',lang==='es'?'No se pudieron cargar los eventos. Intente actualizar la página.':'Events could not be loaded. Please refresh the page.'));return;}
   if(id){const raw=all.find(e=>e.id===id);main.append(link('← '+t.back,hub.href+(lang==='es'?'?lang=es':''),'back'));if(!raw){main.append(el('h1',t.missing));return;}
