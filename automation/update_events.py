@@ -480,7 +480,7 @@ def ai_providers():
     found = []
     if os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
         found.append(("Cloudflare", call_cloudflare))
-    if os.environ.get("GEMINI_API_KEY"):
+    if os.environ.get("GEMINI_API_KEY") and not GEMINI_DOWN[0]:
         found.append(("Gemini", call_gemini))
     if os.environ.get("OPENROUTER_API_KEY"):
         found.append(("OpenRouter", call_openrouter))
@@ -489,10 +489,18 @@ def ai_providers():
     return found
 
 
-def call_ai(content, tool, max_tokens=16000):
+WHOLE_BULLETIN_AIS = ("Gemini", "Claude")  # strong enough to read a whole bulletin at once
+
+
+def call_ai(content, tool, max_tokens=16000, whole=False):
     """Send text and pictures to the AI and get back JSON shaped like tool["input_schema"].
-    Tries each AI service that has a key, in order, until one answers."""
+    Tries each AI service that has a key, in order, until one answers. whole=True uses only the
+    services that can read a whole bulletin in one request."""
     providers = ai_providers()
+    if whole:
+        providers = [p for p in providers if p[0] in WHOLE_BULLETIN_AIS]
+        if not providers:
+            raise BotError("No AI that can read a whole bulletin is available.")
     if not providers:
         raise KeyProblem("No AI key is set up. See automation/HOW-IT-WORKS.md (Accounts and costs).")
     problems = []
@@ -650,6 +658,14 @@ def call_openai_style(content, tool, max_tokens, url, headers, models, service, 
 
 
 GEMINI_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
+GEMINI_DOWN = [False]  # set when Gemini fails, so the rest of the run uses the backup AI
+
+
+def _gemini_message(resp):
+    try:
+        return str(resp.json().get("error", {}).get("message") or resp.text)[:400]
+    except ValueError:
+        return resp.text[:400]
 GEMINI_LAST_CALL = [0.0]
 
 
@@ -688,11 +704,21 @@ def _call_gemini_model(model, content, tool, max_tokens):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip(), "Content-Type": "application/json"}
     resp = None
-    for attempt in range(6):
+    for attempt in range(3):
+        if not time_left():
+            raise BotError("Ran out of time waiting for Gemini; the bot will try again tomorrow.")
         GEMINI_LAST_CALL[0] = time.monotonic()
-        resp = requests.post(url, headers=headers, json=body, timeout=600)
-        if resp.status_code in (429, 500, 503, 504):  # busy or free-tier limit: wait and try again
-            time.sleep(min(30 * (attempt + 1), 120))
+        try:
+            resp = requests.post(url, headers=headers, json=body, timeout=240)
+        except requests.RequestException as exc:
+            raise BotError(f"Gemini did not answer in time ({type(exc).__name__}).")
+        if resp.status_code == 429 and re.search(r"quota|RESOURCE_EXHAUSTED|limit", resp.text, re.I):
+            GEMINI_DOWN[0] = True
+            raise BotError("Gemini says this key is over its free limit right now: "
+                           + _gemini_message(resp) + " (A brand-new key can take a few hours to get its "
+                           "free quota. The bot will try again tomorrow.)")
+        if resp.status_code in (429, 500, 503, 504):  # busy: short wait, then try again
+            time.sleep(20)
             continue
         break
     if resp.status_code == 404:
@@ -703,7 +729,8 @@ def _call_gemini_model(model, content, tool, max_tokens):
         raise KeyProblem("Gemini refused the API key. Create a new one at https://aistudio.google.com/apikey "
                        "and replace the GEMINI_API_KEY secret on GitHub.")
     if resp.status_code != 200:
-        raise BotError(f"Gemini returned an error ({resp.status_code}): {resp.text[:500]}")
+        GEMINI_DOWN[0] = True
+        raise BotError(f"Gemini returned an error ({resp.status_code}): {_gemini_message(resp)}")
     data = resp.json()
     cand = (data.get("candidates") or [{}])[0]
     if cand.get("finishReason") == "MAX_TOKENS":
@@ -778,7 +805,8 @@ def combine(results):
 def read_bulletin_by_page(pages, en, es, bulletin_date, today):
     import time
     global AI_DEADLINE
-    AI_DEADLINE = time.monotonic() + AI_MINUTES * 60
+    if AI_DEADLINE is None:
+        AI_DEADLINE = time.monotonic() + AI_MINUTES * 60
     brief = [{"id": e["id"], "title": e.get("title"), "date": e.get("date")} for e in en]
     results, failed = [], []
     for page in pages:
@@ -819,8 +847,27 @@ def read_bulletin_by_page(pages, en, es, bulletin_date, today):
 
 
 def read_bulletin(pages, en, es, bulletin_date, today):
+    import time
+    global AI_DEADLINE
+    if AI_DEADLINE is None:
+        AI_DEADLINE = time.monotonic() + AI_MINUTES * 60
     if page_by_page():
         return read_bulletin_by_page(pages, en, es, bulletin_date, today)
+    try:
+        return read_whole_bulletin(pages, en, es, bulletin_date, today)
+    except KeyProblem:
+        raise
+    except BotError as exc:
+        if ai_providers() and time_left():
+            log(f"  {exc}\n  Trying the backup AI one page at a time…")
+            result = read_bulletin_by_page(pages, en, es, bulletin_date, today)
+            result["notes"] = (f"Gemini could not read the bulletin ({str(exc)[:300]}); the backup AI was used. "
+                               + (result.get("notes") or ""))
+            return result
+        raise
+
+
+def read_whole_bulletin(pages, en, es, bulletin_date, today):
     existing = [dict(e, es=es.get(e["id"], {})) for e in en]
     content = [{"type": "text", "text":
                 f"Today is {today:%A, %B %-d, %Y}. This is the bulletin for {bulletin_date:%A, %B %-d, %Y}.\n\n"
@@ -830,7 +877,7 @@ def read_bulletin(pages, en, es, bulletin_date, today):
         content.append({"type": "text", "text": page_header(page)})
         content.append(image_block(page_picture(page)))
     content.append({"type": "text", "text": "Submit this bulletin's events."})
-    return call_ai(content, EVENTS_TOOL)
+    return call_ai(content, EVENTS_TOOL, whole=True)
 
 
 # ---------------------------------------------------------------- flyers
