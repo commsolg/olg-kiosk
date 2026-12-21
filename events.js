@@ -6,20 +6,6 @@
  */
 window.OLG_EVENTS = [
   {
-    "id": "christmas-posada",
-    "title": "Christmas Posada",
-    "date": "Sunday, December 20, 2026",
-    "time": "5:00–10:00 p.m.",
-    "location": "OLG Annex, 11762 FM 1560, Helotes, TX 78023",
-    "description": "Celebrate the joy of Christmas together at the Christmas Posada on Sunday, December 20, from 5:00 to 10:00 p.m. at the OLG Annex. The evening includes rosary and posada, a nativity play, piñata for kids, dinner and drinks, Christmas carols, and fellowship. Bring your whole family—everyone is invited!",
-    "image": "event-20261213-christmas-posada.webp",
-    "startsAt": "2026-12-20T17:00:00-06:00",
-    "endsAt": "2026-12-20T22:00:00-06:00",
-    "recurring": false,
-    "lastSeen": "2026-12-20",
-    "sortAt": "2026-12-20T17:00:00-06:00"
-  },
-  {
     "id": "toyota-tacoma-silent-auction",
     "title": "2026 Toyota Tacoma SR5 Silent Auction",
     "date": "By Tuesday, December 22, 2026",
@@ -29,7 +15,7 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-20T00:00:00-06:00",
     "endsAt": "2026-12-24T18:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "image": "event-20261220-toyota-tacoma-silent-auction.webp",
     "sortAt": "2026-12-22T00:00:00-06:00"
   },
@@ -44,7 +30,7 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-24T16:00:00-06:00",
     "endsAt": "2026-12-25T13:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "sortAt": "2026-12-24T16:00:00-06:00"
   },
   {
@@ -57,7 +43,7 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-24T16:00:00-06:00",
     "endsAt": "2026-12-25T13:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "image": "event-20261220-assumption-seminary-collection.webp",
     "sortAt": "2026-12-24T16:00:00-06:00"
   },
@@ -72,7 +58,7 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-31T18:00:00-06:00",
     "endsAt": "2027-01-01T13:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "sortAt": "2026-12-31T18:00:00-06:00"
   },
   {
@@ -91,7 +77,7 @@ window.OLG_EVENTS = [
     "startsAt": "2027-01-10T17:00:00-06:00",
     "endsAt": "2027-01-10T19:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "sortAt": "2027-01-10T17:00:00-06:00"
   },
   {
@@ -105,7 +91,7 @@ window.OLG_EVENTS = [
     "startsAt": "2027-01-20T09:00:00-06:00",
     "endsAt": "2027-03-17T13:00:00-05:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "sortAt": "2027-01-20T09:00:00-06:00"
   },
   {
@@ -118,7 +104,7 @@ window.OLG_EVENTS = [
     "startsAt": "2027-02-12T18:00:00-06:00",
     "endsAt": "2027-02-12T22:00:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "image": "photo-valentinedinnerdate.webp",
     "sortAt": "2027-02-12T18:00:00-06:00"
   },
@@ -133,7 +119,7 @@ window.OLG_EVENTS = [
     "startsAt": "2027-02-19T00:00:00-06:00",
     "endsAt": "2027-02-21T23:59:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "flyerQr": {
       "url": "https://pci.jotform.com/form/263205877742161",
       "label": "Register for the Consumed Confirmation Retreat",
@@ -157,7 +143,7 @@ window.OLG_EVENTS = [
     "startsAt": "2027-03-05T00:00:00-06:00",
     "endsAt": "2027-03-07T23:59:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "sortAt": "2027-03-05T00:00:00-06:00"
   },
   {
@@ -170,7 +156,7 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-17T00:00:00-06:00",
     "endsAt": "2027-01-31T23:59:00-06:00",
     "recurring": false,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "flyerQr": {
       "url": "https://form.jotform.com/262317183190050",
       "label": "Donate to Building Faith Together",
@@ -195,7 +181,7 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-19T19:30:00-06:00",
     "endsAt": null,
     "recurring": true,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "sortAt": null
   },
   {
@@ -215,7 +201,7 @@ window.OLG_EVENTS = [
     "startsAt": "2026-12-17T09:00:00-06:00",
     "endsAt": null,
     "recurring": true,
-    "lastSeen": "2026-12-20",
+    "lastSeen": "2026-12-27",
     "sortAt": null
   }
 ];
@@ -248,13 +234,6 @@ window.OLG_EVENT_ES = {
     "time": "Miércoles, 9:00 a. m.–mediodía",
     "location": "Nuestra Señora de Guadalupe, Helotes",
     "description": "Únase a este estudio bíblico del Libro del Génesis para descubrir el plan, la promesa y la esperanza de Dios. La serie se reúne semanalmente del 20 de enero al 17 de marzo de 2027. La inscripción cuesta $35. Para más información, comuníquese con Patty Williams al 210-488-7106 o pattywilliams1950@gmail.com. ¡Todos son bienvenidos!"
-  },
-  "christmas-posada": {
-    "title": "Posada Navideña",
-    "date": "Domingo 20 de diciembre de 2026",
-    "time": "5:00–10:00 p. m.",
-    "location": "Anexo OLG, 11762 FM 1560, Helotes, TX 78023",
-    "description": "Celebre la alegría de la Navidad juntos en la Posada Navideña el domingo 20 de diciembre, de 5:00 a 10:00 p. m. en el Anexo OLG. La velada incluye rosario y posada, obra del nacimiento, piñata para niños, cena y bebidas, villancicos y convivencia. ¡Traiga a toda su familia; todos están invitados!"
   },
   "diaconate-information-meeting": {
     "title": "Reunión Informativa del Diaconado",
