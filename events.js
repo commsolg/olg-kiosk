@@ -54,12 +54,26 @@ window.OLG_EVENTS = [
     "time": "Dec 31: 6:00 p.m. English, 8:00 p.m. Spanish. Jan 1: 10:00 a.m. English, noon Spanish.",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "Join the parish for the Solemnity of Mary, the Holy Mother of God. Mass times are listed with the language of each liturgy.",
-    "image": "event-20261220-solemnity-mary-mass-schedule.webp",
+    "image": "event-20261227-solemnity-mary-mass-schedule.webp",
     "startsAt": "2026-12-31T18:00:00-06:00",
     "endsAt": "2027-01-01T13:00:00-06:00",
     "recurring": false,
     "lastSeen": "2026-12-27",
     "sortAt": "2026-12-31T18:00:00-06:00"
+  },
+  {
+    "id": "kc-free-throw-contest-2027",
+    "title": "Knights of Columbus Free Throw Contest",
+    "date": "Saturday, January 9, 2027",
+    "time": "6:00–8:00 p.m.",
+    "location": "Forest Hills Presbyterian Church, 13200 Bandera Rd., Helotes",
+    "description": "Boys and girls ages 9–14 as of January 1, 2027, are invited to compete in the annual Knights of Columbus Free Throw Contest. To register, contact Phil LoVerde at loverde@uthscsa.edu, or register at the door with a copy or photo of the participant’s birth certificate.",
+    "startsAt": "2027-01-09T18:00:00-06:00",
+    "endsAt": "2027-01-09T20:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-27",
+    "image": "photo-freethrowcontest.webp",
+    "sortAt": "2027-01-09T18:00:00-06:00"
   },
   {
     "id": "diaconate-information-meeting",
@@ -81,8 +95,27 @@ window.OLG_EVENTS = [
     "sortAt": "2027-01-10T17:00:00-06:00"
   },
   {
+    "id": "baptism-class-jan-2027",
+    "title": "Baptism Class",
+    "date": "Monday, January 11, 2027",
+    "time": "6:30–8:00 p.m.",
+    "location": "Main Church",
+    "description": "Parents and godparents preparing for the Sacrament of Baptism are invited to attend this preparation class, offered in English and Spanish. Scan the QR code to register or call Anna Alvarado at aalvarado@olghelotes.org.",
+    "startsAt": "2027-01-11T18:30:00-06:00",
+    "endsAt": "2027-01-11T20:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-27",
+    "flyerQr": {
+      "url": "https://giving.myparishsoft.io/App/Form/d57ed8ec-2894-48e1-8f81-a710435a1d4e",
+      "label": "Register for the Baptism Class",
+      "labelEs": "Regístrese para la clase de bautismo"
+    },
+    "image": "event-20261227-baptism-class-jan-2027.webp",
+    "sortAt": "2027-01-11T18:30:00-06:00"
+  },
+  {
     "id": "book-of-genesis-bible-study",
-    "image": "event-20261220-book-of-genesis-bible-study.webp",
+    "image": "event-20261227-book-of-genesis-bible-study.webp",
     "title": "The Book of Genesis: In the Beginning",
     "date": "January 20–March 17, 2027",
     "time": "Wednesdays, 9:00 a.m.–noon",
@@ -92,7 +125,26 @@ window.OLG_EVENTS = [
     "endsAt": "2027-03-17T13:00:00-05:00",
     "recurring": false,
     "lastSeen": "2026-12-27",
-    "sortAt": "2027-01-20T09:00:00-06:00"
+    "sortAt": "2027-01-20T09:00:00-06:00",
+    "flyerQr": {
+      "url": "https://www.canvaqr.com/RGaSSIkMPf",
+      "label": "Register for the Book of Genesis Bible Study",
+      "labelEs": "Regístrese para el estudio bíblico del Libro del Génesis"
+    }
+  },
+  {
+    "id": "united-by-god-retreat",
+    "title": "United by God Marriage Preparation Retreat",
+    "date": "Saturday, February 6, 2027",
+    "time": "",
+    "location": "Our Lady of Guadalupe, Helotes",
+    "description": "Engaged couples preparing for the Sacrament of Marriage are invited to save the date for the United by God retreat. Upcoming 2027 dates are February 6 and September 25 in English, and May 1 and November 13 in Spanish. Registration details are coming soon.",
+    "startsAt": "2027-02-06T00:00:00-06:00",
+    "endsAt": "2027-02-06T23:59:00-06:00",
+    "recurring": false,
+    "lastSeen": "2026-12-27",
+    "image": "event-20261227-united-by-god-retreat.webp",
+    "sortAt": "2027-02-06T00:00:00-06:00"
   },
   {
     "id": "lovestrong-valentine-dinner",
@@ -162,7 +214,21 @@ window.OLG_EVENTS = [
       "label": "Donate to Building Faith Together",
       "labelEs": "Done a Construyendo la Fe Juntos"
     },
-    "image": "event-20261220-building-faith-together.webp",
+    "image": "event-20261227-building-faith-together.webp",
+    "sortAt": null
+  },
+  {
+    "id": "first-saturday-nocturnal-adoration",
+    "title": "First Saturday Nocturnal Adoration",
+    "date": "First Saturday of each month",
+    "time": "6:30 p.m.–6:00 a.m.",
+    "location": "Church, Our Lady of Guadalupe, Helotes",
+    "description": "Join the Nocturnal Adoration Society every first Saturday for an overnight vigil before the Blessed Sacrament. The evening begins with 6:30 p.m. Spanish Mass, followed by formation and fellowship at 8:00 p.m., adoration vigil at 10:00 p.m., an English holy hour at 11:00 p.m., and a rosary at 5:00 a.m. For details, contact Martin Palacios at 210-215-0393.",
+    "startsAt": "2027-01-02T18:30:00-06:00",
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-27",
+    "image": "event-20261227-first-saturday-nocturnal-adoration.webp",
     "sortAt": null
   },
   {
@@ -177,7 +243,7 @@ window.OLG_EVENTS = [
       "label": "Sign up to receive the Pilgrim Virgin",
       "labelEs": "Regístrese para recibir a la Virgen Peregrina"
     },
-    "image": "event-20261220-virgen-peregrina.webp",
+    "image": "event-20261227-virgen-peregrina.webp",
     "startsAt": "2026-12-19T19:30:00-06:00",
     "endsAt": null,
     "recurring": true,
@@ -197,7 +263,7 @@ window.OLG_EVENTS = [
     "time": "9:00 a.m.–9:00 p.m.",
     "location": "Chapel, Our Lady of Guadalupe, Helotes",
     "description": "Spend an hour in prayer before the Blessed Sacrament every Thursday in the chapel. Come for a few minutes or sign up for a weekly holy hour so the Lord is never left alone.",
-    "image": "event-20261220-thursday-adoration.webp",
+    "image": "event-20261227-thursday-adoration.webp",
     "startsAt": "2026-12-17T09:00:00-06:00",
     "endsAt": null,
     "recurring": true,
@@ -290,6 +356,34 @@ window.OLG_EVENT_ES = {
     "time": "",
     "location": "Nuestra Señora de Guadalupe, Helotes",
     "description": "Ayude a reducir la deuda del Centro Familiar y apoye el futuro de la formación en la fe de los niños donando a Construyendo la Fe Juntos. Escanee el código QR para realizar su donación en línea."
+  },
+  "baptism-class-jan-2027": {
+    "title": "Clase de Bautismo",
+    "date": "Lunes 11 de enero de 2027",
+    "time": "6:30–8:00 p. m.",
+    "location": "Iglesia principal",
+    "description": "Padres y padrinos que se preparan para el sacramento del Bautismo están invitados a asistir a esta clase de preparación, impartida en inglés y español. Escanee el código QR para registrarse o llame a Anna Alvarado a aalvarado@olghelotes.org."
+  },
+  "kc-free-throw-contest-2027": {
+    "title": "Concurso de Tiros Libres de Caballeros de Colón",
+    "date": "Sábado 9 de enero de 2027",
+    "time": "6:00–8:00 p. m.",
+    "location": "Iglesia Presbiteriana Forest Hills, 13200 Bandera Rd., Helotes",
+    "description": "Niños y niñas de 9 a 14 años al 1 de enero de 2027 están invitados a competir en el concurso anual de tiros libres de los Caballeros de Colón. Para inscribirse, comuníquese con Phil LoVerde a loverde@uthscsa.edu, o regístrese en la entrada con una copia o fotografía del certificado de nacimiento."
+  },
+  "first-saturday-nocturnal-adoration": {
+    "title": "Adoración Nocturna del Primer Sábado",
+    "date": "Primer sábado de cada mes",
+    "time": "6:30 p. m.–6:00 a. m.",
+    "location": "Iglesia, Nuestra Señora de Guadalupe, Helotes",
+    "description": "Acompañe a la Adoración Nocturna cada primer sábado para una vigilia durante toda la noche ante el Santísimo Sacramento. El programa comienza con la Santa Misa en español a las 6:30 p. m., seguida de formación y convivencia a las 8:00 p. m., vigilia de adoración a las 10:00 p. m., hora santa en inglés a las 11:00 p. m. y rosario a las 5:00 a. m. Para más detalles, comuníquese con Martin Palacios al 210-215-0393."
+  },
+  "united-by-god-retreat": {
+    "title": "Retiro de Preparación Matrimonial Unidos por Dios",
+    "date": "Sábado 6 de febrero de 2027",
+    "time": "",
+    "location": "Nuestra Señora de Guadalupe, Helotes",
+    "description": "Parejas comprometidas que se preparan para el sacramento del Matrimonio están invitadas a reservar la fecha para el retiro Unidos por Dios. Las próximas fechas en 2027 son el 6 de febrero y 25 de septiembre en inglés, y el 1 de mayo y 13 de noviembre en español. Pronto se anunciarán los detalles de inscripción."
   }
 };
 
