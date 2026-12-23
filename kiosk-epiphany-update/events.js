@@ -23,10 +23,10 @@ window.OLG_EVENTS = [
     "id": "christmas-mass-schedule",
     "title": "Christmas Mass Schedule",
     "date": "December 24–25, 2026",
-    "time": "Dec 24: 4:00 p.m. English, 7:00 p.m. English, 10:00 p.m. Spanish. Dec 25: midnight English, 8:00 a.m. English, 10:00 a.m. English, noon Spanish.",
+    "time": "Christmas Eve: 4, 7 and 10 p.m.; Christmas Day: midnight, 8 and 10 a.m. and noon",
     "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Celebrate the Nativity of the Lord with the parish Christmas Masses. Please note the language and time for each liturgy.",
-    "image": "event-20261220-christmas-mass-schedule.webp",
+    "description": "All are welcome to celebrate the birth of Christ with us. Christmas Eve Masses are at 4 p.m., 7 p.m. and 10 p.m. (the last in Spanish); on Christmas Day we celebrate at midnight, 8 a.m., 10 a.m. and noon (noon in Spanish).",
+    "image": "event-20261227-christmas-mass-schedule.webp",
     "startsAt": "2026-12-24T16:00:00-06:00",
     "endsAt": "2026-12-25T13:00:00-06:00",
     "recurring": false,
@@ -51,9 +51,9 @@ window.OLG_EVENTS = [
     "id": "solemnity-mary-mass-schedule",
     "title": "Solemnity of Mary, Mother of God Mass Schedule",
     "date": "December 31, 2026–January 1, 2027",
-    "time": "Dec 31: 6:00 p.m. English, 8:00 p.m. Spanish. Jan 1: 10:00 a.m. English, noon Spanish.",
+    "time": "6 and 8 p.m.; 10 a.m. and noon",
     "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Join the parish for the Solemnity of Mary, the Holy Mother of God. Mass times are listed with the language of each liturgy.",
+    "description": "Welcome the New Year with Mary, Mother of God. Masses are Thursday, December 31 at 6 p.m. (English) and 8 p.m. (Spanish), and Friday, January 1 at 10 a.m. (English) and noon (Spanish).",
     "image": "event-20261227-solemnity-mary-mass-schedule.webp",
     "startsAt": "2026-12-31T18:00:00-06:00",
     "endsAt": "2027-01-01T13:00:00-06:00",
@@ -194,7 +194,7 @@ window.OLG_EVENTS = [
     "date": "Saturday, February 13, 2027",
     "time": "Evening",
     "location": "Banquet Hall at the Annex",
-    "description": "Married couples, mark your calendars for an evening of dinner and dancing hosted by LoveStrong on Saturday, February 13, 2027, in the Banquet Hall at the Annex. More details on registration coming soon.",
+    "description": "Married couples, mark your calendars for an evening of dinner and dancing hosted by LoveStrong on Saturday, February 13, 2027, in the Banquet Hall at the Annex. More information will be coming in January.",
     "startsAt": "2027-02-13T18:00:00-06:00",
     "endsAt": "2027-02-13T22:00:00-06:00",
     "recurring": false,
@@ -246,10 +246,10 @@ window.OLG_EVENTS = [
     "date": "Ongoing",
     "time": "",
     "location": "Our Lady of Guadalupe, Helotes",
-    "description": "Help reduce our parish Family Center debt and support the future of children’s faith formation by contributing to Building Faith Together. Scan the QR code to make your donation online.",
-    "startsAt": "2026-12-17T00:00:00-06:00",
-    "endsAt": "2027-01-31T23:59:00-06:00",
-    "recurring": false,
+    "description": "This month, your Building Faith Together pledges sent $400,000 toward our parish debt. Every gift helps build a home for the next generation of OLG families. Scan the code to donate today!",
+    "startsAt": "2026-12-23T00:00:00-06:00",
+    "endsAt": null,
+    "recurring": true,
     "lastSeen": "2026-12-27",
     "flyerQr": {
       "url": "https://form.jotform.com/262317183190050",
@@ -257,6 +257,25 @@ window.OLG_EVENTS = [
       "labelEs": "Done a Construyendo la Fe Juntos"
     },
     "image": "event-20261227-building-faith-together.webp",
+    "sortAt": null
+  },
+  {
+    "id": "emmaus-broadcast",
+    "title": "Emmaus Broadcast",
+    "date": "Mondays and Wednesdays (English); Thursdays and Sundays (Spanish)",
+    "time": "Mondays 11:30 a.m. and Wednesdays 7:30 p.m.; Thursdays 10:30 a.m. and Sundays 2:30 p.m.",
+    "location": "Broadcast and online",
+    "description": "“Were not our hearts burning within us?” Tune in to Emmaus and walk the road with Jesus. The program airs in English on Mondays at 11:30 a.m. and Wednesdays at 7:30 p.m., and in Spanish on Thursdays at 10:30 a.m. and Sundays at 2:30 p.m. Scan the code to watch.",
+    "startsAt": "2026-12-23T00:00:00-06:00",
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2026-12-27",
+    "flyerQr": {
+      "url": "https://www.canvaqr.com/RGZeSdxRb6",
+      "label": "Watch Emmaus",
+      "labelEs": "Vea Emaús"
+    },
+    "image": "event-20261227-emmaus-broadcast.webp",
     "sortAt": null
   },
   {
@@ -331,17 +350,17 @@ window.OLG_EVENTS = [
 window.OLG_EVENT_ES = {
   "christmas-mass-schedule": {
     "title": "Horario de Misas de Navidad",
-    "date": "24–25 de diciembre de 2026",
-    "time": "24 dic.: 4:00 p. m. inglés, 7:00 p. m. inglés, 10:00 p. m. español. 25 dic.: medianoche inglés, 8:00 a. m. inglés, 10:00 a. m. inglés, mediodía español.",
+    "date": "24 y 25 de diciembre de 2026",
+    "time": "Nochebuena: 4, 7 y 10 p. m.; Navidad: medianoche, 8 y 10 a. m. y mediodía",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Celebre la Natividad del Señor con las misas navideñas de la parroquia. Consulte el idioma y la hora de cada liturgia."
+    "description": "Todos son bienvenidos a celebrar el nacimiento de Cristo con nosotros. Las Misas de Nochebuena son a las 4, 7 y 10 p. m. (la última en español); el día de Navidad celebramos a medianoche, 8 a. m., 10 a. m. y mediodía (mediodía en español)."
   },
   "solemnity-mary-mass-schedule": {
     "title": "Horario de Misas de la Solemnidad de María, Madre de Dios",
     "date": "31 de diciembre de 2026–1 de enero de 2027",
-    "time": "31 dic.: 6:00 p. m. inglés, 8:00 p. m. español. 1 ene.: 10:00 a. m. inglés, mediodía español.",
+    "time": "6 y 8 p. m.; 10 a. m. y mediodía",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Acompáñenos en la solemnidad de María, Santa Madre de Dios. Se indica el idioma y la hora de cada misa."
+    "description": "Reciba el Año Nuevo con María, Madre de Dios. Las Misas son el jueves 31 de diciembre a las 6 p. m. (inglés) y 8 p. m. (español), y el viernes 1 de enero a las 10 a. m. (inglés) y mediodía (español)."
   },
   "consumed-confirmation-retreat-2027": {
     "title": "Retiro de Confirmación Consumed",
@@ -411,7 +430,7 @@ window.OLG_EVENT_ES = {
     "date": "Continuo",
     "time": "",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Ayude a reducir la deuda del Centro Familiar y apoye el futuro de la formación en la fe de los niños donando a Construyendo la Fe Juntos. Escanee el código QR para realizar su donación en línea."
+    "description": "Este mes, sus promesas de Construyendo la Fe Juntos aportaron $400,000 a la deuda de nuestra parroquia. Cada donativo ayuda a construir un hogar para la próxima generación de familias de OLG. ¡Escanee el código para donar hoy!"
   },
   "baptism-class-jan-2027": {
     "title": "Clase de Bautismo",
@@ -440,6 +459,13 @@ window.OLG_EVENT_ES = {
     "time": "",
     "location": "Nuestra Señora de Guadalupe, Helotes",
     "description": "Parejas comprometidas que se preparan para el sacramento del Matrimonio están invitadas a reservar la fecha para el retiro Unidos por Dios. Las próximas fechas en 2027 son el 6 de febrero y 25 de septiembre en inglés, y el 1 de mayo y 13 de noviembre en español. Pronto se anunciarán los detalles de inscripción."
+  },
+  "emmaus-broadcast": {
+    "title": "Transmisión Emaús",
+    "date": "Lunes y miércoles (inglés); jueves y domingos (español)",
+    "time": "Lunes 11:30 a. m. y miércoles 7:30 p. m.; jueves 10:30 a. m. y domingos 2:30 p. m.",
+    "location": "Transmisión y en línea",
+    "description": "«¿No ardía nuestro corazón?» Sintonice Emaús y camine el camino con Jesús. El programa se transmite en inglés los lunes a las 11:30 a. m. y los miércoles a las 7:30 p. m., y en español los jueves a las 10:30 a. m. y los domingos a las 2:30 p. m. Escanee el código para verlo."
   },
   "night-of-worship-jan-2027": {
     "title": "Noche de Alabanza",
