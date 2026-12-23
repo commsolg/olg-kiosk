@@ -16,7 +16,7 @@ window.OLG_EVENTS = [
     "endsAt": "2026-12-24T18:00:00-06:00",
     "recurring": false,
     "lastSeen": "2026-12-27",
-    "image": "event-20261220-toyota-tacoma-silent-auction.webp",
+    "image": "event-20261227-toyota-tacoma-silent-auction-photo.webp",
     "sortAt": "2026-12-22T00:00:00-06:00"
   },
   {
@@ -26,7 +26,7 @@ window.OLG_EVENTS = [
     "time": "Christmas Eve: 4, 7 and 10 p.m.; Christmas Day: midnight, 8 and 10 a.m. and noon",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "All are welcome to celebrate the birth of Christ with us. Christmas Eve Masses are at 4 p.m., 7 p.m. and 10 p.m. (the last in Spanish); on Christmas Day we celebrate at midnight, 8 a.m., 10 a.m. and noon (noon in Spanish).",
-    "image": "event-20261227-christmas-mass-schedule.webp",
+    "image": "event-20261227-christmas-mass-schedule-card.webp",
     "startsAt": "2026-12-24T16:00:00-06:00",
     "endsAt": "2026-12-25T13:00:00-06:00",
     "recurring": false,
@@ -44,7 +44,7 @@ window.OLG_EVENTS = [
     "endsAt": "2026-12-25T13:00:00-06:00",
     "recurring": false,
     "lastSeen": "2026-12-27",
-    "image": "event-20261220-assumption-seminary-collection.webp",
+    "image": "event-20261227-assumption-seminary-collection-card.webp",
     "sortAt": "2026-12-24T16:00:00-06:00"
   },
   {
@@ -54,7 +54,7 @@ window.OLG_EVENTS = [
     "time": "6 and 8 p.m.; 10 a.m. and noon",
     "location": "Our Lady of Guadalupe, Helotes",
     "description": "Welcome the New Year with Mary, Mother of God. Masses are Thursday, December 31 at 6 p.m. (English) and 8 p.m. (Spanish), and Friday, January 1 at 10 a.m. (English) and noon (Spanish).",
-    "image": "event-20261227-solemnity-mary-mass-schedule.webp",
+    "image": "event-20261227-solemnity-mary-mass-schedule-card.webp",
     "startsAt": "2026-12-31T18:00:00-06:00",
     "endsAt": "2027-01-01T13:00:00-06:00",
     "recurring": false,
@@ -152,12 +152,12 @@ window.OLG_EVENTS = [
       "label": "Register for the Baptism Class",
       "labelEs": "Regístrese para la clase de bautismo"
     },
-    "image": "event-20261227-baptism-class-jan-2027.webp",
+    "image": "event-20261227-baptism-class-jan-2027-card.webp",
     "sortAt": "2027-01-11T18:30:00-06:00"
   },
   {
     "id": "book-of-genesis-bible-study",
-    "image": "event-20261227-book-of-genesis-bible-study.webp",
+    "image": "event-20261227-book-of-genesis-bible-study-photo.webp",
     "title": "The Book of Genesis: In the Beginning",
     "date": "January 20–March 17, 2027",
     "time": "Wednesdays, 9:00 a.m.–noon",
@@ -185,7 +185,7 @@ window.OLG_EVENTS = [
     "endsAt": "2027-02-06T23:59:00-06:00",
     "recurring": false,
     "lastSeen": "2026-12-27",
-    "image": "event-20261227-united-by-god-retreat.webp",
+    "image": "event-20261227-united-by-god-retreat-photo.webp",
     "sortAt": "2027-02-06T00:00:00-06:00"
   },
   {
@@ -256,7 +256,21 @@ window.OLG_EVENTS = [
       "label": "Donate to Building Faith Together",
       "labelEs": "Done a Construyendo la Fe Juntos"
     },
-    "image": "event-20261227-building-faith-together.webp",
+    "image": "event-20261227-building-faith-together-card.webp",
+    "sortAt": null
+  },
+  {
+    "id": "childrens-mass",
+    "title": "Children’s Mass",
+    "date": "First Sunday of each month",
+    "time": "11:30 a.m.",
+    "location": "Church, Our Lady of Guadalupe, Helotes",
+    "description": "On the first Sunday of each month, the 11:30 a.m. Mass is a Children’s Mass. Families with young children are especially welcome.",
+    "startsAt": "2027-01-03T11:30:00-06:00",
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2027-01-03",
+    "image": "event-20270103-childrens-mass.webp",
     "sortAt": null
   },
   {
@@ -275,7 +289,7 @@ window.OLG_EVENTS = [
       "label": "Watch Emmaus",
       "labelEs": "Vea Emaús"
     },
-    "image": "event-20261227-emmaus-broadcast.webp",
+    "image": "event-20261227-emmaus-broadcast-card.webp",
     "sortAt": null
   },
   {
@@ -289,7 +303,7 @@ window.OLG_EVENTS = [
     "endsAt": null,
     "recurring": true,
     "lastSeen": "2026-12-27",
-    "image": "event-20261227-first-saturday-nocturnal-adoration.webp",
+    "image": "event-20261227-first-saturday-nocturnal-adoration-card.webp",
     "sortAt": null
   },
   {
@@ -304,7 +318,7 @@ window.OLG_EVENTS = [
       "label": "Sign up to receive the Pilgrim Virgin",
       "labelEs": "Regístrese para recibir a la Virgen Peregrina"
     },
-    "image": "event-20261227-virgen-peregrina.webp",
+    "image": "event-20261227-virgen-peregrina-card.webp",
     "startsAt": "2026-12-19T19:30:00-06:00",
     "endsAt": null,
     "recurring": true,
@@ -324,25 +338,11 @@ window.OLG_EVENTS = [
     "time": "9:00 a.m.–9:00 p.m.",
     "location": "Chapel, Our Lady of Guadalupe, Helotes",
     "description": "Spend an hour in prayer before the Blessed Sacrament every Thursday in the chapel. Come for a few minutes or sign up for a weekly holy hour so the Lord is never left alone. Note: On Thursday, January 7, Adoration ends at 7:00 p.m. for the Night of Worship.",
-    "image": "event-20261227-thursday-adoration.webp",
+    "image": "event-20261227-thursday-adoration-photo.webp",
     "startsAt": "2026-12-17T09:00:00-06:00",
     "endsAt": null,
     "recurring": true,
     "lastSeen": "2026-12-27",
-    "sortAt": null
-  },
-  {
-    "id": "childrens-mass",
-    "title": "Children’s Mass",
-    "date": "First Sunday of each month",
-    "time": "11:30 a.m.",
-    "location": "Church, Our Lady of Guadalupe, Helotes",
-    "description": "On the first Sunday of each month, the 11:30 a.m. Mass is a Children’s Mass. Families with young children are especially welcome.",
-    "startsAt": "2027-01-03T11:30:00-06:00",
-    "endsAt": null,
-    "recurring": true,
-    "lastSeen": "2027-01-03",
-    "image": "event-20270103-childrens-mass.webp",
     "sortAt": null
   }
 ];
@@ -353,14 +353,16 @@ window.OLG_EVENT_ES = {
     "date": "24 y 25 de diciembre de 2026",
     "time": "Nochebuena: 4, 7 y 10 p. m.; Navidad: medianoche, 8 y 10 a. m. y mediodía",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Todos son bienvenidos a celebrar el nacimiento de Cristo con nosotros. Las Misas de Nochebuena son a las 4, 7 y 10 p. m. (la última en español); el día de Navidad celebramos a medianoche, 8 a. m., 10 a. m. y mediodía (mediodía en español)."
+    "description": "Todos son bienvenidos a celebrar el nacimiento de Cristo con nosotros. Las Misas de Nochebuena son a las 4, 7 y 10 p. m. (la última en español); el día de Navidad celebramos a medianoche, 8 a. m., 10 a. m. y mediodía (mediodía en español).",
+    "image": "event-20261227-christmas-mass-schedule-card-es.webp"
   },
   "solemnity-mary-mass-schedule": {
     "title": "Horario de Misas de la Solemnidad de María, Madre de Dios",
     "date": "31 de diciembre de 2026–1 de enero de 2027",
     "time": "6 y 8 p. m.; 10 a. m. y mediodía",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Reciba el Año Nuevo con María, Madre de Dios. Las Misas son el jueves 31 de diciembre a las 6 p. m. (inglés) y 8 p. m. (español), y el viernes 1 de enero a las 10 a. m. (inglés) y mediodía (español)."
+    "description": "Reciba el Año Nuevo con María, Madre de Dios. Las Misas son el jueves 31 de diciembre a las 6 p. m. (inglés) y 8 p. m. (español), y el viernes 1 de enero a las 10 a. m. (inglés) y mediodía (español).",
+    "image": "event-20261227-solemnity-mary-mass-schedule-card-es.webp"
   },
   "consumed-confirmation-retreat-2027": {
     "title": "Retiro de Confirmación Consumed",
@@ -402,7 +404,8 @@ window.OLG_EVENT_ES = {
     "date": "Sábados",
     "time": "Después de la Misa de las 6:30 p. m.",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Regístrese para recibir a la Virgen Peregrina en su hogar y compartir un momento de oración y fe en familia."
+    "description": "Regístrese para recibir a la Virgen Peregrina en su hogar y compartir un momento de oración y fe en familia.",
+    "image": "event-20261227-virgen-peregrina-card-es.webp"
   },
   "toyota-tacoma-silent-auction": {
     "title": "Subasta Silenciosa: Toyota Tacoma SR5 2026",
@@ -416,7 +419,8 @@ window.OLG_EVENT_ES = {
     "date": "24 y 25 de diciembre de 2026",
     "time": "En todas las misas de Navidad",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Se realizará una segunda colecta para el Seminario de la Asunción en todas las misas de Navidad el 24 y 25 de diciembre. Su donación ayuda a formar y preparar a los futuros sacerdotes para servir al pueblo de Dios."
+    "description": "Se realizará una segunda colecta para el Seminario de la Asunción en todas las misas de Navidad el 24 y 25 de diciembre. Su donación ayuda a formar y preparar a los futuros sacerdotes para servir al pueblo de Dios.",
+    "image": "event-20261227-assumption-seminary-collection-card-es.webp"
   },
   "lovestrong-valentine-dinner": {
     "title": "Cena Romántica de San Valentín LoveStrong",
@@ -430,14 +434,16 @@ window.OLG_EVENT_ES = {
     "date": "Continuo",
     "time": "",
     "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Este mes, sus promesas de Construyendo la Fe Juntos aportaron $400,000 a la deuda de nuestra parroquia. Cada donativo ayuda a construir un hogar para la próxima generación de familias de OLG. ¡Escanee el código para donar hoy!"
+    "description": "Este mes, sus promesas de Construyendo la Fe Juntos aportaron $400,000 a la deuda de nuestra parroquia. Cada donativo ayuda a construir un hogar para la próxima generación de familias de OLG. ¡Escanee el código para donar hoy!",
+    "image": "event-20261227-building-faith-together-card-es.webp"
   },
   "baptism-class-jan-2027": {
     "title": "Clase de Bautismo",
     "date": "Lunes 11 de enero de 2027",
     "time": "6:30–8:00 p. m.",
     "location": "Iglesia principal",
-    "description": "Padres y padrinos que se preparan para el sacramento del Bautismo están invitados a asistir a esta clase de preparación, impartida en inglés y español. Escanee el código QR para registrarse o llame a Anna Alvarado a aalvarado@olghelotes.org."
+    "description": "Padres y padrinos que se preparan para el sacramento del Bautismo están invitados a asistir a esta clase de preparación, impartida en inglés y español. Escanee el código QR para registrarse o llame a Anna Alvarado a aalvarado@olghelotes.org.",
+    "image": "event-20261227-baptism-class-jan-2027-card-es.webp"
   },
   "kc-free-throw-contest-2027": {
     "title": "Concurso de Tiros Libres de Caballeros de Colón",
@@ -451,7 +457,8 @@ window.OLG_EVENT_ES = {
     "date": "Primer sábado de cada mes",
     "time": "6:30 p. m.–6:00 a. m.",
     "location": "Iglesia, Nuestra Señora de Guadalupe, Helotes",
-    "description": "Acompañe a la Adoración Nocturna cada primer sábado para una vigilia durante toda la noche ante el Santísimo Sacramento. El programa comienza con la Santa Misa en español a las 6:30 p. m., seguida de formación y convivencia a las 8:00 p. m., vigilia de adoración a las 10:00 p. m., hora santa en inglés a las 11:00 p. m. y rosario a las 5:00 a. m. Para más detalles, comuníquese con Martin Palacios al 210-215-0393."
+    "description": "Acompañe a la Adoración Nocturna cada primer sábado para una vigilia durante toda la noche ante el Santísimo Sacramento. El programa comienza con la Santa Misa en español a las 6:30 p. m., seguida de formación y convivencia a las 8:00 p. m., vigilia de adoración a las 10:00 p. m., hora santa en inglés a las 11:00 p. m. y rosario a las 5:00 a. m. Para más detalles, comuníquese con Martin Palacios al 210-215-0393.",
+    "image": "event-20261227-first-saturday-nocturnal-adoration-card-es.webp"
   },
   "united-by-god-retreat": {
     "title": "Retiro de Preparación Matrimonial Unidos por Dios",
@@ -465,35 +472,40 @@ window.OLG_EVENT_ES = {
     "date": "Lunes y miércoles (inglés); jueves y domingos (español)",
     "time": "Lunes 11:30 a. m. y miércoles 7:30 p. m.; jueves 10:30 a. m. y domingos 2:30 p. m.",
     "location": "Transmisión y en línea",
-    "description": "«¿No ardía nuestro corazón?» Sintonice Emaús y camine el camino con Jesús. El programa se transmite en inglés los lunes a las 11:30 a. m. y los miércoles a las 7:30 p. m., y en español los jueves a las 10:30 a. m. y los domingos a las 2:30 p. m. Escanee el código para verlo."
+    "description": "«¿No ardía nuestro corazón?» Sintonice Emaús y camine el camino con Jesús. El programa se transmite en inglés los lunes a las 11:30 a. m. y los miércoles a las 7:30 p. m., y en español los jueves a las 10:30 a. m. y los domingos a las 2:30 p. m. Escanee el código para verlo.",
+    "image": "event-20261227-emmaus-broadcast-card-es.webp"
   },
   "night-of-worship-jan-2027": {
     "title": "Noche de Alabanza",
     "date": "Jueves, 7 de enero de 2027",
     "time": "7:00–9:00 p. m.",
     "location": "Iglesia, Nuestra Señora de Guadalupe, Helotes",
-    "description": "Una noche de alabanza, música y oración el primer jueves del mes. Todos son bienvenidos."
+    "description": "Una noche de alabanza, música y oración el primer jueves del mes. Todos son bienvenidos.",
+    "image": "event-20270103-night-of-worship-jan-2027-es.webp"
   },
   "childrens-bible-story-time-jan-2027": {
     "title": "Hora de Cuentos Bíblicos para Niños",
     "date": "Jueves, 7 de enero de 2027",
     "time": "10:00 a. m.",
     "location": "Salón Parroquial",
-    "description": "Cuentos y manualidades que enseñan a los más pequeños (de 0 a 5 años) sobre el amor de Dios. Gratis, sin inscripción. Un padre o madre debe quedarse; no es guardería."
+    "description": "Cuentos y manualidades que enseñan a los más pequeños (de 0 a 5 años) sobre el amor de Dios. Gratis, sin inscripción. Un padre o madre debe quedarse; no es guardería.",
+    "image": "event-20270103-childrens-bible-story-time-jan-2027-es.webp"
   },
   "first-saturday-rosary-jan-2027": {
     "title": "Rosario del Primer Sábado",
     "date": "Sábado, 9 de enero de 2027",
     "time": "9:30 a. m.–mediodía",
     "location": "Salón Guadalupe",
-    "description": "Una devoción mariana iniciada en nuestra parroquia por la Sra. Que, después de la Misa de 8:30 a. m. Este mes será el sábado 9 de enero. Todos son bienvenidos. Información: Maritoni Nabor, 443-745-3563."
+    "description": "Una devoción mariana iniciada en nuestra parroquia por la Sra. Que, después de la Misa de 8:30 a. m. Este mes será el sábado 9 de enero. Todos son bienvenidos. Información: Maritoni Nabor, 443-745-3563.",
+    "image": "event-20270103-first-saturday-rosary-jan-2027-es.webp"
   },
   "childrens-mass": {
     "title": "Misa para Niños",
     "date": "Primer domingo de cada mes",
     "time": "11:30 a. m.",
     "location": "Iglesia, Nuestra Señora de Guadalupe, Helotes",
-    "description": "El primer domingo de cada mes, la Misa de 11:30 a. m. es una Misa para niños. Las familias con niños pequeños son especialmente bienvenidas."
+    "description": "El primer domingo de cada mes, la Misa de 11:30 a. m. es una Misa para niños. Las familias con niños pequeños son especialmente bienvenidas.",
+    "image": "event-20270103-childrens-mass-es.webp"
   }
 };
 

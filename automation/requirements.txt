@@ -4,3 +4,4 @@ pillow>=10.1
 pdfplumber>=0.11
 pypdfium2>=4.30
 opencv-python-headless>=4.8
+pillow-heif>=0.16

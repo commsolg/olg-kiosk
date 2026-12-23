@@ -399,10 +399,10 @@ def image_block(b64):
 
 FLYER_SCHEMA = {
     "type": ["object", "null"],
-    "description": "Where the flyer or announcement is. null = keep the event's current image.",
+    "description": "Where a PHOTOGRAPH that belongs to this event is (a picture only, never text, a flyer or a QR code). null = no photo.",
     "properties": {
         "page": {"type": "integer"},
-        "candidate": {"type": ["string", "null"], "description": "A red box label like 'C2' if it is exactly this flyer."},
+        "candidate": {"type": ["string", "null"], "description": "A red box label like 'C2' if that box is exactly the photo."},
         "box": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4,
                 "description": "[x0, y0, x1, y1] on a 0-1000 scale of the page, if no red box fits."},
     },
@@ -431,7 +431,7 @@ EVENTS_TOOL = {
                         "recurring": {"type": "boolean"},
                         "flyer": FLYER_SCHEMA,
                         "flyer_es": FLYER_SCHEMA,
-                        "text_only": {"type": "boolean", "description": "true if the event has no flyer and no photo of its own"},
+                        "text_only": {"type": "boolean", "description": "true if the event has no photograph of its own (the bot makes a title card)"},
                         "qr": {
                             "type": ["object", "null"],
                             "properties": {"url": {"type": "string"}, "label": {"type": "string"}, "label_es": {"type": "string"}},
@@ -452,13 +452,14 @@ EVENTS_TOOL = {
 
 SYSTEM = """You keep the events list current for the Our Lady of Guadalupe Catholic Church (Helotes, Texas) touch-screen kiosk and events website. Each week you read the new parish bulletin and submit the events in it.
 
-WHAT TO INCLUDE
-- Upcoming parish events and time-limited notices people can attend, join, sign up for or give to: special Masses and holy days, reconciliation services, novenas, retreats, socials, sales, drives and collections, registrations, information meetings, youth and family events.
-- Ongoing devotions or ministries (e.g. Thursday Adoration) only when this bulletin promotes them with a flyer or an announcement box.
-- Leave out: the regular weekend/daily Mass and confession schedule, the pastor's letter, readings, prayer and sick lists, offertory or financial reports, staff and office information, and sponsor advertisements (usually on the last pages). Leave out anything that has already ended as of today's date.
+WHAT TO INCLUDE (events people attend)
+- Include only things people come to at a set date and time or on a regular schedule: special Masses and holy days, reconciliation services, novenas, devotions and prayer nights, retreats, classes and Bible studies, information meetings, socials, dinners, festivals and bazaars, concerts, youth and family events, contests and games. A registration or sign-up belongs to the event it is for (put the link in qr), not as its own item.
+- Ongoing devotions (e.g. Thursday Adoration) only when this bulletin promotes them with a flyer or an announcement box.
+- Leave out everything that is not an event to attend, even if it has a box or flyer: job openings and hiring, thank-you notes and recaps of past events, second collections, donation drives, fundraisers and item sales (umbrellas, raffles, auctions), capital campaigns and debt reports, volunteer recruiting, ministry directories and contact lists, registration or envelope reminders, FORMED or app sign-ups, warnings (such as fake emails), and general announcements.
+- Also leave out: the regular weekend/daily Mass and confession schedule, the pastor's letter, readings, Mass intentions, prayer and sick lists, staff and office information, the weekly calendar grid, and sponsor advertisements (usually on the last pages). Leave out anything that has already ended as of today's date.
 
 NEW EVENTS
-- Go through every page. Include EVERY upcoming event or notice the bulletin announces that is not already on the kiosk (for example Christmas and New Year's Masses, concerts, collections, sign-ups, classes, socials). Missing a new event is worse than including a borderline one.
+- Go through every page and include every upcoming event people attend that is not already on the kiosk. If you are not sure something is an event people attend, leave it out.
 
 EXISTING EVENTS
 - You are given the events already on the kiosk. When the bulletin mentions one of them, return it with the same id and existing=true, with the details updated from the bulletin.
@@ -476,12 +477,12 @@ TIMING
 - endsAt: the moment it should disappear from the kiosk. Use the end time of the last session. If only a start time is given, add the usual length (Mass 1 hour, most events 2 hours). If only a date, use 23:59 that day. A deadline ("by December 15") ends at 23:59 that day. A registration for a later event ends when that event ends.
 - Recurring with no end date ("Thursdays", "First Saturday of each month"): recurring=true, endsAt=null. Otherwise recurring=false.
 
-IMAGES
-- If the event has a flyer, give flyer.page and either a red box label (candidate, e.g. "C2") if that box is exactly this flyer, or a box [x0, y0, x1, y1] on a 0–1000 scale of the page. The box must contain the whole flyer (from its heading through any QR code) and nothing from neighboring items.
-- If there is no flyer but the bulletin shows a photo that belongs to this event (a picture next to or inside its text box), give that photo instead, usually a red box. Use only photos that clearly go with this event, not general parish photos or ads.
-- If the event is only text (no flyer and no photo of its own), set flyer=null and text_only=true. The bot will make a simple title card instead of cropping the text.
-- If there are separate English and Spanish flyers, put the Spanish one in flyer_es; otherwise flyer_es=null.
-- For an existing event, give a flyer only if this bulletin has a flyer or announcement box for it; otherwise flyer=null to keep the current picture.
+IMAGES (photos only, never flyers)
+- The kiosk shows a photograph for each event, never a crop of the bulletin's text. Do not give a box that contains words, headings, dates, a QR code, or a designed flyer.
+- If the bulletin shows a photograph that belongs to this event (a real picture of people, a place or an object next to or inside its text box), give that photograph in flyer: its red box label (candidate) if a red box is exactly the photo, otherwise a box [x0, y0, x1, y1] on a 0–1000 scale of the page around the photo alone. Use only photos that clearly go with this event, not general parish photos or ads.
+- If the only picture has words printed over it, or the event is only text, set flyer=null and text_only=true. The bot makes a clean title card instead.
+- flyer_es: a separate photo for the Spanish version only if the bulletin has one; otherwise null.
+- For an existing event, give a photo only if this bulletin has one for it; otherwise flyer=null to keep the current picture.
 
 LINKS
 - qr.url must be copied exactly from a decoded QR code (Q#) or a link listed for the page, or from the existing event. Never type, guess or shorten a URL. If a flyer's QR code was not decoded, use qr=null.
@@ -499,6 +500,7 @@ REVIEW_TOOL = {
             "properties": {
                 "key": {"type": "string"},
                 "ok": {"type": "boolean"},
+                "photo": {"type": "boolean", "description": "false if the right picture for this event has words, a QR code or a flyer in it (no clean photo), so a title card should be used instead"},
                 "box": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4,
                         "description": "Corrected [x0, y0, x1, y1] on a 0-1000 scale of the page, when ok is false."},
             },
@@ -951,9 +953,11 @@ def review_crops(jobs, pages):
     if not jobs or not time_left():
         return
     content = [{"type": "text", "text":
-                "Check each cropped flyer. A crop is ok when it shows the whole flyer or announcement for the "
-                "named event (heading through any QR code) and nothing important from neighboring items. If not, "
-                "give a corrected box on the 0–1000 scale of its page."}]
+                "Check each cropped picture. A crop is ok when it shows only a photograph that belongs to the "
+                "named event, with no text, headings, dates, QR codes or parts of a flyer. If the photo is there "
+                "but the crop includes text or cuts it off, set ok=false and give a corrected box around the "
+                "photo alone on the 0–1000 scale of its page. If there is no clean photo for the event (the "
+                "picture is a designed flyer or has words printed over it), set photo=false."}]
     used = sorted({j["page"]["n"] for j in jobs})
     for n in used:
         content.append({"type": "text", "text": page_header(pages[n - 1])})
@@ -972,6 +976,10 @@ def review_crops(jobs, pages):
     by_key = {j["key"]: j for j in jobs}
     for item in result.get("crops", []):
         j = by_key.get(item.get("key"))
+        if j and item.get("photo") is False:
+            j["drop"] = True
+            log(f"  No clean photo for {j['title']}; using a title card")
+            continue
         if j and not item.get("ok") and item.get("box") and len(item["box"]) == 4:
             j["box"] = from_norm(item["box"], j["page"])
             log(f"  Adjusted crop for {j['title']}")
@@ -1034,14 +1042,23 @@ def title_card(title, date, time_text, name, spanish=False):
     d.line(((W / 2 - 70, y), (W / 2 + 70, y)), fill=gold, width=3)
     y += 38
     for t in sub:
-        t = t if len(t) <= 60 else t[:57].rstrip() + "…"
-        d.text(((W - d.textlength(t, font=sf)) / 2, y), t, font=sf, fill=cream)
+        t = t if len(t) <= 70 else t[:67].rstrip() + "…"
+        size_t, f = 44, sf
+        while d.textlength(t, font=f) > W - 2 * pad and size_t > 28:  # long schedules: smaller type, never off the card
+            size_t -= 2
+            f = _card_font(size_t)
+        d.text(((W - d.textlength(t, font=f)) / 2, y), t, font=f, fill=cream)
         y += 58
     return save_webp(img, name)
 
 
 PHOTO_DIR = ROOT / "photos"
-PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp"}
+PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
+try:  # iPhone photos (.HEIC)
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+except ImportError:
+    PHOTO_TYPES -= {".heic", ".heif"}
 
 
 def _squash(text):
@@ -1081,8 +1098,9 @@ def apply_staff_photos(en, report):
         name = f"photo-{slug(f.stem)}.webp"
         target = ROOT / name
         if not target.exists() or target.stat().st_mtime < f.stat().st_mtime:
+            from PIL import ImageOps
             with Image.open(f) as im:
-                save_webp(im, name)
+                save_webp(ImageOps.exif_transpose(im), name)
         if e.get("image") != name:
             e["image"] = name
             report.append(f"- 📷 Using your photo {f.name} for {e.get('title')}")
@@ -1165,11 +1183,13 @@ def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
         by_id[eid] = e
         es[eid] = s
 
-    if review:  # red boxes are exact picture edges; only boxes the AI drew need a second look
-        drawn = [j for j in jobs if j["drawn"]]
-        for n in sorted({j["page"]["n"] for j in drawn}):
-            review_crops([j for j in drawn if j["page"]["n"] == n], pages)
-    job_by_key = {j["key"]: j for j in jobs}
+    if review:  # every crop gets a second look: it must be a clean photo, not text from the bulletin
+        for n in sorted({j["page"]["n"] for j in jobs}):
+            review_crops([j for j in jobs if j["page"]["n"] == n], pages)
+    for j in jobs:
+        if j.get("drop"):
+            staged_text_only[j["key"].removesuffix("-es")] = True
+    job_by_key = {j["key"]: j for j in jobs if not j.get("drop")}
     for e, s, old in staged:
         eid = e["id"]
         en_job, es_job = job_by_key.get(eid), job_by_key.get(eid + "-es")
@@ -1183,7 +1203,8 @@ def merge(result, pages, en, es, bulletin_date, now, known_urls, review=True):
                 s["image"] = es_name
                 e["gallery"] = [{"image": es_name, "caption": "Flyer in Spanish", "captionEs": "Volante en español"}]
                 s["gallery"] = [{"image": e["image"], "caption": "Flyer in English", "captionEs": "Volante en inglés"}]
-        if not en_job and not es_job and (staged_text_only.get(eid) or not e.get("image")):
+        if not en_job and not es_job and (staged_text_only.get(eid) or not e.get("image")
+                                          or not str(e.get("image", "")).startswith(("photo-", "event-"))):
             e["image"] = title_card(e["title"], e.get("date"), e.get("time"), f"event-{stamp}-{eid}.webp")
             if s.get("title"):
                 s["image"] = title_card(s["title"], s.get("date"), s.get("time"),
