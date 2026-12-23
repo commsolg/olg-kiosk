@@ -104,20 +104,6 @@ window.OLG_EVENTS = [
     "sortAt": "2027-01-09T09:30:00-06:00"
   },
   {
-    "id": "sidewalk-ministry-jan-2027",
-    "title": "Sidewalk Ministry: Free Rosary Distribution",
-    "date": "Saturday, January 9, 2027",
-    "time": "10:00 a.m.–noon",
-    "location": "In front of San Fernando Cathedral",
-    "description": "Join us on the second Saturday of each month as we share free rosaries in front of San Fernando Cathedral, a collaboration between San Fernando Cathedral and Our Lady of Guadalupe, Helotes. To join, contact Diana Reyes at 210-557-1581.",
-    "startsAt": "2027-01-09T10:00:00-06:00",
-    "endsAt": "2027-01-09T12:00:00-06:00",
-    "recurring": false,
-    "lastSeen": "2027-01-03",
-    "image": "event-20270103-sidewalk-ministry-jan-2027.webp",
-    "sortAt": "2027-01-09T10:00:00-06:00"
-  },
-  {
     "id": "kc-free-throw-contest-2027",
     "title": "Knights of Columbus Free Throw Contest",
     "date": "Saturday, January 9, 2027",
@@ -475,13 +461,6 @@ window.OLG_EVENT_ES = {
     "time": "9:30 a. m.–mediodía",
     "location": "Salón Guadalupe",
     "description": "Una devoción mariana iniciada en nuestra parroquia por la Sra. Que, después de la Misa de 8:30 a. m. Este mes será el sábado 9 de enero. Todos son bienvenidos. Información: Maritoni Nabor, 443-745-3563."
-  },
-  "sidewalk-ministry-jan-2027": {
-    "title": "Ministerio en la Acera: Rosarios Gratis",
-    "date": "Sábado, 9 de enero de 2027",
-    "time": "10:00 a. m.–mediodía",
-    "location": "Frente a la Catedral de San Fernando",
-    "description": "Acompáñenos el segundo sábado de cada mes para regalar rosarios frente a la Catedral de San Fernando, una colaboración entre la Catedral de San Fernando y Nuestra Señora de Guadalupe, Helotes. Para participar, comuníquese con Diana Reyes al 210-557-1581."
   },
   "childrens-mass": {
     "title": "Misa para Niños",
