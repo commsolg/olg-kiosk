@@ -62,6 +62,48 @@ window.OLG_EVENTS = [
     "sortAt": "2026-12-31T18:00:00-06:00"
   },
   {
+    "id": "childrens-bible-story-time-jan-2027",
+    "title": "Children’s Bible Story Time",
+    "date": "Thursday, January 7, 2027",
+    "time": "10:00 a.m.",
+    "location": "Parish Hall",
+    "description": "Stories and crafts that teach our youngest children (ages 0–5) about God’s love. Free, no sign-up needed. A parent must stay; no drop-offs or daycare.",
+    "startsAt": "2027-01-07T10:00:00-06:00",
+    "endsAt": "2027-01-07T11:30:00-06:00",
+    "recurring": false,
+    "lastSeen": "2027-01-03",
+    "image": "event-20270103-childrens-bible-story-time-jan-2027.webp",
+    "sortAt": "2027-01-07T10:00:00-06:00"
+  },
+  {
+    "id": "night-of-worship-jan-2027",
+    "title": "Night of Worship",
+    "date": "Thursday, January 7, 2027",
+    "time": "7:00–9:00 p.m.",
+    "location": "Church, Our Lady of Guadalupe, Helotes",
+    "description": "An evening of praise, worship music and prayer on the first Thursday of the month. Come as you are.",
+    "startsAt": "2027-01-07T19:00:00-06:00",
+    "endsAt": "2027-01-07T21:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2027-01-03",
+    "image": "event-20270103-night-of-worship-jan-2027.webp",
+    "sortAt": "2027-01-07T19:00:00-06:00"
+  },
+  {
+    "id": "first-saturday-rosary-jan-2027",
+    "title": "First Saturday Rosary",
+    "date": "Saturday, January 9, 2027",
+    "time": "9:30 a.m.–noon",
+    "location": "Guadalupe Room",
+    "description": "A Marian devotion begun in our parish by Ms. Que, after the 8:30 a.m. Mass. This month it meets on Saturday, January 9. All are welcome. Info: Maritoni Nabor, 443-745-3563.",
+    "startsAt": "2027-01-09T09:30:00-06:00",
+    "endsAt": "2027-01-09T12:00:00-06:00",
+    "recurring": false,
+    "lastSeen": "2027-01-03",
+    "image": "event-20270103-first-saturday-rosary-jan-2027.webp",
+    "sortAt": "2027-01-09T09:30:00-06:00"
+  },
+  {
     "id": "kc-free-throw-contest-2027",
     "title": "Knights of Columbus Free Throw Contest",
     "date": "Saturday, January 9, 2027",
@@ -149,16 +191,16 @@ window.OLG_EVENTS = [
   {
     "id": "lovestrong-valentine-dinner",
     "title": "LoveStrong Valentine Dinner Date",
-    "date": "Friday, February 12, 2027",
+    "date": "Saturday, February 13, 2027",
     "time": "Evening",
     "location": "Banquet Hall at the Annex",
-    "description": "Married couples, mark your calendars for an evening of dinner and dancing hosted by LoveStrong on Friday, February 12, 2027, in the Banquet Hall at the Annex. More information will be coming in January.",
-    "startsAt": "2027-02-12T18:00:00-06:00",
-    "endsAt": "2027-02-12T22:00:00-06:00",
+    "description": "Married couples, mark your calendars for an evening of dinner and dancing hosted by LoveStrong on Saturday, February 13, 2027, in the Banquet Hall at the Annex. More information will be coming in January.",
+    "startsAt": "2027-02-13T18:00:00-06:00",
+    "endsAt": "2027-02-13T22:00:00-06:00",
     "recurring": false,
     "lastSeen": "2026-12-27",
     "image": "photo-valentinedinnerdate.webp",
-    "sortAt": "2027-02-12T18:00:00-06:00"
+    "sortAt": "2027-02-13T18:00:00-06:00"
   },
   {
     "id": "consumed-confirmation-retreat-2027",
@@ -281,12 +323,26 @@ window.OLG_EVENTS = [
     "date": "Thursdays",
     "time": "9:00 a.m.–9:00 p.m.",
     "location": "Chapel, Our Lady of Guadalupe, Helotes",
-    "description": "Spend an hour in prayer before the Blessed Sacrament every Thursday in the chapel. Come for a few minutes or sign up for a weekly holy hour so the Lord is never left alone.",
+    "description": "Spend an hour in prayer before the Blessed Sacrament every Thursday in the chapel. Come for a few minutes or sign up for a weekly holy hour so the Lord is never left alone. Note: On Thursday, January 7, Adoration ends at 7:00 p.m. for the Night of Worship.",
     "image": "event-20261227-thursday-adoration.webp",
     "startsAt": "2026-12-17T09:00:00-06:00",
     "endsAt": null,
     "recurring": true,
     "lastSeen": "2026-12-27",
+    "sortAt": null
+  },
+  {
+    "id": "childrens-mass",
+    "title": "Children’s Mass",
+    "date": "First Sunday of each month",
+    "time": "11:30 a.m.",
+    "location": "Church, Our Lady of Guadalupe, Helotes",
+    "description": "On the first Sunday of each month, the 11:30 a.m. Mass is a Children’s Mass. Families with young children are especially welcome.",
+    "startsAt": "2027-01-03T11:30:00-06:00",
+    "endsAt": null,
+    "recurring": true,
+    "lastSeen": "2027-01-03",
+    "image": "event-20270103-childrens-mass.webp",
     "sortAt": null
   }
 ];
@@ -410,6 +466,34 @@ window.OLG_EVENT_ES = {
     "time": "Lunes 11:30 a. m. y miércoles 7:30 p. m.; jueves 10:30 a. m. y domingos 2:30 p. m.",
     "location": "Transmisión y en línea",
     "description": "«¿No ardía nuestro corazón?» Sintonice Emaús y camine el camino con Jesús. El programa se transmite en inglés los lunes a las 11:30 a. m. y los miércoles a las 7:30 p. m., y en español los jueves a las 10:30 a. m. y los domingos a las 2:30 p. m. Escanee el código para verlo."
+  },
+  "night-of-worship-jan-2027": {
+    "title": "Noche de Alabanza",
+    "date": "Jueves, 7 de enero de 2027",
+    "time": "7:00–9:00 p. m.",
+    "location": "Iglesia, Nuestra Señora de Guadalupe, Helotes",
+    "description": "Una noche de alabanza, música y oración el primer jueves del mes. Todos son bienvenidos."
+  },
+  "childrens-bible-story-time-jan-2027": {
+    "title": "Hora de Cuentos Bíblicos para Niños",
+    "date": "Jueves, 7 de enero de 2027",
+    "time": "10:00 a. m.",
+    "location": "Salón Parroquial",
+    "description": "Cuentos y manualidades que enseñan a los más pequeños (de 0 a 5 años) sobre el amor de Dios. Gratis, sin inscripción. Un padre o madre debe quedarse; no es guardería."
+  },
+  "first-saturday-rosary-jan-2027": {
+    "title": "Rosario del Primer Sábado",
+    "date": "Sábado, 9 de enero de 2027",
+    "time": "9:30 a. m.–mediodía",
+    "location": "Salón Guadalupe",
+    "description": "Una devoción mariana iniciada en nuestra parroquia por la Sra. Que, después de la Misa de 8:30 a. m. Este mes será el sábado 9 de enero. Todos son bienvenidos. Información: Maritoni Nabor, 443-745-3563."
+  },
+  "childrens-mass": {
+    "title": "Misa para Niños",
+    "date": "Primer domingo de cada mes",
+    "time": "11:30 a. m.",
+    "location": "Iglesia, Nuestra Señora de Guadalupe, Helotes",
+    "description": "El primer domingo de cada mes, la Misa de 11:30 a. m. es una Misa para niños. Las familias con niños pequeños son especialmente bienvenidas."
   }
 };
 
