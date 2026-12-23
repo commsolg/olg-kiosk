@@ -1,48 +1,9 @@
-# Last bot run: Wednesday, December 23, 2026 at 9:56 AM (Central)
+# Last bot run: Wednesday, December 23, 2026 at 1:22 PM (Central)
 
-### ❌ The kiosk was not updated (unexpected error)
-ConnectTimeout: HTTPSConnectionPool(host='discovermass.com', port=443): Max retries exceeded with url: /church/our-lady-of-guadalupe-helotes-tx/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='discovermass.com', port=443) at 0x7fddf86ad6a0>, 'Connection to discovermass.com timed out. (connect timeout=60)'))
-```
-e following exception:
-
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
-    resp = conn.urlopen(
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 837, in urlopen
-    retries = retries.increment(
-              ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 564, in increment
-    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='discovermass.com', port=443): Max retries exceeded with url: /church/our-lady-of-guadalupe-helotes-tx/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='discovermass.com', port=443) at 0x7fddf86ad6a0>, 'Connection to discovermass.com timed out. (connect timeout=60)'))
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/olg-kiosk/olg-kiosk/automation/update_events.py", line 1331, in <module>
-    main()
-  File "/home/runner/work/olg-kiosk/olg-kiosk/automation/update_events.py", line 1277, in main
-    url, bdate = find_bulletin(now.date())
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/olg-kiosk/olg-kiosk/automation/update_events.py", line 270, in find_bulletin
-    r = requests.get(PARISH_PAGE, headers=HEADERS, timeout=60)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 87, in get
-    return request("get", url, params=params, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 71, in request
-    return session.request(method=method, url=url, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
-    resp = self.send(prep, **send_kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
-    r = adapter.send(request, **kwargs)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 717, in send
-    raise ConnectTimeout(e, request=request)
-requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='discovermass.com', port=443): Max retries exceeded with url: /church/our-lady-of-guadalupe-helotes-tx/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='discovermass.com', port=443) at 0x7fddf86ad6a0>, 'Connection to discovermass.com timed out. (connect timeout=60)'))
-
-```
-The kiosk keeps showing the current events, and past events still disappear on their own.
+### Bulletin for December 27, 2026
+- ⚠️ Could not read page(s) 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 (the free AI models were busy or refused). The bot will read this bulletin again tomorrow to catch anything missed.
+**Added:** Emmaus Broadcast
+**Updated:** Christmas Mass Schedule, Solemnity of Mary, Mother of God Mass Schedule, Building Faith Together
+_Note from the bot: Gemini could not read the bulletin (No AI service could read this:
+- Gemini: Gemini did not answer in time (ReadTimeout).); the backup AI was used. Page 1 is the bulletin cover containing regular Mass schedules, contact information, and welcome greeting; no specific events are listed. Page 2 contains the pastor’s letter and scripture readings; no events are listed on this page. Page 3 contains staff contact information and stewardship reports, with no events to list. Page 4 contains only Mass intentions and the Pope's monthly prayer intention, with no parish events. Page 5 is the weekly calendar grid for December 20–26, 2026, and does not contain any standalone event announcements or flyers. The Christmas Mass Schedule box on this page al_
+Events now on the kiosk: 17
