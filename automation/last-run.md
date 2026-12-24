@@ -1,3 +1,5 @@
-# Last bot run: Wednesday, December 23, 2026 at 3:00 PM (Central)
+# Last bot run: Thursday, December 24, 2026 at 1:06 PM (Central)
 
-Events now on the kiosk: 17
+### ❌ The kiosk was not updated
+No events were found in the bulletin for 2026-12-27. It may not have downloaded correctly. Nothing was changed.
+The kiosk keeps showing the current events, and past events still disappear on their own.
