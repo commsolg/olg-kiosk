@@ -6,20 +6,6 @@
  */
 window.OLG_EVENTS = [
   {
-    "id": "toyota-tacoma-silent-auction",
-    "title": "2026 Toyota Tacoma SR5 Silent Auction",
-    "date": "By Tuesday, December 22, 2026",
-    "time": "Bids due by 4:00 p.m.",
-    "location": "Church Foyer",
-    "description": "Bid on a new 2026 Toyota Tacoma SR5 (Double Cab, 5-ft. bed) to help reduce the parish Family Center debt. Pick up a bid form near the wooden box in the church foyer, place your sealed bid (starting at $38,000) in an envelope marked BID, and submit it by 4:00 p.m. on Tuesday, December 22. The winner will be announced after the 4:00 p.m. Christmas Eve Mass.",
-    "startsAt": "2026-12-20T00:00:00-06:00",
-    "endsAt": "2026-12-24T18:00:00-06:00",
-    "recurring": false,
-    "lastSeen": "2026-12-27",
-    "image": "event-20261227-toyota-tacoma-silent-auction-photo.webp",
-    "sortAt": "2026-12-22T00:00:00-06:00"
-  },
-  {
     "id": "christmas-mass-schedule",
     "title": "Christmas Mass Schedule",
     "date": "December 24–25, 2026",
@@ -270,7 +256,7 @@ window.OLG_EVENTS = [
     "endsAt": null,
     "recurring": true,
     "lastSeen": "2027-01-03",
-    "image": "event-20270103-childrens-mass.webp",
+    "image": "photo-childrensmass.webp",
     "sortAt": null
   },
   {
@@ -406,13 +392,6 @@ window.OLG_EVENT_ES = {
     "location": "Nuestra Señora de Guadalupe, Helotes",
     "description": "Regístrese para recibir a la Virgen Peregrina en su hogar y compartir un momento de oración y fe en familia.",
     "image": "event-20261227-virgen-peregrina-card-es.webp"
-  },
-  "toyota-tacoma-silent-auction": {
-    "title": "Subasta Silenciosa: Toyota Tacoma SR5 2026",
-    "date": "Hasta el martes 22 de diciembre de 2026",
-    "time": "Ofertas hasta las 4:00 p. m.",
-    "location": "Vestíbulo de la iglesia",
-    "description": "Participe en la subasta silenciosa de una nueva Toyota Tacoma SR5 2026 (doble cabina) para apoyar la reducción de la deuda del Centro Familiar parroquial. Recoja un formulario de oferta junto a la caja de madera en el vestíbulo, coloque su oferta (mínimo $38,000) en un sobre cerrado con la palabra BID y deposítelo antes de las 4:00 p. m. del martes 22 de diciembre. El ganador se anunciará el 24 de diciembre después de la misa de 4:00 p. m."
   },
   "assumption-seminary-collection": {
     "title": "Segunda Colecta: Seminario de la Asunción",
