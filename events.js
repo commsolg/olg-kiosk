@@ -6,34 +6,6 @@
  */
 window.OLG_EVENTS = [
   {
-    "id": "christmas-mass-schedule",
-    "title": "Christmas Mass Schedule",
-    "date": "December 24–25, 2026",
-    "time": "Christmas Eve: 4, 7 and 10 p.m.; Christmas Day: midnight, 8 and 10 a.m. and noon",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "All are welcome to celebrate the birth of Christ with us. Christmas Eve Masses are at 4 p.m., 7 p.m. and 10 p.m. (the last in Spanish); on Christmas Day we celebrate at midnight, 8 a.m., 10 a.m. and noon (noon in Spanish).",
-    "image": "event-20261227-christmas-mass-schedule-card.webp",
-    "startsAt": "2026-12-24T16:00:00-06:00",
-    "endsAt": "2026-12-25T13:00:00-06:00",
-    "recurring": false,
-    "lastSeen": "2026-12-27",
-    "sortAt": "2026-12-24T16:00:00-06:00"
-  },
-  {
-    "id": "assumption-seminary-collection",
-    "title": "Second Collection: Assumption Seminary",
-    "date": "December 24–25, 2026",
-    "time": "At all Christmas Masses",
-    "location": "Our Lady of Guadalupe, Helotes",
-    "description": "A second collection for Assumption Seminary will be taken at all Christmas Masses on December 24 and 25. Your generosity helps form and prepare future priests to serve the people of God.",
-    "startsAt": "2026-12-24T16:00:00-06:00",
-    "endsAt": "2026-12-25T13:00:00-06:00",
-    "recurring": false,
-    "lastSeen": "2026-12-27",
-    "image": "event-20261227-assumption-seminary-collection-card.webp",
-    "sortAt": "2026-12-24T16:00:00-06:00"
-  },
-  {
     "id": "solemnity-mary-mass-schedule",
     "title": "Solemnity of Mary, Mother of God Mass Schedule",
     "date": "December 31, 2026–January 1, 2027",
@@ -334,14 +306,6 @@ window.OLG_EVENTS = [
 ];
 
 window.OLG_EVENT_ES = {
-  "christmas-mass-schedule": {
-    "title": "Horario de Misas de Navidad",
-    "date": "24 y 25 de diciembre de 2026",
-    "time": "Nochebuena: 4, 7 y 10 p. m.; Navidad: medianoche, 8 y 10 a. m. y mediodía",
-    "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Todos son bienvenidos a celebrar el nacimiento de Cristo con nosotros. Las Misas de Nochebuena son a las 4, 7 y 10 p. m. (la última en español); el día de Navidad celebramos a medianoche, 8 a. m., 10 a. m. y mediodía (mediodía en español).",
-    "image": "event-20261227-christmas-mass-schedule-card-es.webp"
-  },
   "solemnity-mary-mass-schedule": {
     "title": "Horario de Misas de la Solemnidad de María, Madre de Dios",
     "date": "31 de diciembre de 2026–1 de enero de 2027",
@@ -392,14 +356,6 @@ window.OLG_EVENT_ES = {
     "location": "Nuestra Señora de Guadalupe, Helotes",
     "description": "Regístrese para recibir a la Virgen Peregrina en su hogar y compartir un momento de oración y fe en familia.",
     "image": "event-20261227-virgen-peregrina-card-es.webp"
-  },
-  "assumption-seminary-collection": {
-    "title": "Segunda Colecta: Seminario de la Asunción",
-    "date": "24 y 25 de diciembre de 2026",
-    "time": "En todas las misas de Navidad",
-    "location": "Nuestra Señora de Guadalupe, Helotes",
-    "description": "Se realizará una segunda colecta para el Seminario de la Asunción en todas las misas de Navidad el 24 y 25 de diciembre. Su donación ayuda a formar y preparar a los futuros sacerdotes para servir al pueblo de Dios.",
-    "image": "event-20261227-assumption-seminary-collection-card-es.webp"
   },
   "lovestrong-valentine-dinner": {
     "title": "Cena Romántica de San Valentín LoveStrong",

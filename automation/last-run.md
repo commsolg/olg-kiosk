@@ -1,4 +1,3 @@
-# Last bot run: Friday, December 25, 2026 at 12:48 PM (Central)
+# Last bot run: Saturday, December 26, 2026 at 11:43 AM (Central)
 
-- 📷 Using your photo childrensmass.jpg for Children’s Mass
-Events now on the kiosk: 20
+Events now on the kiosk: 18
